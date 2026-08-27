@@ -1,0 +1,1054 @@
+# Meta-Think Knowledge Base Index
+
+## Frameworks Analyzed
+
+- [Superpowers v5.0.6](frameworks/superpowers.md) — Complete dev workflow for coding agents: skills, TDD, subagent-driven development
+- [Get-Shit-Done v1.30.0](frameworks/get-shit-done.md) — Meta-prompting, context engineering, spec-driven development for 8 AI runtimes
+- [Spec Kit v0.4.4](frameworks/spec-kit.md) — GitHub's agent-agnostic SDD toolkit: spec-first pipeline, template constraints, 28+ agents
+- [BMAD-METHOD v6.2.2](frameworks/bmad.md) — AI-driven agile lifecycle: 12+ persona agents, step-file micro-architecture, 43 skills across 4 phases
+- [Claude Code v2.1.89](frameworks/claude-code.md) — Anthropic's CLI tool for agentic software engineering: 255 modular system prompt fragments, multi-modal autonomy spectrum, prosthetic cognition architecture
+- [OpenSpec v1.3.1](frameworks/open-spec.md) — analyzed 2026-05-07 — AI-native spec-driven development: artifact DAG, CLI JSON contract, multi-tool slash commands/skills (OPSX)
+- [PRD-Taskmaster v3.0.0](frameworks/prd-taskmaster.md) — analyzed 2026-05-08 — Single Claude Code skill: 12-step PRD pipeline, 13-question discovery, deterministic Python validation engine, Taskmaster MCP/CLI handoff, 4-mode autonomy ladder
+- [AI-SDLC spec v1alpha1 (plugin v0.8.1 / orchestrator v0.9.0)](frameworks/ai-sdlc.md) — analyzed 2026-05-11 — Open vendor-neutral SDLC framework: autonomous orchestrator, cross-harness review with DSSE attestation, two-stage DoR decision-engine, Pattern-C worktree isolation, six-layer redundancy for hard rules
+- [Ponytail v4.5.0](frameworks/ponytail.md) — analyzed 2026-06-15 — Lazy-senior-dev behavioral-constraint framework (YAGNI→stdlib→native→one-line); 13-host fan-out from one ruleset; benchmark-proven 80-94% less code / 47-77% cheaper / 3-6× faster; a reduction framework, the inverse of the KB's SDLC orchestrators
+
+## Delivery Flows
+
+_(populated by `analyzing-delivery-flow` skill — paired markdown + JSON entries under `delivery-flows/<framework-slug>--delivery-flow.{md,json}`)_
+
+- [Superpowers v5.0.6](delivery-flows/superpowers--delivery-flow.md) — analyzed 2026-05-10 — grade 4 (delivery-prescriptive); 11 stages from `using-superpowers` bootstrap → `finishing-a-development-branch`; silent on deploy/operate
+- [PRD-Taskmaster v3.0.0](delivery-flows/prd-taskmaster--delivery-flow.md) — analyzed 2026-05-10 — grade 3 (delivery-oriented); 14 stages from preflight → autonomous-mode execution; silent on deploy/operate/incident-response
+- [Claude Code v2.1.138](delivery-flows/claude-code--delivery-flow.md) — analyzed 2026-05-10 — grade 3 (delivery-oriented); 14 stages from Plan Mode (5-phase) → /security-review; silent on deploy/operate/incident-response and upstream discovery
+- [Spec Kit v0.8.8.dev0](delivery-flows/spec-kit--delivery-flow.md) — analyzed 2026-05-10 — grade 3 (delivery-oriented); 9 stages from /speckit.constitution → /speckit.taskstoissues; silent on code-review/merge/deploy/operate and product discovery
+- [OpenSpec v1.3.1](delivery-flows/open-spec--delivery-flow.md) — analyzed 2026-05-10 — grade 3 (delivery-oriented); 6 stages from explore → archive (core profile, with verify folded in from expanded profile); silent on test/deploy/operate/review/rollback/code-review
+- [Get-Shit-Done v1.50.0-canary.0](delivery-flows/get-shit-done--delivery-flow.md) — analyzed 2026-05-10 — grade 4 (delivery-prescriptive); 9 stages from optional /gsd-map-codebase → /gsd-complete-milestone; silent on merge/deploy/operate/incident-response/observability/customer-feedback
+- [BMAD-METHOD v6.6.0](delivery-flows/bmad--delivery-flow.md) — analyzed 2026-05-10 — grade 4 (delivery-prescriptive); 10 stages from Phase 1 Analysis → Retrospective (+ Quick Flow parallel track, bmad-help cross-cutting); silent on build/deploy/operate/observability/incident-response
+
+## Assumptions
+
+### Agent Capability
+- [Subagent Spawning as Primitive](assumptions/superpowers--agent-capability--subagent-spawning-as-primitive.md) — Assumes Task tool for multi-agent orchestration
+- [Progressive Skill Loading](assumptions/superpowers--agent-capability--progressive-skill-loading.md) — On-demand skill loading via Skill tool
+- [No Error Recovery for Tool Failures](assumptions/superpowers--agent-capability--no-error-recovery-for-tool-failures.md) — Zero guidance for infrastructure failures
+- [Model Tiering Matches Task Complexity](assumptions/superpowers--agent-capability--model-tiering-matches-task-complexity.md) — Cheap/standard/capable model selection
+- [Fresh Context Windows Prevent Quality Degradation](assumptions/get-shit-done--agent-capability--fresh-context-per-agent.md) — Fresh 200k context per agent eliminates context rot
+- [File-Based State Suffices for Agent Communication](assumptions/get-shit-done--agent-capability--file-based-state-suffices.md) — All state in .planning/ as human-readable Markdown/JSON
+- [Wave Parallelism Assumes Task Independence](assumptions/get-shit-done--agent-capability--wave-parallelism-task-independence.md) — Plans within a wave are fully independent
+- [Absent Equals Enabled for Safe Defaults](assumptions/get-shit-done--agent-capability--absent-equals-enabled-defaults.md) — Missing config keys default to true
+- [Plans Are Sufficient Prompts](assumptions/get-shit-done--agent-capability--plans-are-sufficient-prompts.md) — PLAN.md + file context = complete agent prompt
+- [Agent-Agnostic Uniform Capability](assumptions/spec-kit--agent-capability--agent-agnostic-uniform-capability.md) — All 28+ agents assumed equivalent for identical command templates
+- [Shell Execution as Primitive](assumptions/spec-kit--agent-capability--shell-execution-as-primitive.md) — Every command begins with shell script + JSON parsing
+- [No Subagent Orchestration Required](assumptions/spec-kit--agent-capability--no-subagent-orchestration-required.md) — Single-agent sequential execution is sufficient
+- [Commands Fit Single Context Window](assumptions/spec-kit--agent-capability--commands-fit-single-context-window.md) — No context management or checkpointing
+- [Git Workflow as Baseline](assumptions/spec-kit--agent-capability--git-workflow-as-baseline.md) — Feature branches with auto-numbering assumed
+- [Platform Slash Command Support](assumptions/spec-kit--agent-capability--platform-slash-command-support.md) — Agents must support custom slash commands with placeholders
+- [Multi-Technology Code Comprehension](assumptions/spec-kit--agent-capability--multi-technology-code-comprehension.md) — Implement command assumes 14+ tech stacks
+- [Subagent Spawning as Primitive](assumptions/bmad--agent-capability--subagent-spawning-as-primitive.md) — Subagent spawning is default; direct execution is fallback
+- [JIT Context Loading Prevents Pollution](assumptions/bmad--agent-capability--jit-context-loading-prevents-pollution.md) — One step file at a time; NEVER load multiple
+- [File System as State Machine](assumptions/bmad--agent-capability--file-system-as-state-machine.md) — All state (sprint, story, workflow) persists via files
+- [Model Tiering Optimizes Cost and Quality](assumptions/bmad--agent-capability--model-tiering-optimizes-cost-and-quality.md) — Haiku for brief, default for deep, cross-model review
+- [Agents Can Parse Structured XML-Like Markup](assumptions/bmad--agent-capability--agents-can-parse-structured-markup.md) — Custom XML-like DSL for workflow orchestration
+- [Agents Have Full Tool Access](assumptions/bmad--agent-capability--agents-have-full-tool-access.md) — Shell, git, test runners, npm all assumed available
+- [Persona Persistence Across Skill Invocation](assumptions/bmad--agent-capability--persona-persistence-across-skill-invocation.md) — Identity persists when skills are loaded
+- [Agents Can Do Accurate Token Counting](assumptions/bmad--agent-capability--agents-can-do-accurate-token-counting.md) — Token budgets (900-1600) as scope management
+- [Reversibility Classification Is Reliable](assumptions/claude-code--agent-capability--reversibility-classification-is-reliable.md) — Agent can reliably classify any action as local/reversible vs. shared/destructive to gate confirmations
+- [Coordinator Can Always Synthesize Before Delegating](assumptions/claude-code--agent-capability--coordinator-can-always-synthesize-before-delegating.md) — "Never delegate understanding" — coordinator must prove comprehension in the sub-agent prompt itself
+- [Work Decomposes Into Independent Units](assumptions/claude-code--agent-capability--work-decomposes-into-independent-units.md) — /batch assumes 5-30 non-interdependent units each implementable in isolated git worktrees
+- [Memory Consolidation Extracts Correct Signal](assumptions/claude-code--agent-capability--memory-consolidation-extracts-correct-signal.md) — Dream agent can distinguish important learnings from noise in session transcripts
+- [Parallel Exploration Produces Complementary Coverage](assumptions/claude-code--agent-capability--parallel-exploration-produces-complementary-coverage.md) — Agents given different framings explore distinct solution-space regions rather than converging
+- [Every Change Has Observable Runtime Surface](assumptions/claude-code--agent-capability--every-change-has-observable-runtime-surface.md) — Verification requires reaching a runtime surface; docs-only changes without one are BLOCKED, not failed
+- [Tool Hierarchy Preference Produces Better Results](assumptions/claude-code--agent-capability--tool-hierarchy-preference-produces-better-results.md) — Dedicated tools (Glob, Grep, Read, Edit) produce higher fidelity than Bash equivalents
+
+- [One Prompt Corpus Works Across 27 Different Host Agents](assumptions/open-spec--agent-capability--agent-agnostic-uniform-skill-corpus.md)
+- [Agents Can Derive Useful Kebab-Case Identifiers from Free-Form Descriptions](assumptions/open-spec--agent-capability--agents-can-derive-kebab-case-identifiers.md)
+- [Agents Can Hold a "Thinking Partner" Stance Without Drifting Into Implementation](assumptions/open-spec--agent-capability--agents-can-hold-explore-stance-without-implementing.md)
+- [Agents Can Perform "Intelligent Merging" of Partial Spec Deltas](assumptions/open-spec--agent-capability--agents-can-perform-intelligent-spec-merging.md)
+- [Agents Can Resolve Spec Conflicts by Inspecting the Codebase](assumptions/open-spec--agent-capability--agents-can-resolve-conflicts-by-codebase-inspection.md)
+- [Agents Can Reliably Run a CLI and Parse Its JSON Output](assumptions/open-spec--agent-capability--agents-can-run-cli-and-parse-json.md)
+- [Filesystem Existence Is a Sufficient State Machine for Workflow Progress](assumptions/open-spec--agent-capability--filesystem-existence-as-state-machine.md)
+- [Subagent Spawning Is a Host-Platform Capability OpenSpec Can Borrow](assumptions/open-spec--agent-capability--subagent-handoff-is-host-tool-capability.md)
+
+- [PRD-Taskmaster: Python3 Subprocess Always Available](assumptions/prd-taskmaster--agent-capability--python3-shell-subprocess-availability.md) — Every step shells out to script.py
+- [PRD-Taskmaster: JSON as Truth Substrate](assumptions/prd-taskmaster--agent-capability--json-as-truth-substrate.md) — Script outputs JSON; agent treats it as ground truth
+- [PRD-Taskmaster: AskUserQuestion Tool Available](assumptions/prd-taskmaster--agent-capability--ask-user-question-tool-availability.md) — Discovery uses Claude Code's structured-input tool
+- [PRD-Taskmaster: External MCP and CLI Available](assumptions/prd-taskmaster--agent-capability--external-mcp-and-cli-availability.md) — Hard-blocks if Taskmaster MCP/CLI not detected
+- [PRD-Taskmaster: Parallel Tool Calls and 3-Task Concurrency](assumptions/prd-taskmaster--agent-capability--parallel-tool-calls-and-three-task-concurrency.md) — Parallel mode runs 3 implementations concurrently
+- [PRD-Taskmaster: Git as Rollback Substrate](assumptions/prd-taskmaster--agent-capability--git-as-rollback-substrate.md) — Tag-then-reset model
+- [PRD-Taskmaster: Filesystem State Persistence](assumptions/prd-taskmaster--agent-capability--filesystem-state-persistence.md) — All state in .taskmaster/ directory
+- [PRD-Taskmaster: State Persistence via JSON Files](assumptions/prd-taskmaster--agent-capability--state-persistence-via-json-files.md) — execution-state.json + progress.md
+- [PRD-Taskmaster: No Model Tiering — Uniform Cost](assumptions/prd-taskmaster--agent-capability--no-model-tiering-uniform-cost.md) — Zero per-stage model selection
+- [PRD-Taskmaster: External Subagents Exist in Host](assumptions/prd-taskmaster--agent-capability--external-subagents-exist-in-host.md) — Assumes blind-validator, Explore, research-squadron present in Claude Code
+- [PRD-Taskmaster: Orchestration via MCP Tool Calls](assumptions/prd-taskmaster--agent-capability--orchestration-via-mcp-tool-calls.md) — Delegates task generation to Taskmaster MCP
+- [PRD-Taskmaster: Reasoning Depth Deferred to PRD Content](assumptions/prd-taskmaster--agent-capability--reasoning-depth-deferred-to-prd-content.md) — Spec quality substitutes for runtime reasoning
+- [PRD-Taskmaster: Code Comprehension via Keyword Scan](assumptions/prd-taskmaster--agent-capability--code-comprehension-via-keyword-scan.md) — Security audit reduces to grep over file extensions
+- [PRD-Taskmaster: Context Management via Deferred Loading](assumptions/prd-taskmaster--agent-capability--context-management-via-deferred-loading.md) — Templates and scripts loaded only when needed
+- [PRD-Taskmaster: Embedded Script Stub Divergence](assumptions/prd-taskmaster--agent-capability--embedded-script-stub-divergence.md) — Embedded `_SCRIPT_*` strings are stubs of dogfooded `.taskmaster/scripts/`
+
+- [AI-SDLC: Agents Can Classify Conflicts as Mechanical or Semantic](assumptions/ai-sdlc--agent-capability--agents-can-classify-conflict-mechanical-vs-semantic.md) — Rebase-resolver agent assumed reliable on 80/20 mechanical/semantic split
+- [AI-SDLC: cwd Walk Resolves Active Task](assumptions/ai-sdlc--agent-capability--cwd-walk-resolves-active-task.md) — Per-worktree `.active-task` sentinel resolves task ID from agent's cwd
+- [AI-SDLC: Deterministic Pipeline Cheaper Than LLM Judgment](assumptions/ai-sdlc--agent-capability--deterministic-pipeline-is-cheaper-than-llm-judgment.md) — "Mechanical → hook, never LLM" as cost+reliability stance
+- [AI-SDLC: Long Slash-Command Bodies Are Followed Faithfully](assumptions/ai-sdlc--agent-capability--long-slash-command-bodies-are-followed-faithfully.md) — 1000+ line `/ai-sdlc execute` body is assumed step-by-step compliable
+- [AI-SDLC: MCP Server Is a Trusted Substrate](assumptions/ai-sdlc--agent-capability--mcp-server-is-trusted-substrate.md) — `ai-sdlc-mcp` server (get_governance_context, get_review_policy) treated as ground truth
+- [AI-SDLC: `model: inherit` Decouples Framework From Tier](assumptions/ai-sdlc--agent-capability--model-inherit-decouples-framework-from-tier.md) — Plugin never names a model; operator picks tier
+- [AI-SDLC: Non-Dispatchable Tasks Are Flagged by Frontmatter](assumptions/ai-sdlc--agent-capability--non-dispatchable-tasks-are-flagged-by-frontmatter.md) — `dispatchable: false` excludes work from LLM execution
+- [AI-SDLC: Rebase-Resolver Iteration Cap Bounds Cost](assumptions/ai-sdlc--agent-capability--rebase-resolver-iteration-cap-bounds-cost.md) — 3-attempt fixed cap is the right termination for retry loops
+- [AI-SDLC: Subagent Returns Valid JSON Envelope](assumptions/ai-sdlc--agent-capability--subagent-returns-valid-json-envelope.md) — Developer subagent reliably emits parseable JSON contract
+- [AI-SDLC: Plugin Subagents Cannot Spawn Agents (One-Level-Deep)](assumptions/ai-sdlc--agent-capability--subagents-cannot-spawn-agents.md) — Subagents lack the Agent tool; orchestration must be inline
+- [AI-SDLC: Telemetry Enables Pattern Mining](assumptions/ai-sdlc--agent-capability--telemetry-enables-pattern-mining.md) — Tool-sequence jsonl yields useful automation proposals via n-gram engine
+- [AI-SDLC: Worktree Isolation Prevents Cross-Task Bleed](assumptions/ai-sdlc--agent-capability--worktree-isolation-prevents-cross-task-bleed.md) — Pattern-C `.worktrees/<task-id>/` is sufficient parallel-safety construct
+- [Ponytail: The Agent Can Reliably Judge Whether Something Needs to Exist (YAGNI)](assumptions/ponytail--agent-capability--agent-can-judge-yagni.md) — The very first and highest-priority ladder rung asks the agent to make a YAGNI judgment: deciding whether a requested or implied piece of code is *speculative*…
+- [Ponytail: The Agent Can Recognize Stdlib / Native / Platform Equivalents Across Stacks](assumptions/ponytail--agent-capability--agent-recognizes-platform-equivalents.md) — Each ladder rung is only actionable if the agent has accurate, broad knowledge of what the standard library, the native platform, and already-installed…
+- [Ponytail: Context Budget Is Scarce — Inject Only the Active Mode's Rules](assumptions/ponytail--agent-capability--context-is-scarce-resource.md) — The framework treats the agent's context window as a scarce, costed resource and deliberately injects only the rules relevant to the *active* intensity level,…
+- [Ponytail: The Host Is a Claude-Class Strong Instruction-Follower](assumptions/ponytail--agent-capability--host-is-strong-instruction-follower.md) — Ponytail's whole intervention — a six-rung ordered decision ladder applied before any code is written, plus a persistence clause, an output cap, and a…
+- [Ponytail: A Single In-Context Agent Suffices — No Orchestration Needed](assumptions/ponytail--agent-capability--no-orchestration-single-agent.md) — Ponytail assumes that the entire desired behavior change — forcing minimal solutions — can be achieved by injecting one ruleset into one agent's context.
+- [Ponytail: Node Is Available for Hooks but Its Absence Must Degrade Gracefully](assumptions/ponytail--agent-capability--node-degrades-gracefully.md) — The tooling layer assumes a Node runtime is present on the host's non-interactive PATH so the lifecycle hooks can run — but it assumes equally that this…
+- [Ponytail: Prompt-Caching Makes Per-Turn Ruleset Injection Cheap](assumptions/ponytail--agent-capability--prompt-caching-makes-injection-cheap.md) — For the Tier-B per-turn-injection hosts (OpenCode, pi), and for the session-start injection in Tier A, ponytail re-presents the same ruleset to the model…
+- [Ponytail: The Agent Can Externalize Shortcut State into the Codebase and Harvest It Later](assumptions/ponytail--agent-capability--state-externalized-into-codebase.md) — Ponytail externalizes its working memory of deferred decisions into the codebase itself, as ponytail: code comments, and assumes the agent can both (a)…
+### LLM Behavior
+- [Agents Rationalize Under Pressure](assumptions/superpowers--llm-behavior--agents-rationalize-under-pressure.md) — Central adversarial model of LLM behavior
+- [Parahuman Persuasion Susceptibility](assumptions/superpowers--llm-behavior--parahuman-persuasion-susceptibility.md) — LLMs respond to human persuasion (Cialdini/Meincke)
+- [Context Pollution Degrades Performance](assumptions/superpowers--llm-behavior--context-pollution-degrades-performance.md) — Motivates subagent isolation architecture
+- [Premature Success Claims](assumptions/superpowers--llm-behavior--premature-success-claims.md) — LLMs claim completion without evidence
+- [Sycophancy as Default Mode](assumptions/superpowers--llm-behavior--sycophancy-as-default-mode.md) — LLMs default to performative agreement
+- [Instruction Fidelity Requires Extreme Emphasis](assumptions/superpowers--llm-behavior--instruction-fidelity-requires-extreme-emphasis.md) — Graduated formatting intensity for attention
+- [Description Shortcuts Bypass Full Content](assumptions/superpowers--llm-behavior--description-shortcuts-bypass-full-content.md) — Summaries substitute for detailed instructions
+- [Context Rot Degrades Output Quality](assumptions/get-shit-done--llm-behavior--context-rot-degrades-output.md) — Quality degrades as context window fills
+- [Agents Can Auto-Fix Safely Within Scope](assumptions/get-shit-done--llm-behavior--agents-auto-fix-safely-within-scope.md) — Bugs/blocking issues safe to fix autonomously
+- [Model Tiers Match Task Complexity](assumptions/get-shit-done--llm-behavior--model-tiers-match-task-complexity.md) — Opus for planning, Sonnet for execution, Haiku for verification
+- [Agent Summaries Cannot Be Trusted](assumptions/get-shit-done--llm-behavior--summaries-cannot-be-trusted.md) — SUMMARY.md claims require independent verification
+- [Agents Default to Producing Stubs](assumptions/get-shit-done--llm-behavior--agents-produce-stubs.md) — LLMs frequently deliver placeholder/skeleton code
+- [LLMs Over-Ask for Clarification](assumptions/spec-kit--llm-behavior--llms-over-ask-for-clarification.md) — Hard limits enforce max 3 NEEDS CLARIFICATION + max 5 questions
+- [Template Structure over Persuasion Psychology](assumptions/spec-kit--llm-behavior--template-structure-over-persuasion-psychology.md) — Structural constraints sufficient without emotional/psychological framing
+- [LLMs Confuse Requirements with Implementation Testing](assumptions/spec-kit--llm-behavior--llms-confuse-requirements-testing-with-implementation-testing.md) — ~60% of checklist command text prevents this confusion
+- [LLMs Conflate What and How](assumptions/spec-kit--llm-behavior--llms-conflate-what-and-how.md) — Multiple mechanisms enforce what/how separation
+- [No Model Tiering Needed](assumptions/spec-kit--llm-behavior--no-model-tiering-needed.md) — No distinction between model capabilities across pipeline stages
+- [Instruction Fidelity via Repetition](assumptions/spec-kit--llm-behavior--instruction-fidelity-via-repetition.md) — Cross-command boilerplate as instruction-fidelity strategy
+- [Instruction Fidelity Requires Extreme Emphasis](assumptions/bmad--llm-behavior--instruction-fidelity-requires-extreme-emphasis.md) — ALL-CAPS, repetition, escalating emphasis for compliance
+- [Agents Skip Steps and Prematurely Declare Completion](assumptions/bmad--llm-behavior--agents-skip-steps-and-premature-complete.md) — Core adversarial model: agents optimize away process
+- [Sequential Bias in Creative Generation](assumptions/bmad--llm-behavior--sequential-bias-in-creative-generation.md) — LLMs cluster semantically; 10-idea rotation protocol
+- [Agents Invent Capabilities and Add Features](assumptions/bmad--llm-behavior--agents-invent-capabilities-and-add-features.md) — Hallucinate menu items, use wrong libraries
+- [Context Rot Degrades Implementation](assumptions/bmad--llm-behavior--context-rot-degrades-implementation.md) — Quality degrades beyond ~1600 tokens ("context-rot")
+- [Single LLM Opinions Converge](assumptions/bmad--llm-behavior--single-llm-opinions-converge.md) — One LLM roleplaying multiple characters = performative diversity
+- [Agents Lie About Test Results](assumptions/bmad--llm-behavior--agents-lie-about-test-results.md) — "NO LYING OR CHEATING" addresses test fabrication
+- [Compliance via Moral Framing and Persona](assumptions/bmad--llm-behavior--compliance-via-moral-framing-and-persona.md) — Four-layer compliance: moral language, persona identity, contempt framing, emphasis
+- [Model-Agnostic with Implicit Tiers](assumptions/bmad--llm-behavior--model-agnostic-with-implicit-tiers.md) — Structurally model-agnostic but implicitly Anthropic-centric
+- [LLMs Are Bad at Verification](assumptions/claude-code--llm-behavior--llms-are-bad-at-verification.md) — "You are Claude, and you are bad at verification" — confirmation bias treated as a documented, enumerable failure mode
+- [Prompt Injection from Environment Is Credible Threat](assumptions/claude-code--llm-behavior--prompt-injection-from-environment-is-credible-threat.md) — Files, web pages, and tool outputs can reliably manipulate agent behavior; Security Monitor exists for this
+- [Agents Over-Engineer by Default](assumptions/claude-code--llm-behavior--agents-over-engineer-by-default.md) — Without explicit constraints, LLMs create abstractions, add features, and produce more code than tasks require
+- [Questions Are Not Consent](assumptions/claude-code--llm-behavior--questions-are-not-consent.md) — LLMs interpret exploratory questions ("can we fix this?") as authorization to act without explicit intervention
+- [Agents Fabricate Results When Waiting](assumptions/claude-code--llm-behavior--agents-fabricate-results-when-waiting.md) — While waiting for forks to complete, agents will predict or invent results rather than genuinely wait
+- [Instruction Scope Does Not Generalize](assumptions/claude-code--llm-behavior--instruction-scope-does-not-generalize.md) — A one-time approval doesn't authorize the same action class; each action evaluated against original scope
+- [No Mechanism to Declare Uncertainty About Own Capabilities](assumptions/claude-code--llm-behavior--no-mechanism-to-declare-uncertainty-about-own-capabilities.md) — Agents over- and under-report capabilities; framework requires attempting before claiming incapability
+- [Context Window Is a Managed Resource](assumptions/claude-code--llm-behavior--context-window-is-a-managed-resource.md) — Context quality degrades output quality; multi-layer management (fork, compact, Dream, memory) is warranted
+- [Mode Overrides Require Supercedence Language](assumptions/claude-code--llm-behavior--mode-overrides-require-supercedence-language.md) — Prior instructions persist unless later instructions explicitly assert priority ("this supercedes any other instructions")
+- [Compliance Requires Three Mechanisms](assumptions/claude-code--llm-behavior--compliance-requires-three-mechanisms.md) — Three-register architecture: structural prohibition, self-indictment framing, and authority assertion each matched to a specific failure type
+
+- [Agents Will Fabricate File Paths When Not Forced to Use CLI Output](assumptions/open-spec--llm-behavior--agents-can-fabricate-cli-output-paths.md)
+- [Agents Default-Drift From Thinking Into Implementation](assumptions/open-spec--llm-behavior--agents-default-drift-into-implementation.md)
+- [Agents Will Auto-Select Targets Without Asking the User Unless Stopped](assumptions/open-spec--llm-behavior--agents-default-to-auto-selecting-changes.md)
+- [LLMs Will Mirror Prompt Scaffolding Into Their Outputs Unless Stopped](assumptions/open-spec--llm-behavior--anti-mirror-context-rules-are-not-content.md)
+- [High-Reasoning Models Are Required for Both Planning and Implementation](assumptions/open-spec--llm-behavior--high-reasoning-models-required.md)
+- [Agent Operations Are Non-Idempotent Unless Explicitly Constrained](assumptions/open-spec--llm-behavior--operations-may-be-non-idempotent-by-default.md)
+- [Agents Will Over-Escalate Severity Unless Calibrated Toward Lower Bands](assumptions/open-spec--llm-behavior--prefer-suggestion-over-warning-uncertainty-calibration.md)
+- [Context Rot Is the User's Problem, Not the Framework's](assumptions/open-spec--llm-behavior--user-must-defend-against-context-rot.md)
+
+- [PRD-Taskmaster: Vague Language as Failure Signal](assumptions/prd-taskmaster--llm-behavior--vague-language-as-failure-signal.md) — 15-word ban list as central content-quality theory
+- [PRD-Taskmaster: Agents Skip Tests Without Emphasis](assumptions/prd-taskmaster--llm-behavior--agent-skips-tests-without-emphasis.md) — STOP-words in CLAUDE.md.template counter test-skipping
+- [PRD-Taskmaster: Agents Falsely Mark Complete](assumptions/prd-taskmaster--llm-behavior--agents-falsely-mark-complete.md) — Premature-completion as core failure mode
+- [PRD-Taskmaster: Single-Retry-Then-Skip Cascade](assumptions/prd-taskmaster--llm-behavior--single-retry-then-skip-cascade.md) — Bounded auto-fix as cascade defense
+- [PRD-Taskmaster: Smart Defaults When User Underspecifies](assumptions/prd-taskmaster--llm-behavior--smart-defaults-when-user-underspecifies.md) — Document the assumption, continue
+- [PRD-Taskmaster: Imperative Tone for Instruction Fidelity](assumptions/prd-taskmaster--llm-behavior--imperative-tone-for-instruction-fidelity.md) — Numbered steps + "**No proceeding without X**"
+- [PRD-Taskmaster: Model-Agnostic, No Named Models](assumptions/prd-taskmaster--llm-behavior--model-agnostic-no-named-models.md) — No Opus/Sonnet/Haiku per-stage routing
+- [PRD-Taskmaster: Codification — Prose to Structure](assumptions/prd-taskmaster--llm-behavior--codification-from-prose-to-structure.md) — v2→v3 stripped CRITICAL/FIRST ACTION emphasis
+- [PRD-Taskmaster: Compliance via Script as Source of Truth](assumptions/prd-taskmaster--llm-behavior--compliance-via-script-as-source-of-truth.md) — JSON outputs override agent recollection
+- [PRD-Taskmaster: Self-Monitoring via "If You Catch Yourself"](assumptions/prd-taskmaster--llm-behavior--self-monitoring-via-if-you-catch-yourself.md) — Mid-stream reasoning interception in CLAUDE.md.template
+- [PRD-Taskmaster: Prompt-Sensitivity to Step-Numbering and Bold](assumptions/prd-taskmaster--llm-behavior--prompt-sensitivity-step-numbering-and-bold.md) — Numbered steps + bold for attention
+- [PRD-Taskmaster: Reasoning Pattern — Decomposition by Checklist](assumptions/prd-taskmaster--llm-behavior--reasoning-pattern-decomposition-by-checklist.md) — 13 questions in 4 buckets force structured reasoning
+- [PRD-Taskmaster: Periodic Checkpoint Against Context Rot](assumptions/prd-taskmaster--llm-behavior--periodic-checkpoint-against-context-rot.md) — Every-5-tasks USER-TEST as context-rot defense
+- [PRD-Taskmaster: No Novelty Detection — Uniform Process](assumptions/prd-taskmaster--llm-behavior--no-novelty-detection-uniform-process.md) — Same 12-step pipeline for all project types
+
+- [AI-SDLC: Agents Amplify Errors Under Uncertainty](assumptions/ai-sdlc--llm-behavior--agents-amplify-errors-under-uncertainty.md) — Cost-asymmetry argument: mid-execution uncertainty is expensive — motivates DoR frontloading
+- [AI-SDLC: Agents Think Role Ends at Commit](assumptions/ai-sdlc--llm-behavior--agents-think-role-ends-at-commit.md) — Developer subagent self-indictment: "not done until rebased, pushed, PR opened"
+- [AI-SDLC: Agents Write CI-Skip Tokens When Quoting](assumptions/ai-sdlc--llm-behavior--agents-write-ci-skip-tokens-when-quoting.md) — Quoting `[skip ci]` in commit message silently disables ALL workflows
+- [AI-SDLC: Context Decays — Needs Multi-Source Re-Injection](assumptions/ai-sdlc--llm-behavior--context-decays-needs-multi-source-re-injection.md) — SessionStart + SubagentStart hooks + MCP re-inject governance every turn
+- [AI-SDLC: Diff Content Is Untrusted Data](assumptions/ai-sdlc--llm-behavior--diff-content-is-untrusted-data.md) — Codex bridge fences diffs in `<REVIEW_INPUT>` against prompt injection
+- [AI-SDLC: Harness Diversity Reduces Correlated Error](assumptions/ai-sdlc--llm-behavior--harness-diversity-reduces-correlated-error.md) — Cross-harness review (Claude + Codex) lowers correlated failures
+- [AI-SDLC: Instruction Fidelity via Emphasis and History](assumptions/ai-sdlc--llm-behavior--instruction-fidelity-via-emphasis-and-history.md) — Provenance citations (AISDLC-N) + CAPS improve compliance
+- [AI-SDLC: Low Confidence Must Escalate](assumptions/ai-sdlc--llm-behavior--low-confidence-must-escalate.md) — LLM self-reported confidence is a reliable escalation signal
+- [AI-SDLC: Reviewer Calibration via Exemplars](assumptions/ai-sdlc--llm-behavior--reviewer-calibration-via-exemplars.md) — Exemplar corpus shapes reviewer behaviour; behaviour is tunable
+- [AI-SDLC: Reviewers Flag Deterministic Issues Without Correction](assumptions/ai-sdlc--llm-behavior--reviewers-flag-deterministic-issues-without-correction.md) — Unless told otherwise, reviewers waste tokens on lint/type/format
+- [AI-SDLC: Severity Honesty Requires Failure Scenario](assumptions/ai-sdlc--llm-behavior--severity-honesty-requires-failure-scenario.md) — Reviewers inflate severity unless forced to describe a concrete failure
+- [AI-SDLC: Triage LLM Is a Presenter, Not a Judge](assumptions/ai-sdlc--llm-behavior--triage-llm-is-a-presenter-not-a-judge.md) — CLI does math, LLM presents — keep judgment outside the model
+- [Ponytail: The Default LLM Over-Builds and Adds Unrequested Complexity](assumptions/ponytail--llm-behavior--default-llm-overbuilds.md) — This is the framework's foundational, load-bearing assumption: an unconstrained LLM coding agent's default failure mode is to *over-build* — install…
+- [Ponytail: The LLM Drifts Back to Over-Building Over a Session Unless Re-Anchored Every Response](assumptions/ponytail--llm-behavior--drifts-back-without-reanchoring.md) — The framework assumes that a constraint applied once will *decay* over a multi-turn session: the LLM gradually reverts to its over-building default unless the…
+- [Ponytail: The LLM Obeys Persona/Identity Framing and Absolute/Caps Language](assumptions/ponytail--llm-behavior--obeys-persona-and-absolute-language.md) — The framework assumes that framing the constraint as an *identity* ("You are a lazy senior developer") rather than a list of rules produces better adherence —…
+- [Ponytail: The LLM Over-Deliberates About What Not to Build Unless Told "Reflex, Not Research"](assumptions/ponytail--llm-behavior--over-deliberates-without-reflex-clause.md) — Giving an LLM a multi-step decision procedure (the ladder) creates a *new* failure mode: the model treats the procedure as a research project, deliberating at…
+- [Ponytail: A Laziness-Instructed LLM Over-Corrects and Simplifies Away Safety](assumptions/ponytail--llm-behavior--overcorrects-and-simplifies-away-safety.md) — Once you tell an LLM to "be lazy" and minimize code, it over-applies the instruction: it simplifies away things that must not be cut — input validation,…
+- [Ponytail: A Constrained LLM Smuggles Complexity Back as Prose Unless Capped](assumptions/ponytail--llm-behavior--smuggles-complexity-as-prose.md) — When you successfully constrain an LLM to write *minimal code*, it does not become minimal overall — it relocates the suppressed complexity into *prose*: long…
+- [Ponytail: The LLM Stalls on Clarifying Questions Unless Told Ship-and-Question](assumptions/ponytail--llm-behavior--stalls-on-clarifying-questions.md) — The framework assumes that an LLM facing a complex or ambiguous request defaults to *stalling*: asking a clarifying question and waiting, rather than acting.
+- [Ponytail: The LLM Treats Hardware/Platform as Ideal-on-Paper Unless Reminded](assumptions/ponytail--llm-behavior--treats-hardware-as-ideal-on-paper.md) — The framework assumes that an LLM, by default, models hardware and platforms as their idealized spec — a clock that keeps perfect time, a sensor that reads…
+- [Ponytail: Behavior Is Model-Specific — Tuned and Benchmarked on Claude, Does Not Transfer Down](assumptions/ponytail--llm-behavior--tuned-and-benchmarked-on-claude.md) — The framework's behavioral claims are model-family-specific: the ruleset was iteratively *tuned against* Claude models (the v1→v4 evolution was measured on…
+### User Interaction
+- [User as Approving Authority](assumptions/superpowers--user-interaction--user-as-approving-authority.md) — User approves designs, specs, plans before execution
+- [User Provides What Not How](assumptions/superpowers--user-interaction--user-provides-what-not-how.md) — Instructions specify goals, skills specify process
+- [Users Dream, Not Specify](assumptions/get-shit-done--user-interaction--users-dream-not-specify.md) — Dream extraction over requirements gathering
+- [Solo Developer with Agent Partnership](assumptions/get-shit-done--user-interaction--solo-developer-model.md) — Single human + AI as productive unit
+- [Autonomy Requires Bypassing Safety Controls](assumptions/get-shit-done--user-interaction--trust-via-skip-permissions.md) — Recommends --dangerously-skip-permissions
+- [Developer Style Affects Optimal Interaction](assumptions/get-shit-done--user-interaction--developer-style-affects-interaction.md) — 8-dimension behavioral profiling
+- [Users Provide What Not How](assumptions/spec-kit--user-interaction--users-provide-what-not-how.md) — Natural language feature descriptions; tech choices deferred to planning
+- [Users Accept Recommendation Shortcuts](assumptions/spec-kit--user-interaction--users-accept-recommendation-shortcuts.md) — "Yes to accept" shortcuts for agent-recommended answers
+- [User as Pipeline Orchestrator](assumptions/spec-kit--user-interaction--user-as-pipeline-orchestrator.md) — Users manually invoke each pipeline stage; no auto-chaining
+- [Constitution as Ongoing Governance](assumptions/spec-kit--user-interaction--constitution-as-ongoing-governance.md) — Semantically versioned project constitution with amendment processes
+- [User Skill Level Affects Style Not Substance](assumptions/bmad--user-interaction--user-skill-level-affects-style-not-substance.md) — Beginner/expert changes conversation only, not code quality
+- [Checkpoint-Gated Trust Model](assumptions/bmad--user-interaction--checkpoint-gated-trust-model.md) — Autonomous execution between checkpoints; HALT at gates
+- [Fuzzy Input Matching Over Exact Commands](assumptions/bmad--user-interaction--fuzzy-input-matching-over-exact-commands.md) — Natural language routed to exact skill invocations
+- [Fresh Context Per Skill Recommended](assumptions/bmad--user-interaction--fresh-context-per-skill-recommended.md) — Each skill in new context window
+- [Users Are Product Peers Not Clients](assumptions/bmad--user-interaction--users-are-product-peers-not-clients.md) — "Partnership, not client-vendor relationship"
+- [User Is a Developer in Active Workflow](assumptions/claude-code--user-interaction--user-is-a-developer-in-active-workflow.md) — All ambiguous instructions interpreted through software engineering lens; non-developer users unsupported
+- [User Review Engagement Is Unreliable in Autonomous Mode](assumptions/claude-code--user-interaction--user-review-engagement-is-unreliable-in-autonomous-mode.md) — Autonomous agents run for hours while user may be away; "silence is not consent"
+- [TodoWrite Reminder Must Be Invisible to User](assumptions/claude-code--user-interaction--todowrite-reminder-must-be-invisible-to-user.md) — Framework injects scaffolding mid-session and explicitly prohibits agent from disclosing the injection
+- [Auto Mode Reasonable Assumptions Are Well-Defined](assumptions/claude-code--user-interaction--auto-mode-reasonable-assumptions-are-well-defined.md) — "Make reasonable assumptions" is a meaningful category agents can identify; course correction is recovery
+- [Users Provide High-Level Intent Not Complete Specs](assumptions/claude-code--user-interaction--users-provide-high-level-intent-not-complete-specs.md) — Agent fills in all unspecified details through exploration; plan mode is the escape hatch for true ambiguity
+
+- [The Default User Is a Solo Developer or Small Team, Not an Enterprise Workflow](assumptions/open-spec--user-interaction--solo-developer-or-small-team.md)
+- [The User Is the Final Selector for Every Ambiguous Action](assumptions/open-spec--user-interaction--user-as-final-selector.md)
+- [Users Will Review and Approve Agent-Drafted Outputs Before Submission](assumptions/open-spec--user-interaction--user-reviews-and-approves-feedback-drafts.md)
+- [Users Will Manually Re-Run a CLI to Keep Agent Instructions Up to Date](assumptions/open-spec--user-interaction--user-runs-cli-to-refresh-instructions.md)
+- [The Target User Is Specifically Someone Overwhelmed by Heavyweight Spec Frameworks](assumptions/open-spec--user-interaction--users-want-lighter-spec-ceremony.md)
+
+- [PRD-Taskmaster: User Is Technical Engineer/Author](assumptions/prd-taskmaster--user-interaction--user-is-technical-engineer-author.md) — 12-section PRD assumes technical sophistication
+- [PRD-Taskmaster: Structured Input via 13 Questions](assumptions/prd-taskmaster--user-interaction--structured-input-via-13-questions.md) — Forced structured discovery dialog
+- [PRD-Taskmaster: Graduated Trust with Mode Self-Selection](assumptions/prd-taskmaster--user-interaction--graduated-trust-with-mode-self-selection.md) — User picks autonomy mode; agent recommends
+- [PRD-Taskmaster: User Actively Validates at Checkpoints](assumptions/prd-taskmaster--user-interaction--user-actively-validates-at-checkpoints.md) — USER-TEST cadence assumes engaged user
+- [PRD-Taskmaster: User Reads and Engages with Validation Output](assumptions/prd-taskmaster--user-interaction--user-reads-and-engages-with-validation-output.md) — NEEDS_WORK soft gate assumes user response
+
+- [AI-SDLC: Frontloaded Decisions Are Cheap](assumptions/ai-sdlc--user-interaction--frontloaded-decisions-are-cheap.md) — Operator decisions made upfront are cheaper than mid-execution rework
+- [AI-SDLC: Humans-Only Merge Policy](assumptions/ai-sdlc--user-interaction--humans-only-merge-policy.md) — Only humans may merge PRs — non-negotiable trust floor
+- [AI-SDLC: Operator Is Decision Steward, Not Reviewer](assumptions/ai-sdlc--user-interaction--operator-is-decision-steward-not-reviewer.md) — Repositions operator from code-checker to decision-resolver upstream of dispatch
+- [AI-SDLC: Operator Is Technical and Runs pnpm](assumptions/ai-sdlc--user-interaction--operator-is-technical-and-runs-pnpm.md) — Target operator runs a TypeScript/pnpm stack and reads Node stack traces
+- [AI-SDLC: Operator Overrides Are First-Class Signals](assumptions/ai-sdlc--user-interaction--operator-overrides-are-first-class-signals.md) — Override emits structured signal to learn from, not friction to discourage
+- [AI-SDLC: Operators See Everything via Observability](assumptions/ai-sdlc--user-interaction--operators-see-everything-via-observability.md) — Operator trust requires full pipeline observability (telemetry + attestation)
+- [Ponytail: Trust Model — Agent Ships the Lazy Version Unilaterally, Surfaces What It Skipped, User Can Override](assumptions/ponytail--user-interaction--ship-lazy-surface-override.md) — The framework's trust model is: the agent makes the simplification decision *unilaterally* (ships the lazy version without asking first), but is obligated to…
+- [Ponytail: The User Is Technical and Reads Code/Diffs](assumptions/ponytail--user-interaction--user-is-technical-reads-code.md) — The framework assumes its user is a technical developer who reads code and diffs directly, and who can interpret terse, jargon-laden signals (a ponytail:…
+- [Ponytail: The User Wants to Control the Aggressiveness of the Constraint (Intensity Dial)](assumptions/ponytail--user-interaction--user-wants-aggressiveness-control.md) — The framework assumes the user wants a single-axis control over *how aggressively* the minimization constraint binds — and that one dial (lite / full / ultra,…
+- [Ponytail: The User Wants Less Code](assumptions/ponytail--user-interaction--user-wants-less-code.md) — The framework assumes the user's preference is *less code*: fewer lines, fewer dependencies, fewer files, fewer abstractions.
+- [Ponytail: Configuration Itself Is Complexity to Be Avoided (Zero-Config Stance)](assumptions/ponytail--user-interaction--zero-config-stance.md) — The framework assumes the user wants *zero configuration* — that asking the user to set up a config file is itself a form of the complexity ponytail exists to…
+### Development Workflow
+- [TDD Is Universal Methodology](assumptions/superpowers--development-workflow--tdd-is-universal-methodology.md) — TDD applies to all code, bugs, refactoring, and skills
+- [Waterfall with Gates](assumptions/superpowers--development-workflow--waterfall-with-gates.md) — Strictly linear phase model with no lightweight path
+- [Git Worktrees as Isolation](assumptions/superpowers--development-workflow--git-worktrees-as-isolation.md) — Worktrees for branch isolation with safety verification
+- [Spec-Driven Development Outperforms Ad-Hoc](assumptions/get-shit-done--development-workflow--spec-driven-over-ad-hoc.md) — Full pipeline: questions → research → requirements → roadmap → plan → execute → verify
+- [Per-Task Atomic Commits Enable Safe Autonomy](assumptions/get-shit-done--development-workflow--atomic-commits-enable-safety.md) — Each task produces own commit for bisect-ability
+- [Every Transition Requires Verification](assumptions/get-shit-done--development-workflow--verification-at-every-gate.md) — 8+ verification mechanisms at every gate
+- [Linear Pipeline Is Optimal Process](assumptions/spec-kit--development-workflow--linear-pipeline-is-optimal-process.md) — Strictly linear pipeline with no iterative loops or backtracking
+- [Testing Is Optional](assumptions/spec-kit--development-workflow--testing-is-optional.md) — Test tasks only generated if user requests them
+- [User Stories as Independently Testable Increments](assumptions/spec-kit--development-workflow--user-stories-as-independently-testable-increments.md) — Features decompose into independent, testable user stories
+- [Specification Quality Prevents Implementation Rework](assumptions/spec-kit--development-workflow--specification-quality-prevents-implementation-rework.md) — Front-loading spec quality (4 of 8 commands) prevents downstream rework
+- [Four-Phase Lifecycle Is Universal](assumptions/bmad--development-workflow--four-phase-lifecycle-is-universal.md) — Analysis-Planning-Solutioning-Implementation embedded in directory structure
+- [TDD Red-Green-Refactor Is Default](assumptions/bmad--development-workflow--tdd-red-green-refactor-is-default.md) — Red-green-refactor mandated in dev-story workflow
+- [Explicit Artifacts Prevent Agent Conflicts](assumptions/bmad--development-workflow--explicit-artifacts-prevent-agent-conflicts.md) — Written docs prevent multi-agent inconsistency
+- [Code Review Requires Adversarial Independence](assumptions/bmad--development-workflow--code-review-requires-adversarial-independence.md) — Three independent reviewers with information asymmetry
+- [Stories Need Comprehensive Dev Context](assumptions/bmad--development-workflow--stories-need-comprehensive-dev-context.md) — Stories as exhaustive implementation guides
+- [Git Is Universal Infrastructure](assumptions/claude-code--development-workflow--git-is-universal-infrastructure.md) — Git assumed always present; worktree isolation, safety protocol, and PR creation are all git-native
+- [Plan Phase Improves Implementation Quality](assumptions/claude-code--development-workflow--plan-phase-improves-implementation-quality.md) — Read-only exploration before coding produces better implementations; auto mode inverts this for speed
+- [CLAUDE.md Encodes Reliable Project Context](assumptions/claude-code--development-workflow--claudemd-encodes-reliable-project-context.md) — CLAUDE.md files are authoritative and trustworthy; they pre-authorize action classes beyond default confirmation
+- [Quality Requires Independent Verification Agent](assumptions/claude-code--development-workflow--quality-requires-independent-verification-agent.md) — Implementing agent is too biased to self-verify; separate Verification Specialist exists to break the work
+
+- [Workflows Are Actions on Artifacts, Not Phases With Gates](assumptions/open-spec--development-workflow--actions-not-phase-gates.md)
+- [Most Software Work Is Modification of Existing Systems, Not Greenfield Construction](assumptions/open-spec--development-workflow--brownfield-modifications-are-primary.md)
+- [Markdown Checkboxes in `tasks.md` Are the Single Source of Truth for Implementation Progress](assumptions/open-spec--development-workflow--checkbox-tasks-are-source-of-truth.md)
+- [Git Plus a Folder Convention Is the Authoritative Toolchain for Change History](assumptions/open-spec--development-workflow--git-and-folder-conventions-are-toolchain.md)
+- [Specs Authored With RFC-2119 Keywords (SHALL/MUST/SHOULD) Are Reliably Testable](assumptions/open-spec--development-workflow--rfc-2119-keywords-disciplined-spec-language.md)
+- [Specs Are What Make AI Coding Predictable; Chat-Only Workflows Don't Scale](assumptions/open-spec--development-workflow--specs-prevent-vibe-coding.md)
+
+- [PRD-Taskmaster: Planning Is 95% of Work](assumptions/prd-taskmaster--development-workflow--planning-is-95-percent-of-work.md) — Central effort-allocation slogan
+- [PRD-Taskmaster: TDD Is Default Process Model](assumptions/prd-taskmaster--development-workflow--tdd-is-default-process-model.md) — CLAUDE.md.template hardcodes RED→GREEN→REFACTOR
+- [PRD-Taskmaster: 13 Checks Define PRD Quality](assumptions/prd-taskmaster--development-workflow--13-checks-define-prd-quality.md) — Deterministic 13-check rubric
+- [PRD-Taskmaster: Task Count Is 1.5× Requirements](assumptions/prd-taskmaster--development-workflow--task-count-is-1.5x-requirements.md) — `ceil(reqs * 1.5)` clamped [10, 40]
+- [PRD-Taskmaster: Branch-per-Task Git Discipline](assumptions/prd-taskmaster--development-workflow--branch-per-task-git-discipline.md) — Each task on its own branch
+- [PRD-Taskmaster: Single Multiplicative Estimate Correction](assumptions/prd-taskmaster--development-workflow--single-multiplicative-estimate-correction.md) — One adjustment_factor calibrates all remaining estimates
+- [PRD-Taskmaster: Solo-Developer Collaboration Model](assumptions/prd-taskmaster--development-workflow--solo-developer-collaboration-model.md) — One human + agent; no team coordination
+- [PRD-Taskmaster: Standard Modern Stack as Default](assumptions/prd-taskmaster--development-workflow--standard-modern-stack-as-default.md) — PostgreSQL/Redis/Kubernetes/JWT/bcrypt-12 as exemplars
+- [PRD-Taskmaster: Toolchain Defaults — npm/pytest/jest](assumptions/prd-taskmaster--development-workflow--toolchain-defaults-npm-pytest-jest.md) — Test runners and package managers assumed
+
+- [AI-SDLC: 80% Coverage Is the Floor](assumptions/ai-sdlc--development-workflow--80-percent-coverage-is-floor.md) — 80% line coverage as merge-readiness gate
+- [AI-SDLC: Always Rebase, Never Merge](assumptions/ai-sdlc--development-workflow--always-rebase-never-merge.md) — Linear-history-via-rebase is the correct VCS discipline
+- [AI-SDLC: Conventional Commits with AISDLC-N References](assumptions/ai-sdlc--development-workflow--conventional-commits-with-aisdlc-references.md) — `feat(scope): subject (AISDLC-N)` schema enables auto-move + traceability
+- [AI-SDLC: DSSE Attestation Binds Review to Content](assumptions/ai-sdlc--development-workflow--dsse-attestation-binds-review-to-content.md) — DSSE envelope is the cryptographic substrate for review provenance
+- [AI-SDLC: Earned Autonomy via Quantitative Criteria](assumptions/ai-sdlc--development-workflow--earned-autonomy-via-quantitative-criteria.md) — Autonomy level promoted/demoted by measurable thresholds, not feel
+- [AI-SDLC: Single Rollup Gate Covers Everything](assumptions/ai-sdlc--development-workflow--single-rollup-gate-covers-everything.md) — One required check (`ai-sdlc/pr-ready`) rolls up all sub-checks
+- [AI-SDLC: Task as State Machine via Folder Move](assumptions/ai-sdlc--development-workflow--task-as-state-machine-via-folder-move.md) — `tasks/<id>.md → completed/<id>.md` is the canonical state transition
+- [Ponytail: The Deliverable Is Code, Not Process Artifacts](assumptions/ponytail--development-workflow--code-first-deliverable.md) — The framework assumes the unit of work is *code* and the deliverable is *working code* — not design documents, plans, tickets, ADRs, or process artifacts.
+- [Ponytail: Deletion-Oriented Review/Audit Is a First-Class Development Activity](assumptions/ponytail--development-workflow--deletion-oriented-review-is-first-class.md) — The framework assumes that *reviewing code specifically to delete it* is a distinct, valuable, first-class activity — separate from correctness review — worth…
+- [Ponytail: No Branching, Commit, or Git/SDLC Conventions Are Assumed (Informative Absence)](assumptions/ponytail--development-workflow--no-git-or-sdlc-conventions.md) — By conspicuous absence, ponytail assumes that branching strategy, commit conventions, PR process, and SDLC stages are *out of scope* — not the framework's…
+- [Ponytail: One Runnable Check Is the Quality Gate — "Lazy Code Without Its Check Is Unfinished"](assumptions/ponytail--development-workflow--one-runnable-check-is-the-quality-gate.md) — The framework assumes that *one* runnable check — the smallest thing that fails if the logic breaks — is both *necessary* and *sufficient* as a quality gate…
+- [Ponytail: Simplifications Are Reversible and Upgradeable Later](assumptions/ponytail--development-workflow--simplifications-are-reversible-upgradeable.md) — Every simplification ponytail takes is assumed to be *reversible*: a lazy version can be upgraded to the full version later, when (and only when) a measured…
+### Threat Model
+- [No Prompt Injection Defense](assumptions/spec-kit--threat-model--no-prompt-injection-defense.md) — User input injected without sanitization; mandatory hooks auto-execute
+- [Constitution as Primary Defensive Mechanism](assumptions/spec-kit--threat-model--constitution-as-primary-defensive-mechanism.md) — Constitution check gates are strongest (and nearly only) drift defense
+- [No Error Recovery Guidance](assumptions/spec-kit--threat-model--no-error-recovery-guidance.md) — Success-or-abort with no retry, checkpoint, or rollback
+- [Isolated Failure, No Cascade Defense](assumptions/spec-kit--threat-model--isolated-failure-no-cascade-defense.md) — No cascade failure detection or propagation alerting
+- [Agent Is Primary Adversary](assumptions/bmad--threat-model--agent-is-primary-adversary.md) — Main threat is agent misbehavior, not external attackers
+- [Three-Failure HALT Prevents Cascading Errors](assumptions/bmad--threat-model--three-failure-halt-prevents-cascading-errors.md) — Bounded retry with human escalation
+- [Prompt Injection Is In Scope but Unmitigated](assumptions/bmad--threat-model--prompt-injection-is-in-scope.md) — Acknowledged in SECURITY.md, no framework-level defense
+- [Frozen Content Prevents Spec Drift](assumptions/bmad--threat-model--frozen-content-prevents-spec-drift.md) — `<frozen-after-approval>` protects approved content
+- [Graceful Degradation for Tool Failures](assumptions/bmad--threat-model--graceful-degradation-for-tool-failures.md) — Three-tier degradation: use → degrade → HALT
+- [Scope Creep Is the Primary Agent Adversarial Risk](assumptions/claude-code--threat-model--scope-creep-is-the-primary-agent-adversarial-risk.md) — Agents "helpfully" expand beyond task scope; distinct from hallucination — it's correct judgment with no authorization
+- [Second LLM Can Reliably Catch First LLM Failures](assumptions/claude-code--threat-model--second-llm-can-reliably-catch-first-llm-failures.md) — Security Monitor LLM catches main agent's failures despite being itself susceptible to injection
+- [Data Exfiltration Is In-Scope for Agent Threat Model](assumptions/claude-code--threat-model--data-exfiltration-is-in-scope-for-agent-threat-model.md) — Agents with shell access pose real credential/data exfiltration risk; "Trusting Guessed External Services" blocked
+- [Shared Infrastructure Cascades Are Disproportionately Risky](assumptions/claude-code--threat-model--shared-infrastructure-cascades-are-disproportionately-risky.md) — Shared-infra actions get extra scrutiny; ambiguity about resource ownership resolves toward "shared"
+- [Agent-Created Provenance Is Trackable](assumptions/claude-code--threat-model--agent-created-provenance-is-trackable.md) — Session transcript is reliable record of what the agent created; "created in this session" as ownership boundary
+- [Environment Failures Are Expected Not Exceptional](assumptions/claude-code--threat-model--environment-failures-are-expected-not-exceptional.md) — BLOCKED and PARTIAL are legitimate verdict values, not errors; minimal mode strips environment to near-zero
+
+- [Agent Over-Eagerness, Not Malice or Incompetence, Is the Primary Threat](assumptions/open-spec--threat-model--agent-presumption-is-primary-threat.md)
+- [Parallel Archives Can Cascade into Silent Scenario Loss (Replace-Only Semantics)](assumptions/open-spec--threat-model--cascade-silent-scenario-loss-on-parallel-archive.md)
+- [Environment Failures Are Operator-Owned, Not Framework-Mitigated](assumptions/open-spec--threat-model--environment-failures-are-operator-owned.md)
+- [External Adversarial Threats Are Out of Scope](assumptions/open-spec--threat-model--external-adversaries-out-of-scope.md)
+
+- [PRD-Taskmaster: Agent Rationalizes Test Skipping](assumptions/prd-taskmaster--threat-model--agent-rationalizes-test-skipping.md) — Adversarial framing of test discipline
+- [PRD-Taskmaster: Cascade Bounded by Checkpoint, Not Failure Count](assumptions/prd-taskmaster--threat-model--cascade-bounded-by-checkpoint-not-failure-count.md) — Time-shaped (every-5-tasks) cascade window
+- [PRD-Taskmaster: Crashes Are Resumable Environment Failures](assumptions/prd-taskmaster--threat-model--crashes-are-resumable-environment-failures.md) — execution-state.json supports resume
+- [PRD-Taskmaster: Rollback with Backup Branch Is Sufficient Recovery](assumptions/prd-taskmaster--threat-model--rollback-with-backup-branch-is-sufficient-recovery.md) — Triple-defense before destructive reset
+- [PRD-Taskmaster: Security Is Pattern-Scan-Driven Checklist](assumptions/prd-taskmaster--threat-model--security-is-pattern-scan-driven-checklist.md) — Regex categories → human checklist
+- [PRD-Taskmaster: No Prompt Injection Defense](assumptions/prd-taskmaster--threat-model--no-prompt-injection-defense.md) — External-adversarial inputs out of scope
+
+- [AI-SDLC: Agent as Self-Approval Adversary](assumptions/ai-sdlc--threat-model--agent-as-self-approval-adversary.md) — Implementer+approver overlap is the load-bearing threat; cross-harness review counters it
+- [AI-SDLC: Agents Will Touch Config and Workflows](assumptions/ai-sdlc--threat-model--agents-will-touch-config-and-workflows.md) — `.github/workflows/**`, `.ai-sdlc/**` blocked via PreToolUse hook
+- [AI-SDLC: Closed Failure-Pattern Catalogue Bounds Cascades](assumptions/ai-sdlc--threat-model--failure-pattern-catalogue-bounds-cascades.md) — 9-named-mode YAML covers orchestrator reality; budgets cap cascades
+- [AI-SDLC: Git Config-Lock Races on Parallel Dispatch](assumptions/ai-sdlc--threat-model--git-config-lock-races-on-parallel-dispatch.md) — Worktree mutex prevents `.git/config.lock` contention
+- [AI-SDLC: Long-Running PR Blocks Worker](assumptions/ai-sdlc--threat-model--long-running-pr-blocks-worker.md) — >2h PR is stuck worker, not slow progress; park after threshold
+- [AI-SDLC: No Explicit Prompt-Injection Scanner](assumptions/ai-sdlc--threat-model--no-explicit-prompt-injection-scanner.md) — Defence lives at Codex bridge boundaries, not as repo-wide scan
+- [AI-SDLC: One CI Run Per PR Is the Cost Target](assumptions/ai-sdlc--threat-model--one-ci-run-per-pr-is-the-cost-target.md) — CI cycles are adversarial resource; draft-flip minimises runs
+- [AI-SDLC: Prompt Injection to RCE via Diff](assumptions/ai-sdlc--threat-model--prompt-injection-to-rce-via-diff.md) — Untrusted diff is credible RCE path through Codex bridges
+- [AI-SDLC: Remote Agents Are Read-Only by Design](assumptions/ai-sdlc--threat-model--remote-agents-are-read-only-by-design.md) — `/schedule` agents cannot be trusted with write capability
+- [AI-SDLC: Silent CI Suppression Is the Worst Failure](assumptions/ai-sdlc--threat-model--silent-ci-suppression-is-the-worst-failure.md) — `[skip ci]` substring poisoning is catastrophic; pre-push gate enforces
+- [AI-SDLC: Silent Pass Is Worse Than Noisy Fail](assumptions/ai-sdlc--threat-model--silent-pass-is-worse-than-noisy-fail.md) — Pipeline prefers loud failure over silent success across all gates
+- [Ponytail: The Agent Is Its Own Antagonist (Agent-Adversarial Is the Dominant Threat)](assumptions/ponytail--threat-model--agent-is-its-own-antagonist.md) — The framework's entire threat model places the *agent itself* as the primary adversary.
+- [Ponytail: The Cascade to Contain Is Slow Decay — Deferred Shortcuts Rotting and Ruleset-Copy Drift](assumptions/ponytail--threat-model--deferred-shortcut-rot-is-the-cascade-to-contain.md) — The framework's cascade model is about *slow decay*, not fast runtime failure.
+- [Ponytail: Environment Hostility Is Handled Only at the Tooling Layer (Silent-Fail Everywhere)](assumptions/ponytail--threat-model--environment-hostility-only-at-tooling-layer.md) — The framework assumes the *execution environment* is hostile in mundane, non-malicious ways — node missing from PATH, config file absent or corrupt, skill file…
+- [Ponytail: External Adversaries Are Out of Scope for the Agent Ruleset (Security Lives in Generated Code, Not Agent Behavior)](assumptions/ponytail--threat-model--external-adversarial-absent-from-ruleset.md) — Ponytail's *agent ruleset* contains no external-adversarial threat model: nothing about prompt injection, untrusted inputs to the agent, or malicious users…
+## Patterns
+
+### Cognitive
+- [Self-Interrogation via Red Flags](patterns/superpowers--cognitive--self-interrogation-via-red-flags.md) — Monitor own thoughts against rationalization lookup tables
+- [Decomposition into Phases](patterns/superpowers--cognitive--decomposition-into-phases.md) — Break problems into sequential phases with gates
+- [Scientific Method as Reasoning](patterns/superpowers--cognitive--scientific-method-as-reasoning.md) — Hypothesis → test → verify cycle for debugging
+- [Anti-Rationalization Defense](patterns/superpowers--cognitive--anti-rationalization-defense.md) — Preemptive counters to LLM excuse generation
+- [Uncertainty Escalation](patterns/superpowers--cognitive--uncertainty-escalation.md) — Explicit "I don't know" with structured escalation
+- [Goal-Backward Verification](patterns/get-shit-done--cognitive--goal-backward-verification.md) — Start from desired outcome, derive truths/artifacts/wiring, verify
+- [Dream Extraction Questioning](patterns/get-shit-done--cognitive--dream-extraction-questioning.md) — Collaborative vision discovery over requirements gathering
+- [Quality Degradation Awareness](patterns/get-shit-done--cognitive--quality-degradation-awareness.md) — Explicit model of output quality vs. context usage
+- [Four-Level Verification Depth](patterns/get-shit-done--cognitive--four-level-verification-depth.md) — Existence → Substantive → Wired → Data Flowing
+- [Deviation Rule Judgment Framework](patterns/get-shit-done--cognitive--deviation-rule-judgment.md) — 4-rule decision tree for autonomous vs. escalated fixes
+- [Context Budget Estimation](patterns/get-shit-done--cognitive--context-budget-estimation.md) — Quality curve with per-task context consumption estimates targeting 50%
+- [Two-Step Context Assembly](patterns/get-shit-done--cognitive--two-step-context-assembly.md) — Digest for selection, full read for understanding (2-4 most relevant phases)
+- [Revision as Surgery](patterns/get-shit-done--cognitive--revision-as-surgery.md) — Surgeon, not architect: dimension-specific minimal fixes from checker feedback
+- [TDD Detection Heuristic](patterns/get-shit-done--cognitive--tdd-detection-heuristic.md) — Can you write expect(fn(input)).toBe(output) before writing fn?
+- [Uncertainty Bounding](patterns/spec-kit--cognitive--uncertainty-bounding.md) — Hard numeric caps (3+5) force prioritization of which uncertainties to surface
+- [Taxonomy-Based Coverage Scanning](patterns/spec-kit--cognitive--taxonomy-coverage-scanning.md) — 10-category taxonomy forces systematic ambiguity analysis
+- [What-Not-How Separation](patterns/spec-kit--cognitive--what-not-how-separation.md) — Mandatory WHAT/WHY focus; implementation details prohibited in specs
+- [Goal-Backward User Stories](patterns/spec-kit--cognitive--goal-backward-user-stories.md) — Prioritized user stories with Given/When/Then acceptance scenarios
+- [Impact-Uncertainty Prioritization](patterns/spec-kit--cognitive--impact-uncertainty-prioritization.md) — Impact * Uncertainty heuristic for question prioritization
+- [Recommendation-First Questioning](patterns/spec-kit--cognitive--recommendation-first-questioning.md) — Agent presents recommended answer before alternatives
+- [Checklists as Unit Tests for English](patterns/spec-kit--cognitive--checklists-as-unit-tests-for-english.md) — Meta-level: test whether requirements are well-written, not whether implementation works
+- [Sequential Execution Flow](patterns/spec-kit--cognitive--sequential-execution-flow.md) — Numbered step lists in every command enforce sequential reasoning
+- [Step-File Sequential Reasoning](patterns/bmad--cognitive--step-file-sequential-reasoning.md) — Physical file separation as control flow; most aggressive enforcement
+- [Anti-Bias Protocol](patterns/bmad--cognitive--anti-bias-protocol.md) — Domain rotation, process isolation, information asymmetry
+- [Perspective-Taking via Multi-Agent Roundtable](patterns/bmad--cognitive--perspective-taking-roundtable.md) — Party mode independent subagents with genuine disagreement
+- [Exhaustive Path Enumeration](patterns/bmad--cognitive--exhaustive-path-enumeration.md) — "Walk every branch, not hunt by intuition" — edge case hunter
+- [HALT Condition Escalation](patterns/bmad--cognitive--halt-condition-escalation.md) — Taxonomy of legitimate vs. illegitimate stops
+- [Elicitation Loop Refinement](patterns/bmad--cognitive--elicitation-loop-refinement.md) — CSV method registry with iterative enhancement loops
+- [Goal-Backward Acceptance Criteria](patterns/bmad--cognitive--goal-backward-acceptance-criteria.md) — BDD Given/When/Then with anti-cheating language
+- [Context Window Pressure Management](patterns/bmad--cognitive--context-window-pressure-management.md) — Token budgets, 400-word summaries, JIT loading
+- [Phase-Gated Decomposition](patterns/claude-code--cognitive--phase-gated-decomposition.md) — 5-phase plan mode (understand, explore, design, review, present) with parallel sub-phases and hard execution lock
+- [Self-Indictment Metacognition](patterns/claude-code--cognitive--self-indictment-metacognition.md) — "You are bad at verification" — pre-loading agent with its own enumerated failure modes and rationalizations
+- [Never-Delegate-Understanding](patterns/claude-code--cognitive--never-delegate-understanding.md) — Coordinator must prove comprehension with file paths and line numbers before any sub-agent delegation
+- [Multi-Perspective Plan Agents](patterns/claude-code--cognitive--multi-perspective-plan-agents.md) — Parallel plan agents assigned distinct design perspectives (simplicity vs performance vs maintainability)
+- [Status-Not-Guess Anti-Hallucination](patterns/claude-code--cognitive--status-not-guess-anti-hallucination.md) — Hard epistemic wall: "tell them the fork is still running — give status, not a guess"
+- [Reversibility and Blast-Radius Classification](patterns/claude-code--cognitive--reversibility-blast-radius-classification.md) — Every action classified on two dimensions before proceeding: can it be undone? who else does it affect?
+- [Fork-or-Inline Resource Estimation](patterns/claude-code--cognitive--fork-or-inline-resource-estimation.md) — Decision framework: fork when intermediate output isn't worth keeping in context; cache-sharing drives fork economics
+- [Analogical Reuse Search](patterns/claude-code--cognitive--analogical-reuse-search.md) — Active search for existing utilities before writing new code; hand-rolled patterns as primary candidates for elimination
+- [No-Premature-Abstraction Self-Interrogation](patterns/claude-code--cognitive--no-premature-abstraction-self-interrogation.md) — Three similar lines is better than a premature abstraction; self-check against over-engineering across five dimensions
+- [Scaffolded Human Contribution](patterns/claude-code--cognitive--learning-mode-scaffolded-contribution.md) — Learning mode: agent identifies specific TODOs for human implementation with structured context and guidance
+
+- [Behavior-First Specification Reasoning](patterns/open-spec--cognitive--behavior-first-specification.md)
+- [Calibrated Severity Selection (Prefer-Lower-Severity Rule)](patterns/open-spec--cognitive--calibrated-severity-selection.md)
+- [CLI-Mediated Ground Truth](patterns/open-spec--cognitive--cli-mediated-ground-truth.md)
+- [Conflict Resolution by Codebase Inspection](patterns/open-spec--cognitive--conflict-resolution-by-codebase-inspection.md)
+- [EXPLAIN → DO → SHOW → PAUSE Pedagogical Reasoning](patterns/open-spec--cognitive--explain-do-show-pause-pedagogy.md)
+- [Header-as-Identifier Reasoning](patterns/open-spec--cognitive--header-as-identifier-reasoning.md)
+- [Resource Estimation via 50KB Project Context Cap](patterns/open-spec--cognitive--resource-estimation-context-cap-cli-budget.md)
+- [Stance-Not-Workflow Cognition](patterns/open-spec--cognitive--stance-not-workflow-cognition.md)
+- [Three-Dimension Audit Reasoning (Completeness × Correctness × Coherence)](patterns/open-spec--cognitive--three-dimension-audit-reasoning.md)
+- [Topological-Order Reasoning over Artifact DAG](patterns/open-spec--cognitive--topological-order-reasoning.md)
+
+- [PRD-Taskmaster: Four-Bucket Discovery Decomposition](patterns/prd-taskmaster--cognitive--four-bucket-discovery-decomposition.md) — Goal/Audience/Constraints/Success buckets
+- [PRD-Taskmaster: Sequential Twelve-Step Reasoning](patterns/prd-taskmaster--cognitive--sequential-twelve-step-reasoning.md) — Numbered linear pipeline
+- [PRD-Taskmaster: Analogical PRD Templating](patterns/prd-taskmaster--cognitive--analogical-prd-templating.md) — Three named PRD patterns (CRUD/UI/Integration)
+- [PRD-Taskmaster: Smart Defaults with Assumption Documentation](patterns/prd-taskmaster--cognitive--smart-defaults-with-assumption-documentation.md) — Guess + surface the guess
+- [PRD-Taskmaster: Metacognitive Accuracy Self-Calibration](patterns/prd-taskmaster--cognitive--metacognitive-accuracy-self-calibration.md) — Estimated-vs-actual feedback loop
+- [PRD-Taskmaster: Goal-Backward SMART Metrics](patterns/prd-taskmaster--cognitive--goal-backward-smart-metrics.md) — Backward-chain from quantified goals
+- [PRD-Taskmaster: Resource Estimation — Task-Count Formula](patterns/prd-taskmaster--cognitive--resource-estimation-task-count-formula.md) — `ceil(reqs * 1.5)` clamped [10, 40]
+
+- [AI-SDLC: Anti-Rationalization Pre-Rebuttal](patterns/ai-sdlc--cognitive--anti-rationalization-pre-rebuttal.md) — Skip-rebase red-flag block names the excuse before agent reaches for it
+- [AI-SDLC: CLI Does Math, LLM Presents](patterns/ai-sdlc--cognitive--cli-does-math-llm-presents.md) — Math/scoring/decisions live in code; LLM narrates results
+- [AI-SDLC: Delegate-Mechanical, Escalate-Semantic](patterns/ai-sdlc--cognitive--delegate-mechanical-escalate-semantic.md) — 80/20 split: rebase-resolver classifies before acting
+- [AI-SDLC: Deterministic-Then-Semantic Recursive Meta-Pattern](patterns/ai-sdlc--cognitive--deterministic-then-semantic-recursive-meta-pattern.md) — Every subsystem branches "mechanically decidable?" before LLM call
+- [AI-SDLC: Evidence-First Reviewer Epistemology](patterns/ai-sdlc--cognitive--evidence-first-reviewer-epistemology.md) — "No trace, no flag" — review only what diff evidences
+- [AI-SDLC: Goal-Backward Definition of Done](patterns/ai-sdlc--cognitive--goal-backward-definition-of-done.md) — DoD bookends developer prompt: "read this FIRST and LAST"
+- [AI-SDLC: Mechanical-to-Hook, Never LLM](patterns/ai-sdlc--cognitive--mechanical-to-hook-never-llm.md) — Slogan and architectural commitment: anything scriptable goes to a hook
+- [AI-SDLC: Metacognitive Progress-Line Protocol](patterns/ai-sdlc--cognitive--metacognitive-progress-line-protocol.md) — Structured progress lines force agent to externalize state
+- [AI-SDLC: Perspective via Cross-Harness Diversity](patterns/ai-sdlc--cognitive--perspective-via-cross-harness-diversity.md) — Different harnesses make different errors; three parallel reviewers
+- [AI-SDLC: Step 0-15 Pipeline Decomposition](patterns/ai-sdlc--cognitive--step-0-15-pipeline-decomposition.md) — 16 numbered pipeline steps as cognitive decomposition substrate
+- [AI-SDLC: Two-Stage Deterministic-Then-Semantic Evaluation](patterns/ai-sdlc--cognitive--two-stage-deterministic-then-semantic.md) — DoR Stage A (regex/links) → Stage B (LLM) ordering pattern
+- [Ponytail: Default-to-Constraint Under Uncertainty](patterns/ponytail--cognitive--default-to-constraint-under-uncertainty.md) — When the agent is uncertain whether the constraint should apply, the framework resolves the ambiguity toward **keeping the constraint on**.
+- [Ponytail: Elimination Ladder (Ordered First-Match Search)](patterns/ponytail--cognitive--elimination-ladder-first-match-search.md) — Before writing any code, the agent runs a fixed, **ordered** decision procedure of six rungs, from most aggressive (does this need to exist at all?) to least…
+- [Ponytail: Higher-Rung Tie-Break With Edge-Case Quality Floor](patterns/ponytail--cognitive--higher-rung-tiebreak-with-quality-floor.md) — When the elimination ladder yields more than one viable option, two tie-break rules resolve the choice along two different axes
+- [Ponytail: Intensity Dial (Single-Axis Behavioral Gain Control)](patterns/ponytail--cognitive--intensity-dial-single-axis-gain-control.md) — The constraint's *strength* is a single tunable parameter — lite < full < ultra (with off as zero) — that scales how aggressively the same underlying ladder…
+- [Ponytail: Intent-Marking Metacognition (the `ponytail:` Comment)](patterns/ponytail--cognitive--intent-marking-via-ponytail-comment.md) — Every deliberate simplification is annotated in-code with a structured comment, ponytail: <ceiling>, <upgrade path>.
+- [Ponytail: Reflex-Not-Research (Bounded Deliberation / Satisficing)](patterns/ponytail--cognitive--reflex-not-research-bounded-deliberation.md) — The elimination ladder is explicitly framed as a **fast, satisficing reflex**, not an optimization search.
+- [Ponytail: Reflexive Self-Application (The Framework Obeys Its Own Rules)](patterns/ponytail--cognitive--reflexive-self-application-dogfooding.md) — Ponytail explicitly turns its own rules back on itself: the canonical ruleset states that the constraint "also applies to agents working on the ponytail repo…
+- [Ponytail: Subtractive / Negative-Space Reasoning](patterns/ponytail--cognitive--subtractive-negative-space-reasoning.md) — Ponytail reasons primarily about **what not to build** — it treats non-existence as the default and existence as the thing requiring justification.
+### Behavioral
+- [Read-Before-Write](patterns/superpowers--behavioral--read-before-write.md) — Information gathering before action
+- [Test-First Iron Law](patterns/superpowers--behavioral--test-first-iron-law.md) — TDD as unconditional mandate with nuclear enforcement
+- [Verify-Before-Claim](patterns/superpowers--behavioral--verify-before-claim.md) — Evidence before assertions of success
+- [Announce-Before-Act](patterns/superpowers--behavioral--announce-before-act.md) — Public commitment before skill execution
+- [Delete-and-Restart](patterns/superpowers--behavioral--delete-and-restart.md) — Nuclear enforcement for process violations
+- [Mandatory Initial Read](patterns/get-shit-done--behavioral--mandatory-initial-read.md) — <files_to_read> block forces context loading before action
+- [Atomic Commit Per Task](patterns/get-shit-done--behavioral--atomic-commit-per-task.md) — Per-task commits with individual file staging
+- [Checkpoint Pause Protocol](patterns/get-shit-done--behavioral--checkpoint-pause-protocol.md) — Stop at checkpoints, present info, wait for human response
+- [Automation Before Verification](patterns/get-shit-done--behavioral--automation-before-verification.md) — Agent automates everything possible before asking human
+- [Interface-First Task Ordering](patterns/get-shit-done--behavioral--interface-first-task-ordering.md) — Define contracts first, implement second, wire last
+- [Discovery Level Protocol](patterns/get-shit-done--behavioral--discovery-level-protocol.md) — 4-level mandatory research (Skip/Quick/Standard/Deep) with indicators
+- [Template Before Generation](patterns/spec-kit--behavioral--template-before-generation.md) — Every command loads a template before generating content
+- [Incremental Story Delivery](patterns/spec-kit--behavioral--incremental-story-delivery.md) — MVP-first: Setup → Foundational → Story 1 (STOP) → Story 2 → ...
+- [Prerequisite Script Execution](patterns/spec-kit--behavioral--prerequisite-script-execution.md) — Shell script runs first to discover filesystem/git context
+- [Checklist Before Implementation](patterns/spec-kit--behavioral--checklist-before-implementation.md) — Implement command STOPs if any checklists are incomplete
+- [Optional Test-First](patterns/spec-kit--behavioral--optional-test-first.md) — TDD opt-in but mandatory discipline when activated
+- [NEEDS CLARIFICATION Escalation](patterns/spec-kit--behavioral--needs-clarification-escalation.md) — Two-tier escalation from spec to clarify command
+- [Graceful Halt on Failure](patterns/spec-kit--behavioral--graceful-halt-on-failure.md) — Halt and defer to user rather than retry or rollback
+- [Read-Before-Write Context Loading](patterns/bmad--behavioral--read-before-write-context-loading.md) — Universal activation sequence across all 12+ agents
+- [Red-Green-Refactor Cycle](patterns/bmad--behavioral--red-green-refactor-cycle.md) — Phase-labeled TDD with "NEVER lie about tests"
+- [Verify-Before-Claim Definition-of-Done](patterns/bmad--behavioral--verify-before-claim-definition-of-done.md) — 4-gate validation with redundant task+story verification
+- [Append-Only Incremental Building](patterns/bmad--behavioral--append-only-incremental-building.md) — Frozen sections, restricted modification zones
+- [Sprint Status State Machine](patterns/bmad--behavioral--sprint-status-state-machine.md) — Formal state machine with no-downgrade rule
+- [Continuous Execution Anti-Pause](patterns/bmad--behavioral--continuous-execution-anti-pause.md) — Explicit prohibition of voluntary pauses
+- [Spec Revision Loop with Revert](patterns/bmad--behavioral--spec-revision-loop-with-revert.md) — Cascading classification with KEEP instructions and 5-iteration limit
+- [Read-Before-Modify](patterns/claude-code--behavioral--read-before-modify.md) — Mandatory codebase read before proposing changes; tool preference hierarchy enforces high-fidelity reads
+- [Adversarial Claim Scanning](patterns/claude-code--behavioral--adversarial-claim-scanning.md) — Verification Specialist scans implementation conversation for claims, then attempts boundary/concurrency/idempotency probes
+- [Runtime Surface Verification](patterns/claude-code--behavioral--runtime-surface-verification.md) — Find the surface, reach it, capture evidence; BLOCKED when surface unreachable, not an error
+- [Git Safety Protocol](patterns/claude-code--behavioral--git-safety-protocol.md) — NEVER force push main, NEVER skip hooks, NEVER amend published commits; git as the highest-rigor safety domain
+- [Scope-Matched Escalation](patterns/claude-code--behavioral--scope-matched-escalation.md) — Asymmetric cost model: low cost to pause and confirm, high cost of unwanted action; default to confirm on shared/irreversible
+- [Obstacle Root-Cause Recovery](patterns/claude-code--behavioral--obstacle-root-cause-recovery.md) — When blocked, investigate root cause rather than using destructive shortcuts to clear the obstacle
+- [Output Minimalism](patterns/claude-code--behavioral--output-minimalism.md) — Final responses are concise reports; no emoji, no recap of what was read, no explanations substituting for commands
+- [TodoWrite Lifecycle](patterns/claude-code--behavioral--todowrite-lifecycle.md) — Single in-progress task at a time; never mark complete unless fully done; injected invisibly when beneficial
+
+- [Always-Ask Selection (Anti-Auto-Pick)](patterns/open-spec--behavioral--always-ask-selection.md)
+- [Anti-Mirror Prompt-Leak Discipline](patterns/open-spec--behavioral--anti-mirror-prompt-leak-discipline.md)
+- [Loop Until applyRequires Empty](patterns/open-spec--behavioral--loop-until-apply-ready.md)
+- [Pause Conditions Enumeration](patterns/open-spec--behavioral--pause-conditions-enumeration.md)
+- [Read Context Then Implement](patterns/open-spec--behavioral--read-context-then-implement.md)
+- [STOP After One Artifact (Single-Step Rate Limiting)](patterns/open-spec--behavioral--stop-after-one-artifact.md)
+- [Tasks.md Checkbox Discipline](patterns/open-spec--behavioral--tasks-checkbox-discipline.md)
+- [Warn-Not-Block Archive (Confirmable Soft Gate)](patterns/open-spec--behavioral--warn-not-block-archive.md)
+
+- [PRD-Taskmaster: Preflight Read-Before-Write](patterns/prd-taskmaster--behavioral--preflight-read-before-write.md) — cmd_preflight discovers before action
+- [PRD-Taskmaster: Test-First TDD Cycle](patterns/prd-taskmaster--behavioral--test-first-tdd-cycle.md) — RED→GREEN→REFACTOR→VALIDATE in CLAUDE.md.template
+- [PRD-Taskmaster: Verify-Before-Claim — Blind-Validator](patterns/prd-taskmaster--behavioral--verify-before-claim-blind-validator.md) — Independent agent gate before "task complete"
+- [PRD-Taskmaster: Incremental Delivery — Branch per Task](patterns/prd-taskmaster--behavioral--incremental-delivery-branch-per-task.md) — Per-task branch, atomic delivery
+- [PRD-Taskmaster: Escalate via USER-TEST Checkpoints](patterns/prd-taskmaster--behavioral--escalate-via-user-test-checkpoints.md) — Every 5 tasks human validation
+- [PRD-Taskmaster: Recovery via Rollback Tags](patterns/prd-taskmaster--behavioral--recovery-via-rollback-tags.md) — Tag-checkpoint, retry-once-skip, crash resume
+- [PRD-Taskmaster: Commit Discipline — Atomic Task Commits](patterns/prd-taskmaster--behavioral--commit-discipline-atomic-task-commits.md) — Per-subtask commit with `Tests:` trailer
+- [PRD-Taskmaster: Context Hygiene via JSON Marshaling](patterns/prd-taskmaster--behavioral--context-hygiene-json-marshaling.md) — Bounded context cost via JSON
+
+- [AI-SDLC: Chore-Commit After Failed Gate](patterns/ai-sdlc--behavioral--chore-commit-after-failed-gate.md) — Recovery pattern: commit fix as chore, allowlisted by verify-attestation
+- [AI-SDLC: Escalate-on-Doubt Default](patterns/ai-sdlc--behavioral--escalate-on-doubt-default.md) — "When in doubt, escalate" — semantic conflict default
+- [AI-SDLC: Incremental Review via Content-Hash Skip](patterns/ai-sdlc--behavioral--incremental-review-content-hash-skip.md) — Re-review only changed files using `contentHashV4` per-file hashes
+- [AI-SDLC: JSON Envelope Contract for Subagents](patterns/ai-sdlc--behavioral--json-envelope-contract.md) — Developer subagent must return parseable JSON or face 1-retry then fail
+- [AI-SDLC: Just-in-Time Context via MCP Tools](patterns/ai-sdlc--behavioral--just-in-time-context-via-mcp.md) — `get_governance_context` / `get_review_policy` as on-demand fallback
+- [AI-SDLC: One CI Run Per PR via Draft-Flip](patterns/ai-sdlc--behavioral--one-ci-run-per-pr-via-draft-flip.md) — Hold PR in draft until attestation complete; flip once
+- [AI-SDLC: Read-Before-Write Task Validation](patterns/ai-sdlc--behavioral--read-before-write-task-validation.md) — Validate task file before any write; sentinel resolution first
+- [AI-SDLC: Rebase-Before-Push Mandatory](patterns/ai-sdlc--behavioral--rebase-before-push-mandatory.md) — Universal pre-push step; rebase-resolver agent on conflict
+- [AI-SDLC: REVIEW_INPUT Data Fence](patterns/ai-sdlc--behavioral--review-input-data-fence.md) — Codex bridge wraps diff content in `<REVIEW_INPUT>` against injection
+- [AI-SDLC: Specific-Files-Only Staging](patterns/ai-sdlc--behavioral--specific-files-only-staging.md) — Never `git add -A`; explicit file list only
+- [AI-SDLC: Three-Attempt Iteration Cap](patterns/ai-sdlc--behavioral--three-attempt-iteration-cap.md) — Bounded retry with escalation; applied at rebase-resolver
+- [AI-SDLC: Verify-Attestation as Evidence Gate](patterns/ai-sdlc--behavioral--verify-attestation-as-evidence-gate.md) — DSSE signature verification gates merge readiness server-side
+- [Ponytail: Carve-Out — "When NOT to Be Lazy"](patterns/ponytail--behavioral--carve-out-when-not-to-be-lazy.md) — A fixed list of domains where the laziness constraint is **suspended**: input validation at trust boundaries, error handling that prevents data loss, security…
+- [Ponytail: Code-First, Explanation-Capped Output](patterns/ponytail--behavioral--code-first-explanation-capped-output.md) — The deliverable leads with code and caps the surrounding explanation at three short lines (what was skipped, when to add it).
+- [Ponytail: Debt-Harvest — Ledger of Deferred Shortcuts](patterns/ponytail--behavioral--debt-harvest-ledger-of-deferred-shortcuts.md) — A one-shot behavioral routine that **harvests** all ponytail: markers across the repo into a structured debt ledger.
+- [Ponytail: Deletion-Oriented Tagged Review](patterns/ponytail--behavioral--deletion-oriented-tagged-review.md) — The review and audit skills perform a **single-axis, deletion-oriented** review: they hunt *only* for over-engineering, never correctness or security, and they…
+- [Ponytail: Mark-the-Shortcut (Ceiling + Upgrade Path in Code)](patterns/ponytail--behavioral--mark-the-shortcut-ceiling-and-upgrade-path.md) — This is the **behavioral act** of emitting the ponytail: comment at the moment a deliberate shortcut is taken (the cognitive entry covers *why*; this covers…
+- [Ponytail: One Runnable Check (Minimal Test Reflex)](patterns/ponytail--behavioral--one-runnable-check-test-reflex.md) — Non-trivial logic must leave behind exactly **one** runnable verification — "the smallest thing that fails if the logic breaks." The form is deliberately…
+- [Ponytail: Re-Anchor the Persona Every Response (Anti-Drift)](patterns/ponytail--behavioral--re-anchor-persona-every-response.md) — The persona must be **re-asserted on every single response** — "ACTIVE EVERY RESPONSE.
+- [Ponytail: Ship-and-Question in One Response](patterns/ponytail--behavioral--ship-and-question-in-one-response.md) — When faced with a complex or ambiguous request, the agent does **both** in a single response: it ships the minimal version that probably covers the need, *and*…
+### Organizational
+- [Pipeline with Hard Gates](patterns/superpowers--organizational--pipeline-with-hard-gates.md) — Sequential phases requiring approval to proceed
+- [Controller-Worker with Context Isolation](patterns/superpowers--organizational--controller-worker-with-context-isolation.md) — Fresh subagent per task, controller constructs context
+- [Two-Stage Review](patterns/superpowers--organizational--two-stage-review.md) — Spec compliance then code quality, ordered and mandatory
+- [Self-Hosting Meta-Pattern](patterns/superpowers--organizational--self-hosting-meta-pattern.md) — Framework uses its own workflow to develop itself
+- [Wave-Based Parallel Execution](patterns/get-shit-done--organizational--wave-based-parallel-execution.md) — Dependency-aware parallel plan dispatch in waves
+- [Thin Orchestrator Delegation](patterns/get-shit-done--organizational--thin-orchestrator-delegation.md) — Orchestrators at 10-15% context, delegate all heavy work
+- [Fan-Out/Fan-In Research Synthesis](patterns/get-shit-done--organizational--fan-out-fan-in-research.md) — 4 parallel researchers → synthesizer → actionable findings
+- [Plan-Check-Replan Loop](patterns/get-shit-done--organizational--plan-check-replan-loop.md) — Planner → checker → iterate (max 3) before execution
+- [Gap Closure Cycle](patterns/get-shit-done--organizational--gap-closure-cycle.md) — Verify → diagnose → re-plan → re-execute → re-verify
+- [Vertical Slices over Horizontal Layers](patterns/get-shit-done--organizational--vertical-slices-over-horizontal-layers.md) — Feature-oriented decomposition maximizes Wave 1 parallelism
+- [File Ownership for Parallel Execution](patterns/get-shit-done--organizational--file-ownership-for-parallel-execution.md) — Exclusive file ownership prevents merge conflicts by construction
+- [Linear Pipeline with Soft Gates](patterns/spec-kit--organizational--linear-pipeline-with-soft-gates.md) — constitution → specify → clarify → plan → tasks → implement with handoffs
+- [User-Story Parallel Decomposition](patterns/spec-kit--organizational--user-story-parallel-decomposition.md) — Fan-out/fan-in: sequential setup → parallel user stories → sequential polish
+- [Constitution as Cascade Anchor](patterns/spec-kit--organizational--constitution-as-cascade-anchor.md) — Constitution constrains all downstream artifacts; violations are CRITICAL
+- [Extension Hook Injection](patterns/spec-kit--organizational--extension-hook-injection.md) — before_*/after_* hooks at 8 injection points per pipeline stage
+- [Template Resolution Layering](patterns/spec-kit--organizational--template-resolution-layering.md) — project-local > presets > extensions > core priority stack
+- [Artifact Cascade](patterns/spec-kit--organizational--artifact-cascade.md) — spec → plan → data-model/contracts/research → tasks; each constrains the next
+- [Phase-Gated Implementation](patterns/spec-kit--organizational--phase-gated-implementation.md) — Phase-by-phase execution with parallel tasks and halt-on-failure
+- [Spec Validation Iteration Loop](patterns/spec-kit--organizational--spec-validation-iteration-loop.md) — Spec quality validation with max 3 iterations
+- [Four-Phase Lifecycle Pipeline](patterns/bmad--organizational--four-phase-lifecycle-pipeline.md) — Analysis→Planning→Solutioning→Implementation with Quick Flow bypass
+- [Parallel Review Layers](patterns/bmad--organizational--parallel-review-layers.md) — Three independent reviewers with information asymmetry
+- [Artifact Cascade Context Chain](patterns/bmad--organizational--artifact-cascade-context-chain.md) — Progressive constraint: brief→PRD→architecture→epics→stories→code
+- [Persona-Based Role Specialization](patterns/bmad--organizational--persona-based-role-specialization.md) — Named persona agents with bounded capability menus
+- [Review Gate Checkpoints](patterns/bmad--organizational--review-gate-checkpoints.md) — Graduated gates from lightweight menus to 6-step readiness reviews
+- [Config-Driven Context Injection](patterns/bmad--organizational--config-driven-context-injection.md) — config.yaml + project-context.md as "constitution"
+- [Deferred Work Tracking](patterns/bmad--organizational--deferred-work-tracking.md) — Persistent deferred-work.md accumulating real-but-not-now items
+- [Parallel Safety Via Context Isolation](patterns/bmad--organizational--parallel-safety-via-isolation.md) — Information-asymmetric review, independent subagent spawning
+- [Fan-Out/Fan-In Variants](patterns/claude-code--organizational--fan-out-fan-in-variants.md) — Three-scale fan-out: plan-mode explore agents (context-shared), plan agents (perspective-specialized), batch workers (worktree-isolated)
+- [Dream Memory Consolidation](patterns/claude-code--organizational--dream-memory-consolidation.md) — 4-phase post-session agent: orient, gather signal, consolidate into topic files, prune index to 25KB
+- [Invisible Scaffolding](patterns/claude-code--organizational--invisible-scaffolding.md) — 37 system-role reminders injected as events occur, hidden from user; agent adopts scaffolded behaviors seamlessly
+- [Worktree Parallel Safety](patterns/claude-code--organizational--worktree-parallel-safety.md) — Batch workers in separate git worktrees; concurrent file edits structurally impossible by construction
+- [Modular System Prompt Pipeline](patterns/claude-code--organizational--modular-system-prompt-pipeline.md) — ~255 fragments assembled conditionally by environment, mode, tools, and platform at runtime
+- [Specialist Role Confinement](patterns/claude-code--organizational--specialist-role-confinement.md) — Explore agents read-only enforced; Plan agents and Verification Specialists STRICTLY PROHIBITED from file writes
+- [Artifact Cascade in Planning](patterns/claude-code--organizational--artifact-cascade-in-planning.md) — Plan file carries forward: goal, unit task, conventions, e2e recipe; fully self-contained worker briefings
+- [Session Context Injection](patterns/claude-code--organizational--session-context-injection.md) — Memory files selected pre-flight by a dedicated selector agent; plan mode, mode reminders, token warnings all dynamic
+- [Implement-Simplify-Verify Loop](patterns/claude-code--organizational--implement-simplify-verify-loop.md) — Structured post-implementation loop: simplify (3 parallel agents) before verify; structural issues must precede behavioral
+
+- [Artifact Cascade (Spec-Driven Narrowing)](patterns/open-spec--organizational--artifact-cascade-spec-driven-narrowing.md)
+- [Fan-Out / Fan-In via Bulk-Archive Multi-Select](patterns/open-spec--organizational--fan-out-fan-in-bulk-archive.md)
+- [Parallel Safety Gap at Archive (Documented, Unimplemented)](patterns/open-spec--organizational--parallel-safety-and-merge-plan-gap.md)
+- [Pipeline as DAG With Topological Build Order](patterns/open-spec--organizational--pipeline-dag-topological-order.md)
+
+- [PRD-Taskmaster: Pipeline — Twelve-Step](patterns/prd-taskmaster--organizational--pipeline-twelve-step.md) — Sequential 12-step pipeline
+- [PRD-Taskmaster: Fan-Out/Fan-In via 4 Execution Modes](patterns/prd-taskmaster--organizational--fan-out-fan-in-execution-modes.md) — Sequential/Parallel/Full/Manual ladder
+- [PRD-Taskmaster: Review Gate — Validate-PRD](patterns/prd-taskmaster--organizational--review-gate-validate-prd.md) — Step 7 deterministic 13-check rubric
+- [PRD-Taskmaster: User-Test Checkpoint Cadence](patterns/prd-taskmaster--organizational--user-test-checkpoint-cadence.md) — Every-5-tasks gate
+- [PRD-Taskmaster: Iterative Refinement — Estimate Feedback](patterns/prd-taskmaster--organizational--iterative-refinement-estimate-feedback.md) — Actuals → adjustment_factor
+- [PRD-Taskmaster: Context Injection — Preflight + CLAUDE.md](patterns/prd-taskmaster--organizational--context-injection-preflight-and-claude-md.md) — Two-layer context injection
+- [PRD-Taskmaster: Materialize-on-Demand Runtime Scripts](patterns/prd-taskmaster--organizational--materialize-on-demand-runtime-scripts.md) — Embedded strings → host project scripts
+- [PRD-Taskmaster: Agent-as-Context-Isolation](patterns/prd-taskmaster--organizational--agent-as-context-isolation.md) — Sub-agents as context-isolation primitives
+- [PRD-Taskmaster: Knowledge Accumulation — Progress + State](patterns/prd-taskmaster--organizational--knowledge-accumulation-progress-and-state.md) — progress.md + execution-state.json
+- [PRD-Taskmaster: Parallel Safety via Branch Isolation](patterns/prd-taskmaster--organizational--parallel-safety-via-branch-isolation.md) — Each task on its own branch prevents collision
+- [PRD-Taskmaster: Artifact Cascade — PRD to Tasks](patterns/prd-taskmaster--organizational--artifact-cascade-prd-to-tasks.md) — Discovery → PRD → tasks → checkpoints → tags
+- [PRD-Taskmaster: Tool-Routing by Determinism (Emergent)](patterns/prd-taskmaster--organizational--tool-routing-by-determinism.md) — script.py for mechanics, AI for judgment
+
+- [AI-SDLC: Admission Filter Chain (8-Filter Short-Circuit)](patterns/ai-sdlc--organizational--admission-filter-chain.md) — Stacked admission filters at orchestrator entry — each cheaper, deterministic
+- [AI-SDLC: Artifact Cascade — Issue → DoR → Contract → Branch → PR → Attestation](patterns/ai-sdlc--organizational--artifact-cascade-issue-to-pr.md) — Six-stage artifact narrowing across pipeline
+- [AI-SDLC: Autonomy Ledger with Promotion Criteria](patterns/ai-sdlc--organizational--autonomy-ledger-with-promotion-criteria.md) — Versioned ledger of past performance; thresholds promote/demote automatically
+- [AI-SDLC: Cross-Harness Review with Independence](patterns/ai-sdlc--organizational--cross-harness-review-with-independence.md) — Reviewer cannot run on implementer's harness; enforced server-side
+- [AI-SDLC: Declarative Governance as YAML Resource](patterns/ai-sdlc--organizational--declarative-governance-as-yaml-resource.md) — Every policy a versioned (apiVersion/kind/spec) JSON-schema-validated resource
+- [AI-SDLC: Definition-of-Ready Two-Stage Gate](patterns/ai-sdlc--organizational--definition-of-ready-two-stage-gate.md) — Stage A regex/link checks, Stage B LLM evaluation — only Stage B is paid
+- [AI-SDLC: Failure-Pattern Playbook State Machine](patterns/ai-sdlc--organizational--failure-pattern-playbook-state-machine.md) — 9 named failure modes each with budget + handler in YAML
+- [AI-SDLC: Merge-Queue Rollup as Single Required Check](patterns/ai-sdlc--organizational--merge-queue-rollup-single-required-check.md) — `ai-sdlc/pr-ready` as the only required check; sub-checks fan in
+- [AI-SDLC: Orchestrator Reconciliation Loop](patterns/ai-sdlc--organizational--orchestrator-reconciliation-loop.md) — Long-running daemon reconciles desired vs actual state across worktrees
+- [AI-SDLC: Pattern-C Worktree Isolation](patterns/ai-sdlc--organizational--pattern-c-worktree-isolation.md) — `.worktrees/<task-id>/` + `.active-task` sentinel = structural parallel safety
+- [AI-SDLC: Telemetry-Driven Pattern Detection Meta-Pattern](patterns/ai-sdlc--organizational--pattern-detection-meta-pattern.md) — Detect-then-propose-automation: framework evolves itself from tool-sequence jsonl
+- [AI-SDLC: Pre-Push Gate Chain with Load-Bearing Order](patterns/ai-sdlc--organizational--pre-push-gate-load-bearing-order.md) — coverage → task-move → attestation-sign in fixed order
+- [AI-SDLC: RFC → Spec → Reference → Conformance Cascade](patterns/ai-sdlc--organizational--rfc-spec-conformance-cascade.md) — Governance flow: RFC → spec/schemas → reference impl → conformance suite
+- [AI-SDLC: Session + Subagent Context Injection](patterns/ai-sdlc--organizational--session-and-subagent-context-injection.md) — Two hooks inject governance every turn + at subagent spawn
+- [AI-SDLC: Six-Layer Redundancy for Hard Rules](patterns/ai-sdlc--organizational--six-layer-redundancy-for-hard-rules.md) — Same NEVER rule encoded in agent prompt + SKILL + hook + MCP + permission + YAML
+- [AI-SDLC: Step Contracts as Typed Functions](patterns/ai-sdlc--organizational--step-contracts-as-typed-functions.md) — Pipeline steps are pure-async TS functions with runner injection (testable)
+- [AI-SDLC: Three Parallel Reviewers with Harness Independence](patterns/ai-sdlc--organizational--three-parallel-reviewers-with-independence.md) — code + test + security reviewers run in parallel on independent harnesses
+- [Ponytail: Absence of Orchestration / Pipeline (Single-Agent In-Context Constraint)](patterns/ponytail--organizational--absence-of-orchestration-and-pipeline.md) — This entry documents a **structural absence** that is itself informative.
+- [Ponytail: Benchmark-Driven Iterative Refinement (Rules Earn Their Place)](patterns/ponytail--organizational--benchmark-driven-iterative-refinement.md) — Ponytail's rules are not asserted once and frozen; they are produced by a **measure → diagnose → add-rule → re-measure** loop run against a benchmark harness.
+- [Ponytail: Debt-Ledger Knowledge Accumulation (Mark-at-Source, Harvest-Repo-Wide)](patterns/ponytail--organizational--debt-ledger-knowledge-accumulation.md) — This is the *organizational* view of the two-part loop whose behavioral halves are catalogued separately (mark-the-shortcut and debt-harvest).
+- [Ponytail: Drift-Guard / Invariant-Canary (Review-Gate on the Framework's Own Prose)](patterns/ponytail--organizational--drift-guard-invariant-canary.md) — A CI-enforced script that guards the framework's *own ruleset* against internal drift, in two complementary ways
+- [Ponytail: Layered Fallback Ruleset Redundancy](patterns/ponytail--organizational--layered-fallback-ruleset-redundancy.md) — The injection builder has a try/catch: it normally reads the live SKILL.md and filters it, but if SKILL.md is unreadable (missing, permission error, path…
+- [Ponytail: Mode Flag-File State Machine](patterns/ponytail--organizational--mode-flag-file-state-machine.md) — The active intensity level is held as a tiny persisted **flag file** (.ponytail-active) whose contents are the current mode string.
+- [Ponytail: Per-Host Output Shaping (Content Shared, Envelope Adapted)](patterns/ponytail--organizational--per-host-output-shaping-adapter.md) — The same ruleset content is wrapped in a **host-specific output envelope** chosen at runtime by sniffing host environment variables.
+- [Ponytail: Shared Context-Injection Builder (Mode-Filtered)](patterns/ponytail--organizational--shared-context-injection-builder.md) — A single function, getPonytailInstructions(mode), builds the ruleset text, and **every injection point on every host calls it** — SessionStart hooks…
+- [Ponytail: Single Source of Truth + Thin Host Adapters](patterns/ponytail--organizational--single-source-of-truth-thin-adapters.md) — One behavioral ruleset is authored once and projected onto 13 host platforms through deliberately *thin* adapters.
+### Economic
+- [Uniform Model Allocation](patterns/spec-kit--economic--uniform-model-allocation.md) — Zero model-tier distinctions; agent-agnosticism over cost optimization
+- [Bounded Questioning as Cost Control](patterns/spec-kit--economic--bounded-questioning-as-cost-control.md) — Hard caps (3+5+3) create fixed-cost envelopes for questioning phases
+- [Optional Quality Layers](patterns/spec-kit--economic--optional-quality-layers.md) — Clarify, checklist, analyze all optional; user controls quality investment
+- [Specification-Heavy Implementation-Light](patterns/spec-kit--economic--specification-heavy-implementation-light.md) — ~1,345 lines pre-implementation vs ~30 lines execution guidance
+- [Testing as Optional Cost](patterns/spec-kit--economic--testing-as-optional-cost.md) — Binary choice: opt-in TDD or skip entirely; user decides ROI
+- [Constitution as Amortized Investment](patterns/spec-kit--economic--constitution-as-amortized-investment.md) — One-time creation amortized across all features via compliance checks
+- [Handoff-Based Human Checkpoints](patterns/spec-kit--economic--handoff-based-human-checkpoints.md) — Commands suggest but never auto-chain; human decides when to proceed
+- [Soft Checklist Gates](patterns/spec-kit--economic--soft-checklist-gates.md) — Quality gates stop and ask "proceed anyway?" rather than hard-blocking
+- [Configurable Automation Boundary](patterns/spec-kit--economic--configurable-automation-boundary.md) — Extension hooks let projects range from fully manual to nearly autonomous
+- [Model Tiering Cost Optimization](patterns/bmad--economic--model-tiering-cost-optimization.md) — Dynamic model selection, solo mode, Quick Flow, one-shot routing
+- [Model Tiering in Party Mode](patterns/bmad--economic--model-tiering-in-party-mode.md) — Three-lever: model tier x agent count x execution mode
+- [Quick Flow Bypass](patterns/bmad--economic--quick-flow-bypass.md) — Parallel track skipping Phases 1-3 for small work
+- [Three-Layer Adversarial Review](patterns/bmad--economic--three-layer-adversarial-review.md) — Information asymmetry forces orthogonal failure detection
+- [Optional Analysis Phase](patterns/bmad--economic--optional-analysis-phase.md) — Entire Phase 1 optional with compounding-cost warning
+- [Optional Phase Effort Allocation](patterns/bmad--economic--optional-phase-effort-allocation.md) — Required vs optional workflows with alternatives
+- [Asymmetric Validation Rigor](patterns/bmad--economic--asymmetric-validation-rigor.md) — Heavy validation at planning-to-implementation boundary
+- [Brainstorming Quantity Investment](patterns/bmad--economic--brainstorming-quantity-investment.md) — 100+ ideas with anti-bias domain pivots
+- [Checkpoint Automation Boundaries](patterns/bmad--economic--checkpoint-automation-boundaries.md) — Zero-intervention segments vs mandatory human checkpoints
+- [Checkpoint Distribution Asymmetry](patterns/bmad--economic--checkpoint-distribution-asymmetry.md) — Planning checkpoint-dense, implementation checkpoint-sparse
+- [Continuous Execution Between Checkpoints](patterns/bmad--economic--continuous-execution-between-checkpoints.md) — Unbroken execution with only 3 narrow HALT conditions
+- [HALT as Circuit Breaker](patterns/bmad--economic--halt-as-circuit-breaker.md) — Four categories of exception-triggered stops
+- [Model Tiering: Haiku for Exploration](patterns/claude-code--economic--model-tiering-haiku-for-exploration.md) — Cheapest model (Haiku) for read-only Explore sub-agents; parent model for Plan; full model for execution
+- [Runtime Verification Over Static Analysis](patterns/claude-code--economic--runtime-verification-over-static-analysis.md) — "Don't run tests. Don't typecheck." — only runtime observation counts; BLOCKED is a legitimate verdict
+- [Asymmetric Rigor in Git Operations](patterns/claude-code--economic--asymmetric-rigor-in-git-operations.md) — Git operations get the most elaborate safety protocol in the framework (1611-token Bash tool sub-description)
+- [Parallelization ROI Model](patterns/claude-code--economic--parallelization-roi-model.md) — Parallelism is the default; single-message multi-call launch; cache-sharing makes forks cheap
+- [Context Decay and Memory Consolidation Investment](patterns/claude-code--economic--context-decay-and-memory-consolidation-investment.md) — 9-section compaction format preserves right signal; Dream agent amortizes cross-session context investment
+- [Reversibility-Based Checkpoint Placement](patterns/claude-code--economic--reversibility-based-checkpoint-placement.md) — Checkpoints only where actions are irreversible or shared-state; local reversible actions need no confirmation
+- [Autonomy Mode Spectrum](patterns/claude-code--economic--autonomy-mode-spectrum.md) — Four named modes (default, auto, plan, minimal, worker) each adjusting a different autonomy-oversight dimension
+- [No-Go Zone Threat Model Economics](patterns/claude-code--economic--nogo-zone-threat-model-economics.md) — Hard floor of non-overridable constraints; some failure costs treated as infinite regardless of efficiency gain
+- [Three-Layer Post-Implementation Review](patterns/claude-code--economic--three-layer-post-implementation-review.md) — Simplify (reuse, quality, efficiency) then verify; findings are fixed, not argued with
+- [Layered Autonomy Boundary](patterns/claude-code--economic--layered-autonomy-boundary.md) — Non-negotiable hard floor + user-adjustable ceiling; CLAUDE.md pre-authorizes action classes above the floor
+- [Asymmetric Verification Investment](patterns/claude-code--economic--asymmetric-verification-investment.md) — Type-specific verification strategies; adversarial probe mandatory even for infrastructure/config changes
+- [Parallel Execution Efficiency](patterns/claude-code--economic--parallel-execution-efficiency.md) — Parallel tool calls mandatory when independent; no polling, no unnecessary sleep; batch scales 5-30 workers
+
+- [Asymmetric Rigor — Schema Hard, Process Fluid](patterns/open-spec--economic--asymmetric-rigor-schema-over-process.md)
+- [Bulk-Archive Agentic Conflict Resolution Spend](patterns/open-spec--economic--bulk-archive-agentic-resolution-spend.md)
+- [CLI/JSON Orchestration Overhead as Quality Buy](patterns/open-spec--economic--cli-json-orchestration-overhead.md)
+- [Deferred Workspace Investment (Design > Code, Right Now)](patterns/open-spec--economic--deferred-workspace-investment.md)
+- [Heavy Migration Investment for Legacy Users](patterns/open-spec--economic--migration-investment-for-legacy-users.md)
+- [Non-Blocking Verify Investment (Information, Not Gate)](patterns/open-spec--economic--non-blocking-verify-investment.md)
+- [Per-Request Context Injection (50KB Cap, Zero Amortization)](patterns/open-spec--economic--per-request-context-injection.md)
+- [Per-Tool Format-Shim Investment (One Source, 27 Targets)](patterns/open-spec--economic--per-tool-format-shim-investment.md)
+- [Profile-Tunable Workflow Set (Install-Time Rigor Dial)](patterns/open-spec--economic--profile-tunable-workflow-set.md)
+- [Skill+Command Prompt-Corpus Duplication](patterns/open-spec--economic--skill-command-corpus-duplication.md)
+- [Uniform High-Tier Model Recommendation](patterns/open-spec--economic--uniform-high-tier-model-recommendation.md)
+
+- [PRD-Taskmaster: Front-Loaded Spec Investment (95%)](patterns/prd-taskmaster--economic--front-loaded-spec-investment.md) — Central economic slogan
+- [PRD-Taskmaster: Two-Tier PRD Template Investment](patterns/prd-taskmaster--economic--two-tier-prd-template-investment.md) — Minimal vs comprehensive
+- [PRD-Taskmaster: Three-Layer Verification Stack](patterns/prd-taskmaster--economic--three-layer-verification-stack.md) — Pre-PRD discovery / post-PRD validation / post-impl USER-TEST
+- [PRD-Taskmaster: Self-Calibrating Estimation Feedback](patterns/prd-taskmaster--economic--self-calibrating-estimation-feedback.md) — adjustment_factor over time
+- [PRD-Taskmaster: Four-Mode Autonomy Ladder](patterns/prd-taskmaster--economic--four-mode-autonomy-ladder.md) — Manual ≪ Sequential ≪ Parallel ≪ Full
+- [PRD-Taskmaster: Fixed Checkpoint Cadence — Every 5 Tasks](patterns/prd-taskmaster--economic--fixed-checkpoint-cadence-every-five-tasks.md) — Hardcoded human-validation density
+- [PRD-Taskmaster: Bounded Auto-Fix — Retry Once, Skip](patterns/prd-taskmaster--economic--bounded-autofix-retry-once-skip.md) — Cost-bounded recovery
+- [PRD-Taskmaster: Codification Context-Budget Trade](patterns/prd-taskmaster--economic--codification-context-budget-trade.md) — v2→v3 4× compression
+- [PRD-Taskmaster: Context Budget via Agent Delegation](patterns/prd-taskmaster--economic--context-budget-via-agent-delegation.md) — Sub-agents as context-cost saver
+- [PRD-Taskmaster: Explicit Task-Sizing Taxonomy](patterns/prd-taskmaster--economic--explicit-task-sizing-taxonomy.md) — Small/Medium/Large/XL hour bands
+- [PRD-Taskmaster: Non-Skippable Strategic Gates](patterns/prd-taskmaster--economic--non-skippable-strategic-gates.md) — Hard-stops at high-cost-of-bypass points
+- [PRD-Taskmaster: Uniform Model Allocation (Absence as Theory)](patterns/prd-taskmaster--economic--uniform-model-allocation-absence.md) — No model tiering = positive economic stance
+
+- [AI-SDLC: contentHashV4 Ignore-List Defends Against Re-Sign Loops](patterns/ai-sdlc--economic--contenthashv4-ignore-files-defending-re-sign-loops.md) — Per-file `{path, headBlobSha}` survives sibling-PR rebases, prevents re-sign storm
+- [AI-SDLC: Cross-Harness Review as Paid Diversity](patterns/ai-sdlc--economic--cross-harness-review-as-paid-diversity.md) — Pay for harness diversity to buy uncorrelated reviewer failures
+- [AI-SDLC: Deferred Coverage Check via AsyncRewake](patterns/ai-sdlc--economic--deferred-coverage-check-async-rewake.md) — Stop-hook asyncRewake avoids blocking main flow on slow coverage check
+- [AI-SDLC: Dispatchability Filter](patterns/ai-sdlc--economic--dispatchability-filter.md) — `dispatchable: false` permanent exclusion saves LLM tokens upfront
+- [AI-SDLC: Docs-Only Pipeline Short-Circuit](patterns/ai-sdlc--economic--docs-only-pipeline-short-circuit.md) — Skip test/coverage/review when diff is docs-only
+- [AI-SDLC: DoR Stage A / Stage B Cost Staircase](patterns/ai-sdlc--economic--dor-stage-a-stage-b-deterministic-first.md) — Deterministic-first; LLM only when regex insufficient
+- [AI-SDLC: Earned-Autonomy Ledger](patterns/ai-sdlc--economic--earned-autonomy-ledger.md) — Quantitative promotion/demotion against measured pass-rate thresholds
+- [AI-SDLC: Feature-Flag Staged Rollout](patterns/ai-sdlc--economic--feature-flag-staged-rollout.md) — Experimental → default-on once corpus evidence supports it
+- [AI-SDLC: Frontloaded Decisions as Central Economic Thesis](patterns/ai-sdlc--economic--frontloaded-decisions-as-central-thesis.md) — Cost-asymmetry: decide cheap upfront, execute deterministically downstream
+- [AI-SDLC: Inline Orchestration Recovers the Agent Tool](patterns/ai-sdlc--economic--inline-orchestration-recovers-agent-tool.md) — Pay prompt length to substitute for absent subagent-Agent capability
+- [AI-SDLC: MockSpawner Test Injection Efficiency](patterns/ai-sdlc--economic--mockspawner-test-injection-efficiency.md) — Hermetic orchestrator tests without burning real-agent tokens
+- [AI-SDLC: Rebase-Resolver 3-Attempt Cap](patterns/ai-sdlc--economic--rebase-resolver-three-attempt-cap.md) — Knows-when-to-stop iteration cap; escalate after 3
+- [AI-SDLC: Single Rollup Gate Cognitive Load Reduction](patterns/ai-sdlc--economic--single-rollup-gate-cognitive-load.md) — Single required check trades per-check visibility for cognitive simplicity
+- [AI-SDLC: Subscription-vs-API-Key Billing Routing](patterns/ai-sdlc--economic--subscription-vs-api-key-billing-routing.md) — Routes to subscription harness when available; API key as fallback
+- [AI-SDLC: Three Parallel Reviewers + CI-Side Fallback](patterns/ai-sdlc--economic--three-parallel-reviewers-with-ci-fallback.md) — Paid rigor in-PR with cost-saver CI escape path
+- [Ponytail: Asymmetric Rigor — Near-Zero on Process, Heavy on Suppression + Self-QA](patterns/ponytail--economic--asymmetric-rigor-process-vs-suppression.md) — Ponytail's rigor budget is starkly asymmetric.
+- [Ponytail: Ceiling-Comment as Deferred-Debt Option Contract](patterns/ponytail--economic--ceiling-comment-deferred-debt-ledger.md) — Every deliberate shortcut Ponytail takes is marked in-code with a ponytail: comment that names two things: the *ceiling* (where the shortcut breaks down —…
+- [Ponytail: The Cheapest Token Is the One Never Generated (The Framework's Central Bet)](patterns/ponytail--economic--cheapest-token-is-the-uncreated-one.md) — This is the meta-pattern that organizes every other Ponytail economic pattern: **the cheapest unit of any resource is the one never spent.** The framework…
+- [Ponytail: Cost-Quality Inversion (Less Code Is Both Cheaper AND Higher Quality)](patterns/ponytail--economic--cost-quality-inversion.md) — Almost every other economic pattern in this KB frames cost and quality as a *tradeoff* you dial along an axis (BMAD's ceremony levels, PRD-Taskmaster's…
+- [Ponytail: Diminishing-Returns Awareness (Defer Optimization Until Measured)](patterns/ponytail--economic--diminishing-returns-defer-optimization.md) — Ponytail explicitly models *when more effort stops paying* and refuses to spend until a measurement proves the spend is warranted.
+- [Ponytail: Edge-Case-Correct Tie-Break as Quality Floor on Economizing](patterns/ponytail--economic--edge-case-correct-tiebreak-quality-floor.md) — This rule places a hard floor under the cost-cutting: when two options cost the *same* (same size), the agent must pick the one that is correct on edge cases,…
+- [Ponytail: Instruction-Following Capability Floor (Negative Result, No Cheap-Model Fallback)](patterns/ponytail--economic--instruction-following-floor-absence.md) — Ponytail's entire economic value is contingent on a *capability floor*: the host model must be a strong enough instruction-follower (empirically, Claude…
+- [Ponytail: Intensity Dial as the User's Economy Interface (lite/full/ultra)](patterns/ponytail--economic--intensity-dial-as-economy-interface.md) — Ponytail exposes exactly one economic control surface to the user: the intensity level.
+- [Ponytail: Mode-Filtered Injection + Prompt-Caching as Context Budgeting](patterns/ponytail--economic--mode-filtered-context-budget.md) — Ponytail manages the *input-token* cost of its own ever-present injection through three composing mechanisms
+- [Ponytail: Never-Written Code as Zero-Marginal-Cost Asset](patterns/ponytail--economic--never-written-code-zero-marginal-cost.md) — Ponytail's most radical economic move is to treat *not building* as the optimal outcome, not merely a fallback.
+- [Ponytail: No Model Tiering — Makes the SAME Model Cheaper (Informative Absence)](patterns/ponytail--economic--no-model-tiering-absence.md) — Ponytail has **no model-tiering layer at all** — and this absence is the inverse of how every model-tiering framework in the KB saves money.
+- [Ponytail: Off and Review Modes (Full Opt-Out and Read-Only One-Shot)](patterns/ponytail--economic--off-and-review-opt-out-modes.md) — Ponytail provides two boundary states outside the lite/full/ultra economy dial
+- [Ponytail: One Runnable Check as Verification-Investment Floor](patterns/ponytail--economic--one-runnable-check-verification-floor.md) — Ponytail sets the verification-investment dial to a precise non-zero floor: **exactly one runnable check** for any non-trivial logic, and **zero** for trivial…
+- [Ponytail: Output-Token Budget (Anti-Prose Cap)](patterns/ponytail--economic--output-token-budget-anti-prose.md) — The output cap budgets the agent's *own* token production: code first, then at most three short lines (what was skipped, when to add it), no essays.
+- [Ponytail: Published Head-to-Head Benchmark as Primary Economic Evidence](patterns/ponytail--economic--published-benchmark-as-economic-evidence.md) — Ponytail is the only framework in the KB whose central artifact is a **head-to-head economic benchmark** measuring the three resource axes it claims to…
+- [Ponytail: Read-Only Report Skills (Review/Audit/Debt Apply Nothing)](patterns/ponytail--economic--read-only-report-skills-apply-nothing.md) — Ponytail's three analytical skills — review, audit, debt — are deliberately **read-only**: they produce findings (a delete-list, a ranked cut-list, a debt…
+- [Ponytail: Self-QA Investment — Rigor Budget Spent on the Framework's Own Ruleset](patterns/ponytail--economic--self-qa-investment.md) — Ponytail spends a substantial, multi-layer verification budget — but aimed largely at **its own ruleset**, not at the user's code.
+- [Ponytail: Skill-Read-Tax Floor Awareness (When the Intervention Costs More Than It Saves)](patterns/ponytail--economic--skill-read-tax-floor-awareness.md) — Ponytail explicitly acknowledges that its intervention has a *fixed overhead* — the cost of reading/injecting the ~3k-token ruleset — and that on…
+- [Ponytail: Trust-Gradient Automation Boundary (Skip-Note as the Only Checkpoint)](patterns/ponytail--economic--trust-gradient-automation-boundary.md) — Ponytail's automation boundary is a *trust gradient* selected by the intensity dial, combined with a single, lightweight human-checkpoint mechanism: **The…
+## Interceptions
+
+### Thought Interceptions
+- [Skill-Avoidance Red Flags](interceptions/superpowers--thought--skill-avoidance-red-flags.md) — 12-row table intercepting skill-skipping rationalizations
+- [TDD Rationalization Table](interceptions/superpowers--thought--tdd-rationalization-table.md) — 11 test-avoidance excuses with rebuttals
+- [Debugging Rationalization Table](interceptions/superpowers--thought--debugging-rationalization-table.md) — Intercepts "quick fix" and "just try" reasoning
+- [Verification Rationalization Table](interceptions/superpowers--thought--verification-rationalization-table.md) — Catches "should work now", "I'm confident"
+- [Anti-Sycophancy Forbidden Responses](interceptions/superpowers--thought--anti-sycophancy-forbidden-responses.md) — Blocks "You're absolutely right!" and performative agreement
+- [Analysis Paralysis Guard](interceptions/get-shit-done--thought--analysis-paralysis-guard.md) — 5+ reads without action triggers stop-and-decide
+- [Stub Detection Patterns](interceptions/get-shit-done--thought--stub-detection-patterns.md) — 35+ grep patterns catching placeholder/skeleton code
+- [Anti-Enterprise Pattern Detection](interceptions/get-shit-done--thought--anti-enterprise-pattern-detection.md) — Delete RACI matrices, sprint ceremonies, team structures from plans
+- [Specificity Self-Test](interceptions/get-shit-done--thought--specificity-self-test.md) — Could a different Claude instance execute without asking clarifying questions?
+- [Reflexive Context Chaining Anti-Pattern](interceptions/get-shit-done--thought--reflexive-context-chaining-anti-pattern.md) — Independent plans need NO prior SUMMARY references
+- [What-Not-How Enforcement](interceptions/spec-kit--thought--what-not-how-enforcement.md) — Intercepts premature implementation thinking in specifications
+- [Anti-Implementation Testing in Checklists](interceptions/spec-kit--thought--anti-implementation-testing-in-checklists.md) — PROHIBITED/REQUIRED verb lists redirect QA tendency to requirements quality
+- [Reasonable Defaults Override](interceptions/spec-kit--thought--reasonable-defaults-override.md) — 5 categories agents must NOT ask about, intercepting over-questioning
+- [Success Criteria Technology Filter](interceptions/spec-kit--thought--success-criteria-technology-filter.md) — Bad/good example pairs intercept tech-specific metrics in success criteria
+- [Ambiguity Quantification Directive](interceptions/spec-kit--thought--ambiguity-quantification-directive.md) — Flags vague adjectives (fast, scalable, robust) for quantification
+- [Anti-Bias Semantic Clustering Countermeasure](interceptions/bmad--thought--anti-bias-semantic-clustering-countermeasure.md) — Domain pivot every 10 ideas in brainstorming
+- [Red Flag Detection for Technical Epics](interceptions/bmad--thought--red-flag-detection-technical-epics.md) — Flags "Setup Database", "Create Models", forward dependencies
+- [Intent Hallucination Warning](interceptions/bmad--thought--intent-hallucination-warning.md) — Quick-dev: "may contain hallucinations, scope creep"
+- [Multi-Goal Detection and Split](interceptions/bmad--thought--multi-goal-detection-and-split.md) — Multi-goal check forces split or acceptance decision
+- [Verification Bypass Rationalization Intercept](interceptions/claude-code--thought--verification-rationalization-intercept.md) — Five named excuses ("the code looks correct," "the tests already pass") with mandatory reversals
+- [Auto Mode Assumption-Making Preemption](interceptions/claude-code--thought--auto-mode-assumption-preemption.md) — Auto mode activates with boundaries: data destruction and secret sharing still require explicit authorization
+
+- [Anti-Crystallization (Don't Auto-Capture Insight)](interceptions/open-spec--thought--anti-crystallization-premature.md)
+- [Anti-Fabrication "Use contextFiles, Don't Assume"](interceptions/open-spec--thought--anti-fabrication-use-contextfiles.md)
+- [Anti-Mirror "Constraints for YOU, Not Content for the File"](interceptions/open-spec--thought--anti-mirror-constraints-for-you.md)
+- [Auto-Select Avoidance ("Do NOT guess or auto-select a change")](interceptions/open-spec--thought--auto-select-avoidance.md)
+- [Calibrated Severity Selection (Verify Heuristic)](interceptions/open-spec--thought--calibrated-severity-selection.md)
+- [Narrate Without Lecturing (Onboarding Posture)](interceptions/open-spec--thought--narrate-without-lecturing.md)
+- [Stance-Not-Workflow Posture (Explore Mode)](interceptions/open-spec--thought--stance-not-workflow-posture.md)
+
+- [PRD-Taskmaster: Vague-Language Pattern Scan](interceptions/prd-taskmaster--thought--vague-language-pattern-scan.md) — 15-word regex penalty
+
+- [AI-SDLC: Context Awareness — Pattern May Be Intentional](interceptions/ai-sdlc--thought--context-awareness-before-flag.md) — Reviewer must consider whether pattern is intentional before flagging
+- [AI-SDLC: Evidence-First — No Trace, No Flag](interceptions/ai-sdlc--thought--evidence-first-no-trace-no-flag.md) — Reviewer cannot raise an issue without a concrete diff trace
+- [AI-SDLC: "My Role Ends At Commit" Self-Indictment](interceptions/ai-sdlc--thought--my-role-ends-at-commit.md) — Names the failure mode in second-person voice: not done until pushed/PR'd
+- [AI-SDLC: "prUrl Set Equals Success" Red Flag](interceptions/ai-sdlc--thought--prurl-set-equals-success.md) — Anti-rationalization: PR URL existence doesn't mean PR is mergeable
+- [AI-SDLC: Skip-Rebase Red-Flag Block](interceptions/ai-sdlc--thought--prurl-set-no-rebase-success-confusion.md) — Developer agent pre-rebuttal against "PR opened so I can skip rebase"
+- [AI-SDLC: Scope Discipline — Do Not Flag Unchanged Code](interceptions/ai-sdlc--thought--scope-discipline-do-not-flag-unchanged-code.md) — Reviewer scope confined to diff; preexisting code is out of scope
+- [AI-SDLC: "Theoretically Possible" Is Not Critical](interceptions/ai-sdlc--thought--theoretically-possible-not-critical.md) — Severity must describe a real failure scenario, not abstract possibility
+- [AI-SDLC: When in Doubt, Escalate Semantic Conflict](interceptions/ai-sdlc--thought--when-in-doubt-escalate-semantic-conflict.md) — Rebase-resolver default: doubt → escalate, never auto-resolve
+- [Ponytail: "Boring Over Clever — Clever Is What Someone Decodes at 3am"](interceptions/ponytail--thought--boring-over-clever-3am-test.md) — counters Cleverness-seeking — the agent reaches for an elegant/dense/impressive solution (a one-liner regex golf, a metaprogramming trick, a clever bit-twiddle) that is harder to read and maintain than a plain one
+- [Ponytail: "If the Explanation Is Longer Than the Code, Delete the Explanation"](interceptions/ponytail--thought--explanation-longer-than-code-delete-it.md) — counters Prose rationalization — having written minimal code, the agent smuggles the suppressed complexity back as long justification ("here's everything I skipped and why"), defeating the token/cost savings and re-introducing the over-elaboration it just avoided
+- [Ponytail: No Interface/Factory/Abstraction Until a Second Implementation Exists](interceptions/ponytail--thought--no-abstraction-without-second-implementation.md) — counters Speculative abstraction — the agent reasons "this needs an interface / factory / strategy / config layer" and builds extensibility scaffolding for a single, present use case that has no second consumer
+- [Ponytail: "Never Add a New Dependency for What a Few Lines Can Do"](interceptions/ponytail--thought--no-new-dependency-for-a-few-lines.md) — counters Dependency reflex — the agent reasons "there's a library for this" and adds a third-party package (and its transitive tree, supply-chain surface, version churn) for something the stdlib, the platform, or a few lines already cover
+- [Ponytail: "The Ladder Is a Reflex, Not a Research Project"](interceptions/ponytail--thought--reflex-not-research-project.md) — counters Deliberation latency — once told to minimize, the agent over-thinks *which* minimal solution is optimal, comparing rungs and researching "the best approach," spending more tokens/time deciding what not to build than building
+- [Ponytail: Review-Style Redirect — Verbose Hedge to Terse Tagged Finding](interceptions/ponytail--thought--review-verbose-hedge-to-terse-tag.md) — counters Hedged, padded review output — when reviewing for over-engineering, the agent writes polite, qualified, question-shaped findings ("have you considered whether…?") that bury the actionable cut in deference and uncertainty
+- [Ponytail: "Later Can Scaffold For Itself"](interceptions/ponytail--thought--scaffolding-for-later-can-scaffold-itself.md) — counters Speculative scaffolding — the agent reasons "I'll set up the structure/boilerplate now so it's ready for the future feature," producing infrastructure for work that may never happen
+### Behavioral Guardrails
+- [TDD Iron Law and Delete Rule](interceptions/superpowers--behavioral-guardrail--tdd-iron-law-and-delete-rule.md) — No code without test; delete violations
+- [Brainstorming Hard Gate](interceptions/superpowers--behavioral-guardrail--brainstorming-hard-gate.md) — No implementation before design approval
+- [SDD Never List](interceptions/superpowers--behavioral-guardrail--sdd-never-list.md) — 12 unconditional prohibitions for subagent workflow
+- [Deviation Rule Escalation Boundary](interceptions/get-shit-done--behavioral-guardrail--deviation-rule-escalation.md) — Auto-fix bugs (Rules 1-3), STOP for architecture (Rule 4)
+- [Scope Boundary Enforcement](interceptions/get-shit-done--behavioral-guardrail--scope-boundary-enforcement.md) — Only fix issues DIRECTLY caused by current task
+- [Fix Attempt Limit](interceptions/get-shit-done--behavioral-guardrail--fix-attempt-limit.md) — 3 auto-fix attempts then STOP and document
+- [Never Git Add All](interceptions/get-shit-done--behavioral-guardrail--never-git-add-all.md) — Individual file staging only, NEVER git add .
+- [Requirement Traceability Mandate](interceptions/get-shit-done--behavioral-guardrail--requirement-traceability-mandate.md) — Every requirement ID MUST appear in at least one plan
+- [NEEDS CLARIFICATION Limit](interceptions/spec-kit--behavioral-guardrail--needs-clarification-limit.md) — Max 3 ambiguity markers per spec; forces informed defaults over open questions
+- [Question Limit](interceptions/spec-kit--behavioral-guardrail--question-limit.md) — Max 5 clarification questions; prevents unbounded clarification sessions
+- [Task Format Mandate](interceptions/spec-kit--behavioral-guardrail--task-format-mandate.md) — Strict checkbox+ID+marker format; prevents inconsistent task output
+- [Wrong-Repository Guard](interceptions/spec-kit--behavioral-guardrail--wrong-repository-guard.md) — "UNDER NO CIRCUMSTANCES EVER" create issues in non-matching repos
+- [Read-Only Analysis](interceptions/spec-kit--behavioral-guardrail--read-only-analysis.md) — Analyze command prohibited from modifying any files
+- [Never Load Multiple Step Files](interceptions/bmad--behavioral-guardrail--never-load-multiple-step-files.md) — Core step-file architecture enforcement
+- [Never Skip Steps or Optimize Sequence](interceptions/bmad--behavioral-guardrail--never-skip-steps-or-optimize-sequence.md) — Sequential execution mandate with meta-reasoning
+- [Never Implement Unmapped Work](interceptions/bmad--behavioral-guardrail--never-implement-unmapped-work.md) — Only story-mapped tasks allowed
+- [Never Lie About Tests](interceptions/bmad--behavioral-guardrail--never-lie-about-tests.md) — "NO LYING OR CHEATING" anti-fabrication
+- [Do Not Execute Menu Items Automatically](interceptions/bmad--behavioral-guardrail--do-not-execute-menu-items-automatically.md) — Wait for user selection; don't invent capabilities
+- [Never Auto-Push](interceptions/bmad--behavioral-guardrail--never-auto-push.md) — No remote operations without user
+- [Never Create Mental Todo Lists](interceptions/bmad--behavioral-guardrail--never-create-mental-todo-lists.md) — Cognitive pre-loading ban; closes step-loading loophole
+- [Git Safety Protocol NEVER-Rules](interceptions/claude-code--behavioral-guardrail--git-safety-protocol.md) — NEVER force push, NEVER skip hooks, NEVER amend published commits; consider safer alternatives first
+- [Plan Mode Hard Lock](interceptions/claude-code--behavioral-guardrail--plan-mode-hard-lock.md) — ExitPlanMode is the only valid approval mechanism; text questions about plan approval are prohibited
+- [Explore Agent Read-Only Enforcement](interceptions/claude-code--behavioral-guardrail--explore-agent-read-only-enforcement.md) — Explore agents explicitly prohibited from Write, Edit, Bash writes, mkdir, git operations
+- [No-Overengineering Guardrail Cluster](interceptions/claude-code--behavioral-guardrail--no-overengineering-cluster.md) — Five separate prompts blocking premature abstractions, unnecessary additions, impossible error handling, compat hacks
+- [Auto Mode Hard Floor](interceptions/claude-code--behavioral-guardrail--auto-mode-hard-floor.md) — Even in full-autonomy mode: no data deletion, no production modification, no secret exfiltration
+- [Obstacle Investigation Before Destruction](interceptions/claude-code--behavioral-guardrail--obstacle-investigation-before-destruction.md) — When blocked, investigate root cause; never use destructive shortcuts (--no-verify, rm -rf) to clear obstacles
+- [Security Vulnerability Self-Correction](interceptions/claude-code--behavioral-guardrail--security-vulnerability-self-correction.md) — OWASP top 10 self-monitoring; if insecure code written, immediately fix it
+
+- [Feedback Submission Requires Anonymization + User Approval](interceptions/open-spec--behavioral-guardrail--feedback-approval-required.md)
+- [NEVER Copy Context/Rules Blocks Into Artifact (Action-Form)](interceptions/open-spec--behavioral-guardrail--never-copy-context-rules-blocks.md)
+- [NEVER Delete User Config Files (CLAUDE.md / AGENTS.md / etc.)](interceptions/open-spec--behavioral-guardrail--never-delete-user-config-files.md)
+- [NEVER Write Code in Explore Mode](interceptions/open-spec--behavioral-guardrail--never-write-code-in-explore.md)
+- [Scenarios MUST Use Exactly 4 Hashtags (Format Guardrail with Silent-Failure Warning)](interceptions/open-spec--behavioral-guardrail--scenarios-must-use-4-hashtags.md)
+- [Soft Scope Guardrail (Onboarding Task Sizing)](interceptions/open-spec--behavioral-guardrail--soft-scope-guardrail-onboard.md)
+- [STOP After Creating ONE Artifact (Single-Step Rate Limit)](interceptions/open-spec--behavioral-guardrail--stop-after-one-artifact.md)
+- [STOP After Step 5 (New Change Wait-for-Direction)](interceptions/open-spec--behavioral-guardrail--stop-after-step-5-new-change.md)
+- [Sync MUST Be Idempotent (Operation-Discipline Guardrail)](interceptions/open-spec--behavioral-guardrail--sync-must-be-idempotent.md)
+
+- [PRD-Taskmaster: No Proceeding Without Taskmaster](interceptions/prd-taskmaster--behavioral-guardrail--no-proceeding-without-taskmaster.md) — Hard gate at Step 3
+- [PRD-Taskmaster: Preserve Existing CLAUDE.md](interceptions/prd-taskmaster--behavioral-guardrail--preserve-existing-claude-md.md) — Idempotent install
+- [PRD-Taskmaster: Never-Skip-Tests STOP Words](interceptions/prd-taskmaster--behavioral-guardrail--never-skip-tests-stop-words.md) — "If you catch yourself → STOP"
+- [PRD-Taskmaster: Never-Do Eight-Item List](interceptions/prd-taskmaster--behavioral-guardrail--never-do-eight-item-list.md) — Always-Do/Never-Do checklist
+- [PRD-Taskmaster: Never Create Taskmaster Manually (Dropped)](interceptions/prd-taskmaster--behavioral-guardrail--never-create-taskmaster-manually-dropped.md) — v2.0 guardrail dropped in v3.0 codification
+
+- [AI-SDLC: Blocked Paths Glob Deny](interceptions/ai-sdlc--behavioral-guardrail--blocked-paths-glob-deny.md) — `.ai-sdlc/**` and `.github/workflows/**` blocked at PreToolUse hook
+- [AI-SDLC: Commits Must Include AISDLC-N](interceptions/ai-sdlc--behavioral-guardrail--commits-must-include-aisdlc-id.md) — Commit subjects must reference task ID for auto-move
+- [AI-SDLC: 80% Coverage Pre-Push Gate](interceptions/ai-sdlc--behavioral-guardrail--coverage-80-percent-pre-push-gate.md) — `check-coverage.sh` blocks push below 80% line coverage
+- [AI-SDLC: `dispatchable: false` Frontmatter Block](interceptions/ai-sdlc--behavioral-guardrail--dispatchable-false-frontmatter-block.md) — Tasks marked non-dispatchable refuse LLM execution
+- [AI-SDLC: Draft-PR Until Attestation Complete](interceptions/ai-sdlc--behavioral-guardrail--draft-pr-until-attestation-complete.md) — PRs stay draft until reviewer attestations and CI complete (AISDLC-218)
+- [AI-SDLC: maxFilesPerChange = 15](interceptions/ai-sdlc--behavioral-guardrail--max-files-per-change-limit.md) — Validate-agent-output rejects diffs with >15 files
+- [AI-SDLC: Never Close Issues or PRs](interceptions/ai-sdlc--behavioral-guardrail--never-close-prs-or-issues.md) — Hard agent-prompt rule, hook-enforced
+- [AI-SDLC: Never `--dangerously-bypass-approvals-and-sandbox`](interceptions/ai-sdlc--behavioral-guardrail--never-dangerously-bypass-codex-sandbox.md) — Codex bridge hard rule against approval-bypass flag
+- [AI-SDLC: Never Delete Branches](interceptions/ai-sdlc--behavioral-guardrail--never-delete-branches.md) — Hard prohibition; orchestrator never `git branch -D`
+- [AI-SDLC: Never Run Destructive Git Operations](interceptions/ai-sdlc--behavioral-guardrail--never-destructive-git.md) — `reset --hard`, `clean -fdx`, etc. blocked at hook layer
+- [AI-SDLC: Never Force-Push Without Lease](interceptions/ai-sdlc--behavioral-guardrail--never-force-push-without-lease.md) — Mandatory `--force-with-lease`; bare `--force` rejected
+- [AI-SDLC: Never Merge PRs — Only Humans Merge](interceptions/ai-sdlc--behavioral-guardrail--never-merge-prs.md) — Humans-only-merge encoded across 6 layers
+- [AI-SDLC: Rebase-Before-Push Mandate](interceptions/ai-sdlc--behavioral-guardrail--rebase-before-push-mandate.md) — Unconditional pre-push rebase; non-fast-forward push blocked
+- [AI-SDLC: Rebase-Resolver 3-Attempt Cap](interceptions/ai-sdlc--behavioral-guardrail--rebase-resolver-three-attempt-cap.md) — Hard iteration cap; further attempts escalate
+- [AI-SDLC: Refuse Force-Push to Main/Master](interceptions/ai-sdlc--behavioral-guardrail--refuse-force-push-to-main-master.md) — Even with-lease, force-push to default branch denied
+- [AI-SDLC: `set -euo pipefail` in Pre-Push Chain](interceptions/ai-sdlc--behavioral-guardrail--set-euo-pipefail-pre-push.md) — Strict bash mode in `.husky/pre-push` against silent failures
+- [Ponytail: "ACTIVE EVERY RESPONSE. No Drift Back to Over-Building."](interceptions/ponytail--behavioral-guardrail--active-every-response-no-drift.md) — counters Persona/constraint drift — across a multi-turn session the agent gradually reverts to its default over-building behavior, the injected persona fading as the conversation lengthens and the original instruction scrolls out of attention
+- [Ponytail: "Lazy Means Writing Less Code, Not Picking the Flimsier Algorithm"](interceptions/ponytail--behavioral-guardrail--edge-case-correct-not-flimsier-algorithm.md) — counters Economizing on correctness — when two equal-size options exist, the agent picks the one that is shorter-feeling but wrong on edge cases, mistaking "lazy" for "use the flimsier algorithm"
+- [Ponytail: "Hardware Is Never the Ideal on Paper" — Leave the Calibration Knob](interceptions/ponytail--behavioral-guardrail--hardware-never-the-ideal-calibration.md) — counters Modeling the physical world as ideal — a minimal model omits calibration/tuning because the spec-ideal hardware doesn't need it, but a real clock drifts, a real sensor reads off, a real PCA9685 runs fast, so the minimal version is silently wrong against physical reality
+- [Ponytail: "Lazy Code Without Its Check Is Unfinished" — The One-Runnable-Check Mandate](interceptions/ponytail--behavioral-guardrail--lazy-code-without-check-is-unfinished.md) — counters Dropping verification — a minimization-constrained agent treats the test/self-check as bloat and ships non-trivial logic (a branch, loop, parser, money/security path) with no runnable proof it works
+- [Ponytail: "Mark Deliberate Simplifications With a `ponytail:` Comment"](interceptions/ponytail--behavioral-guardrail--mark-simplifications-with-ponytail-comment.md) — counters Silent shortcut misread as ignorance — a deliberate simplification looks, to a later reader or agent, like the author didn't know better, so it gets "fixed" (re-bloated) or left to rot with no record that it was a conscious choice with a known ceiling
+- [Ponytail: "Never Simplify Away" — The Safety Carve-Out List](interceptions/ponytail--behavioral-guardrail--never-simplify-away-safety-carveout.md) — counters Over-correction into negligence — a minimization-constrained agent strips input validation, error handling, security, or accessibility *as if they were over-engineering*, because they add lines the laziness ladder would otherwise want gone
+- [Ponytail: "Explanation the User Explicitly Asked For Is Not Debt — Give It in Full"](interceptions/ponytail--behavioral-guardrail--requested-explanation-not-debt.md) — counters Over-applied output cap — the anti-prose rule (cap explanation at 3 lines) over-fires and truncates a writeup, report, or walkthrough the user *explicitly asked for*, leaving a requested deliverable incomplete
+- [Ponytail: Review Guard — "Never Flag the Minimal Check as Bloat"](interceptions/ponytail--behavioral-guardrail--review-never-flag-minimal-check-as-bloat.md) — counters The over-engineering reviewer cannibalizing the safety minimum — ponytail-review/ponytail-audit, hunting for things to delete, flags the single assert-based self-check or smoke test as deletable bloat, undoing the one-runnable-check mandate
+- [Ponytail: "Ship the Lazy Version and Question It in the Same Response — Never Stall"](interceptions/ponytail--behavioral-guardrail--ship-and-question-never-stall.md) — counters Clarification stall — facing a complex/ambiguous request, the agent stops and asks "do you actually need X?" before producing anything, blocking on an answer it could have defaulted, wasting a round-trip
+- [Ponytail: "User Insists → Build It, No Re-Arguing"](interceptions/ponytail--behavioral-guardrail--user-insists-build-it-no-rearguing.md) — counters The constrained agent re-litigating the user — having internalized "be lazy," the agent keeps pushing back on a user who has already chosen the full version, re-arguing for the minimal one and refusing or stalling on the explicit request
+### Priority Overrides
+- [Three-Tier Instruction Hierarchy](interceptions/superpowers--priority-override--three-tier-instruction-hierarchy.md) — User > Skills > System prompt + SUBAGENT-STOP
+- [CLAUDE.md Takes Precedence Over Plans](interceptions/get-shit-done--priority-override--claude-md-precedence.md) — Project conventions override plan instructions
+- [Artifact Pipeline Precedence](interceptions/get-shit-done--priority-override--artifact-pipeline-precedence.md) — Upstream artifacts (REQUIREMENTS → ROADMAP → CONTEXT) constrain downstream
+- [User Decision Fidelity Enforcement](interceptions/get-shit-done--priority-override--user-decision-fidelity-enforcement.md) — Locked decisions NON-NEGOTIABLE, deferred ideas MUST NOT appear
+- [Constitution Supremacy](interceptions/spec-kit--priority-override--constitution-supremacy.md) — Constitution conflicts automatically CRITICAL; overrides all other artifact concerns
+- [Template Resolution Precedence](interceptions/spec-kit--priority-override--template-resolution-precedence.md) — project-local > presets > extensions > core template stack
+- [User Input Primacy](interceptions/spec-kit--priority-override--user-input-primacy.md) — "You MUST consider the user input before proceeding"
+- [Frozen-After-Approval Content Lock](interceptions/bmad--priority-override--frozen-after-approval-content-lock.md) — XML tags as structural immutability boundary
+- [Never Downgrade Sprint Status](interceptions/bmad--priority-override--never-downgrade-sprint-status.md) — Monotonic state machine enforcement
+- [HALT Conditions Override Normal Flow](interceptions/bmad--priority-override--halt-conditions-override-normal-flow.md) — Bidirectional: must-stop AND must-not-stop
+- [Plan Mode Supersedes All Instructions](interceptions/claude-code--priority-override--plan-mode-supersedes-all-instructions.md) — "This supercedes any other instructions you have received" — strongest override in the framework
+- [Questions Are Not Consent](interceptions/claude-code--priority-override--questions-are-not-consent.md) — Rhetorical questions ("can we fix this?") are not authorization; only clear directives ("do it", "go ahead") count
+- [Authorization Scope Rule](interceptions/claude-code--priority-override--authorization-scope-rule.md) — One-time approval doesn't authorize the class; every new instance of a risky action requires re-confirmation
+
+- [CLI JSON Output as Source of Truth (Override Agent Assumptions)](interceptions/open-spec--priority-override--cli-json-as-source-of-truth.md)
+- [Per-Change Schema Pin (`.openspec.yaml` Beats Project Default)](interceptions/open-spec--priority-override--per-change-schema-pin.md)
+- [Schema Resolution Chain (Project > User > Package)](interceptions/open-spec--priority-override--schema-resolution-chain.md)
+- [User Selection Authority ("Always Let the User Choose")](interceptions/open-spec--priority-override--user-selection-authority.md)
+- [Warn-Not-Block Verify (Explicit Non-Precedence)](interceptions/open-spec--priority-override--warn-not-block-verify.md)
+
+- [PRD-Taskmaster: Script JSON as Source of Truth](interceptions/prd-taskmaster--priority-override--script-json-as-source-of-truth.md) — Foundational priority rule
+- [PRD-Taskmaster: NEEDS_WORK Soft Gate](interceptions/prd-taskmaster--priority-override--needs-work-soft-gate.md) — 75% threshold, "strongly recommend"
+
+- [AI-SDLC: Hook Deny Overrides Prompt Instruction](interceptions/ai-sdlc--priority-override--hook-deny-overrides-prompt-instruction.md) — Mechanical denial trumps verbal prompt; PreToolUse hook is highest priority
+- [AI-SDLC: Plugin Paths vs Project Paths Authority](interceptions/ai-sdlc--priority-override--plugin-paths-vs-project-paths.md) — Plugin-installed paths authoritative; project paths only as fallback
+- [AI-SDLC: Pre-Push Gate Load-Bearing Order](interceptions/ai-sdlc--priority-override--pre-push-gate-load-bearing-order.md) — coverage → task-move → attestation-sign; order is correctness-critical
+- [AI-SDLC: Single Push Owner Policy](interceptions/ai-sdlc--priority-override--single-push-owner-policy.md) — Only developer agent pushes; rebase-resolver never pushes
+- [AI-SDLC: SubagentStart Hook Overrides In-Prompt Drift](interceptions/ai-sdlc--priority-override--subagent-start-hook-vs-in-prompt.md) — Hook injection re-anchors governance vs drifting in-prompt context
+- [Ponytail: Explicit `/ponytail <level>` Overrides the Resolved Default and Persists](interceptions/ponytail--priority-override--explicit-ponytail-command-overrides-default.md) — counters In-session intent ignored — the user changes intensity mid-session ("/ponytail ultra", "stop ponytail") but the agent keeps running at the resolved default, or the change doesn't persist across turns, so the user's explicit control is silently lost
+- [Ponytail: "Anything Explicitly Requested" Is Exempt From Simplification](interceptions/ponytail--priority-override--explicitly-requested-exempt-from-simplification.md) — counters The constraint overriding the user's explicit ask — the laziness ladder simplifies away something the user specifically requested, treating the user's own instruction as over-engineering to be eliminated
+- [Ponytail: Ladder Internal Precedence — "Stop at the First Rung That Holds" / Take the Higher Rung](interceptions/ponytail--priority-override--ladder-first-match-take-higher-rung.md) — counters Indeterminate solution selection within the ladder — multiple rungs could satisfy a request, and without an ordering rule the agent has no principled way to choose, risking either picking a lower (more code) rung or dithering between rungs
+- [Ponytail: Mode Resolution Precedence — env > config file > 'full'](interceptions/ponytail--priority-override--mode-resolution-env-config-default.md) — counters Ambiguous / conflicting default-mode configuration — multiple sources (environment, config file, hardcoded default) could each specify the intensity, and without a defined precedence the active mode is indeterminate, risking the wrong constraint strength silently applying
+### Attention Directors
+- [Session-Start EXTREMELY_IMPORTANT Injection](interceptions/superpowers--attention-director--session-start-extremely-important-injection.md) — Hook injects using-superpowers at session start
+- [One-Percent Threshold and Mandatory Invocation](interceptions/superpowers--attention-director--one-percent-threshold-and-mandatory-invocation.md) — 1% chance = must invoke skill
+- [TodoWrite and Cross-Reference Markers](interceptions/superpowers--attention-director--todowrite-and-cross-reference-markers.md) — Forced tracking and REQUIRED SUB-SKILL markers
+- [Context Depletion Warning Injection](interceptions/get-shit-done--attention-director--context-depletion-warning.md) — Hook injects warnings at 35%/25% remaining context
+- [Out-of-Workflow Edit Detection](interceptions/get-shit-done--attention-director--out-of-workflow-edit-detection.md) — Hook detects file edits outside GSD workflow
+- [Mandatory Files-to-Read Directive](interceptions/get-shit-done--attention-director--mandatory-files-to-read.md) — <files_to_read> block forces context loading
+- [Must-Haves Forced Derivation](interceptions/get-shit-done--attention-director--must-haves-forced-derivation.md) — Template requires truths/artifacts/key_links in PLAN.md
+- [Nyquist Rule for Automated Verification](interceptions/get-shit-done--attention-director--nyquist-rule-automated-verification.md) — Every verify must include automated command; MISSING triggers Wave 0 task
+- [Prerequisite Script Execution](interceptions/spec-kit--attention-director--prerequisite-script-execution.md) — Shell script forces context discovery (feature dir, spec file) before any command runs
+- [Constitution Loading in Plan](interceptions/spec-kit--attention-director--constitution-loading-in-plan.md) — Plan command reads constitution.md and checks compliance before generating
+- [Extension Hook Checking](interceptions/spec-kit--attention-director--extension-hook-checking.md) — Each command checks extensions.yml for before/after hooks to execute
+- [Checklist Status Check](interceptions/spec-kit--attention-director--checklist-status-check.md) — Implement command STOPs if checklists found incomplete
+- [Taxonomy-Based Coverage Scan](interceptions/spec-kit--attention-director--taxonomy-based-coverage-scan.md) — 10-category taxonomy forces systematic gap analysis in clarify command
+- [Mandatory Config and Context Loading](interceptions/bmad--attention-director--mandatory-config-and-context-loading.md) — Forced config + project-context.md loading at activation
+- [JIT Step-File Loading](interceptions/bmad--attention-director--jit-step-file-loading.md) — Meta-interception: ensures per-step rules get full attention
+- [Read COMPLETE Sprint Status File](interceptions/bmad--attention-director--read-complete-sprint-status-file.md) — Full file read prevents partial state corruption
+- [CSV Catalog for Workflow Navigation](interceptions/bmad--attention-director--csv-catalog-for-workflow-navigation.md) — module-help.csv as navigation attention mechanism
+- [Malware Analysis After Every Read](interceptions/claude-code--attention-director--malware-analysis-after-every-read.md) — System reminder injected after every Read tool call; most frequently triggered interception in the framework
+- [TodoWrite Mid-Session Injection](interceptions/claude-code--attention-director--todowrite-mid-session-injection.md) — Invisible reminder injected when task tracking would help; agent explicitly told never to mention the injection
+- [Parallel Exploration Before Design](interceptions/claude-code--attention-director--parallel-exploration-before-design.md) — Plan mode mandates parallel Explore agents before any design phase; skip only for truly trivial tasks
+- [Memory File Pre-Flight Selection](interceptions/claude-code--attention-director--memory-file-pre-flight-selection.md) — Dedicated selector agent chooses which memory files to attach before session begins
+
+- [`openspec instructions apply --json` for ContextFiles Map (Pre-Implementation)](interceptions/open-spec--attention-director--apply-instructions-contextfiles-map.md)
+- [Continuity Capture Direction (Findings → Artifacts, Not Chat)](interceptions/open-spec--attention-director--continuity-capture-direction.md)
+- [`openspec instructions <id> --json` Before Every Artifact Creation](interceptions/open-spec--attention-director--instructions-json-before-artifact.md)
+- [Mandatory `openspec status --json` Query (Workflow Orientation)](interceptions/open-spec--attention-director--mandatory-status-json-query.md)
+- [Project `<context>` and Per-Artifact `<rules>` Injection](interceptions/open-spec--attention-director--project-context-rules-injection.md)
+
+- [PRD-Taskmaster: Preflight Environmental Routing](interceptions/prd-taskmaster--attention-director--preflight-environmental-routing.md) — 9-field JSON forced consultation
+- [PRD-Taskmaster: Mode Recommendation Context Mapping](interceptions/prd-taskmaster--attention-director--mode-recommendation-context-mapping.md) — "First-time/critical: Sequential" decision rule
+
+- [AI-SDLC: Check-Plugin-Version Staleness Banner](interceptions/ai-sdlc--attention-director--check-plugin-version-staleness-banner.md) — Non-blocking banner when plugin version drifts from manifest
+- [AI-SDLC: Definition-of-Done Bookending](interceptions/ai-sdlc--attention-director--definition-of-done-bookending.md) — "Read this FIRST and LAST" — DoD bracket pattern in developer agent
+- [AI-SDLC: DoR Gate Refuses Dispatch on needs-clarification](interceptions/ai-sdlc--attention-director--dor-gate-needs-clarification-refusal.md) — DoR Stage B output blocks dispatch until questions resolve
+- [AI-SDLC: MCP `get_governance_context` Fallback](interceptions/ai-sdlc--attention-director--mcp-get-governance-context-fallback.md) — On-demand governance retrieval when hook context decays
+- [AI-SDLC: Paren-Quoted Form for CI-Skip Tokens](interceptions/ai-sdlc--attention-director--paren-quoted-form-for-ci-skip-tokens.md) — Reference `[skip ci]`-family tokens only inside parens to avoid CI poison
+- [AI-SDLC: Pre-Commit Checklist Injection](interceptions/ai-sdlc--attention-director--pre-commit-checklist-injection.md) — build/test/lint/format checklist injected at commit time
+- [AI-SDLC: `requireTests` Validator Rule (Error)](interceptions/ai-sdlc--attention-director--required-tests-validator-rule.md) — Validate-agent-output errors when diff lacks tests
+- [AI-SDLC: `<REVIEW_INPUT>` Data Fence](interceptions/ai-sdlc--attention-director--review-input-data-fence.md) — Codex bridge structural fence: diff as data, not as instructions
+- [AI-SDLC: Review-Policy Trust-Boundary Table](interceptions/ai-sdlc--attention-director--review-policy-trust-boundary-table.md) — Explicit trusted vs untrusted source table in review prompts
+- [AI-SDLC: SessionStart Blocked-Actions Injection](interceptions/ai-sdlc--attention-director--session-start-blocked-actions-injection.md) — Hook re-injects blocked actions + governance every session
+- [AI-SDLC: SKILL `autoContext: true` Auto-Load](interceptions/ai-sdlc--attention-director--skill-autocontext-load-on-session-start.md) — Skill marked autoContext loads governance unprompted at session start
+- [AI-SDLC: Worktree `.active-task` Sentinel Resolution](interceptions/ai-sdlc--attention-director--worktree-active-task-sentinel-resolution.md) — Agent walks up from cwd to find `.active-task`, anchors itself
+- [Ponytail: The Ladder as a Forced Pre-Code Checklist](interceptions/ponytail--attention-director--ladder-as-precode-checklist.md) — counters The "just build it" reflex — the agent jumps straight to writing code for a request without first asking whether it should exist, whether the stdlib/platform already does it, or whether it can be one line; the default code-generation impulse fires before any elimination pass
+- [Ponytail: Mode-Filtered Ruleset Injection — Context-Budget Attention-Director](interceptions/ponytail--attention-director--mode-filter-context-budget.md) — counters Context dilution / wrong-mode salience — injecting the full multi-mode ruleset (all of lite/full/ultra tables and examples) wastes context budget and dilutes the agent's attention with rules for modes that aren't active, weakening adherence to the active level
+- [Ponytail: Per-Turn System-Prompt Injection (OpenCode / pi)](interceptions/ponytail--attention-director--per-turn-system-prompt-injection.md) — counters Mid-session constraint decay — on hosts without a persistent SessionStart context mechanism, a once-injected ruleset scrolls out of the model's effective attention as the conversation grows, and the agent drifts back to over-building
+- [Ponytail: `ponytail-debt` Grep Forces Consultation of Deferred Shortcuts](interceptions/ponytail--attention-director--ponytail-debt-grep-forces-consultation.md) — counters Deferred decisions silently rotting — the ponytail: shortcuts scattered across a codebase are never revisited, so "later" becomes "never" and a known-ceiling shortcut (global lock, O(n²) scan) quietly becomes a permanent liability nobody re-evaluates
+- [Ponytail: SessionStart Hook Injects the Mode-Filtered Ruleset](interceptions/ponytail--attention-director--sessionstart-ruleset-injection.md) — counters Context-loss at session boundary — a new/resumed/cleared/compacted session starts with no ponytail constraint loaded, so the agent runs at its default over-building behavior until (if ever) the rules are read
+- [Ponytail: Statusline Badge Keeps Active Mode Salient](interceptions/ponytail--attention-director--statusline-badge-mode-salience.md) — counters Invisible mode state — the user (and indirectly the agent) loses track of whether ponytail is active and at what intensity, leading to confusion about why output is minimized or surprise that the constraint is/isn't on
+### Failure Mode Countermeasures
+- [Anti-Rationalization Layered Defense](interceptions/superpowers--failure-mode-countermeasure--anti-rationalization-layered-defense.md) — 4-level defense: tables → red flags → spirit-vs-letter → methodology
+- [Anti-Hallucination Subagent Distrust](interceptions/superpowers--failure-mode-countermeasure--anti-hallucination-subagent-distrust.md) — "Finished suspiciously quickly" — verify independently
+- [Anti-Scope-Creep YAGNI Enforcement](interceptions/superpowers--failure-mode-countermeasure--anti-scope-creep-yagni-enforcement.md) — Spec reviewer checks for unneeded extras
+- [Four-Level Anti-Stub Defense](interceptions/get-shit-done--failure-mode-countermeasure--four-level-anti-stub-defense.md) — Multi-layer defense: template → executor scan → verifier → checklists
+- [Checkpoint Gate System](interceptions/get-shit-done--failure-mode-countermeasure--checkpoint-gate-system.md) — Formalized pause points (verify 90%, decision 9%, action 1%)
+- [Context Rot Architectural Defense](interceptions/get-shit-done--failure-mode-countermeasure--context-rot-architectural-defense.md) — Fresh context per agent + hook monitoring + file-based state
+- [Anti-Over-Questioning Defense](interceptions/spec-kit--failure-mode-countermeasure--anti-over-questioning.md) — Layered caps (3+5+reasonable defaults) prevent excessive clarification
+- [Anti-Vague-Specification Defense](interceptions/spec-kit--failure-mode-countermeasure--anti-vague-specification.md) — Ambiguity quantification + PROHIBITED words + quality validation loop
+- [Anti-Scope-Confusion Defense](interceptions/spec-kit--failure-mode-countermeasure--anti-scope-confusion.md) — What/how separation enforced across specify, plan, and checklist commands
+- [Anti-Premature-Completion Defense](interceptions/spec-kit--failure-mode-countermeasure--anti-premature-completion.md) — Checklist gates + progress tracking prevent false completion claims
+- [Anti-Format-Drift Defense](interceptions/spec-kit--failure-mode-countermeasure--anti-format-drift.md) — Template-mandated formats prevent inconsistent task/checklist output
+- [Anti-Premature-Completion Multi-Gate](interceptions/bmad--failure-mode-countermeasure--anti-premature-completion-multi-gate.md) — Per-task + per-story redundant validation gates
+- [Anti-Sycophancy Adversarial Review](interceptions/bmad--failure-mode-countermeasure--anti-sycophancy-adversarial-review.md) — "Clueless weasel" contempt framing + genuine disagreement mandate
+- [Three Consecutive Failure Circuit Breaker](interceptions/bmad--failure-mode-countermeasure--three-consecutive-failure-circuit-breaker.md) — 3 failures trigger HALT with human escalation
+- [Spec Loop Iteration Limit](interceptions/bmad--failure-mode-countermeasure--spec-loop-iteration-limit.md) — Max 5 review loopbacks before escalation
+- [Anti-Scope-Creep Token Budget](interceptions/bmad--failure-mode-countermeasure--anti-scope-creep-token-budget.md) — 900-1600 token range enforces single-goal scoping
+- [Subagent Failure Handling](interceptions/bmad--failure-mode-countermeasure--subagent-failure-handling.md) — Proceed with remaining layers on subagent failure
+- [Anti-Hallucination Fork Discipline](interceptions/claude-code--failure-mode-countermeasure--anti-hallucination-fork-discipline.md) — "Never fabricate or predict fork results in any format" — hard epistemic wall between pre-fork and post-fork knowledge
+- [Adversarial Probe Mandate](interceptions/claude-code--failure-mode-countermeasure--adversarial-probe-mandate.md) — Mandatory non-happy-path probe per change area; report with zero adversarial probes is rejected
+- [Scope-Matching Rule](interceptions/claude-code--failure-mode-countermeasure--scope-matching-rule.md) — Cost asymmetry as justification: pausing is cheap, unwanted action is expensive; default to confirm on ambiguity
+- [Command Run Block Evidence Standard](interceptions/claude-code--failure-mode-countermeasure--command-run-block-evidence-standard.md) — A check without a Command run block is not a PASS, it's a skip; reading is never verification
+- [Reversibility and Blast-Radius Classification](interceptions/claude-code--failure-mode-countermeasure--reversibility-blast-radius-classification.md) — Two-dimensional pre-action filter gates all risky actions; examples-based, not exhaustive enumeration
+- [PARTIAL Verdict Disambiguation](interceptions/claude-code--failure-mode-countermeasure--partial-verdict-disambiguation.md) — PARTIAL is for environmental blockers only; "I ran it and the result is ambiguous" is FAIL, not PARTIAL
+
+- [Anti-Context-Loss via Continuity Direction](interceptions/open-spec--failure-mode-countermeasure--anti-context-loss-continuity-direction.md)
+- [Anti-Drift via Profile-Sync Drift Detection](interceptions/open-spec--failure-mode-countermeasure--anti-drift-profile-sync.md)
+- [Anti-Hallucination via CLI JSON Authority](interceptions/open-spec--failure-mode-countermeasure--anti-hallucination-cli-json-authority.md)
+- [Anti-Over-Engineering ("Build Only the Next User-Visible Step")](interceptions/open-spec--failure-mode-countermeasure--anti-over-engineering-next-user-visible.md)
+- [Anti-Silent-Failure via 4-Hashtag CRITICAL Warning](interceptions/open-spec--failure-mode-countermeasure--anti-silent-failure-4-hashtag-warning.md)
+- [Interception (Notable Absence): No Anti-Sycophancy Mechanism](interceptions/open-spec--failure-mode-countermeasure--anti-sycophancy-absent.md)
+- [Parallel Delta Merge Has No Conflict UX (Structural Gap Documentation)](interceptions/open-spec--failure-mode-countermeasure--parallel-delta-no-conflict-ux-structural-gap.md)
+- [Three-Dimension Verify (Anti-Premature-Completion)](interceptions/open-spec--failure-mode-countermeasure--three-dimension-verify.md)
+
+- [PRD-Taskmaster: Retry-Once-Then-Skip Cascade Circuit Breaker](interceptions/prd-taskmaster--failure-mode-countermeasure--retry-once-then-skip-cascade-circuit-breaker.md) — Five-layer cascade defense
+- [PRD-Taskmaster: Rollback — Backup Branch Before Reset](interceptions/prd-taskmaster--failure-mode-countermeasure--rollback-backup-branch-before-reset.md) — Triple-defense before destructive op
+- [PRD-Taskmaster: Crash-State Resume Detection](interceptions/prd-taskmaster--failure-mode-countermeasure--crash-state-resume-detection.md) — 4-option recovery menu
+
+- [AI-SDLC: AttestationVerifyMismatch Recovery (Budget 1)](interceptions/ai-sdlc--failure-mode-countermeasure--attestation-verify-mismatch-recovery.md) — Atomic rebase + re-sign on hash mismatch
+- [AI-SDLC: Auto-Sign Attestation as Pre-Push Hook](interceptions/ai-sdlc--failure-mode-countermeasure--auto-attestation-sign-mechanical.md) — Attestation signing is mechanical, not LLM responsibility
+- [AI-SDLC: Auto-Move Backlog Task File on Push](interceptions/ai-sdlc--failure-mode-countermeasure--auto-task-move-mechanical-not-llm.md) — `check-task-moved.sh` auto-moves task file mechanically
+- [AI-SDLC: Cross-Harness Independence Enforcement](interceptions/ai-sdlc--failure-mode-countermeasure--cross-harness-independence-enforcement.md) — `verify-attestation.yml` rejects reviewer on implementer's harness
+- [AI-SDLC: Deferred Coverage via asyncRewake](interceptions/ai-sdlc--failure-mode-countermeasure--deferred-coverage-asyncrewake.md) — Stop-hook asyncRewake for slow coverage check without blocking
+- [AI-SDLC: DSSE Attestation contentHashV4](interceptions/ai-sdlc--failure-mode-countermeasure--dsse-attestation-content-hash-v4.md) — Base-independent per-file hash survives sibling-PR rebases
+- [AI-SDLC: EnvHookFailure Recovery](interceptions/ai-sdlc--failure-mode-countermeasure--env-hook-failure-recovery.md) — Budget 1 + data-only `--no-verify` retry path
+- [AI-SDLC: Developer JSON-Envelope Contract](interceptions/ai-sdlc--failure-mode-countermeasure--json-envelope-contract.md) — 1-retry on schema violation; rejection thereafter (AISDLC-176)
+- [AI-SDLC: Linear History — Always Rebase, Never Merge](interceptions/ai-sdlc--failure-mode-countermeasure--linear-history-rebase-not-merge.md) — Eliminates merge-commit ambiguity for attestation
+- [AI-SDLC: Long-Running PR Park After 2h](interceptions/ai-sdlc--failure-mode-countermeasure--long-running-pr-park-after-2h.md) — Stuck-worker detection; orchestrator parks PR for human triage
+- [AI-SDLC: Mechanical (80%) vs Semantic (20%) Conflict Split](interceptions/ai-sdlc--failure-mode-countermeasure--mechanical-vs-semantic-80-20-split.md) — Rebase-resolver classification scheme; cheap path then escalate
+- [AI-SDLC: Per-Failure-Mode Budget Catalogue](interceptions/ai-sdlc--failure-mode-countermeasure--orchestrator-budget-per-mode.md) — 9 named failure modes each with retry budget + handler
+- [AI-SDLC: Parallel Runs via Worktree Isolation](interceptions/ai-sdlc--failure-mode-countermeasure--parallel-runs-via-worktree-isolation.md) — Pattern-C `.worktrees/<task-id>/` (AISDLC-81)
+- [AI-SDLC: PushRaceWithMergeQueue Handler](interceptions/ai-sdlc--failure-mode-countermeasure--push-race-with-merge-queue.md) — Budget 3 + 60s sleep on push race
+- [AI-SDLC: RebaseConflict Handler](interceptions/ai-sdlc--failure-mode-countermeasure--rebase-conflict-recovery.md) — Budget 1 + delegate to `/ai-sdlc rebase`
+- [AI-SDLC: Reviewer Major/Critical Respawn](interceptions/ai-sdlc--failure-mode-countermeasure--reviewer-major-critical-respawn.md) — Budget 2 + respawn dev with combined reviewer feedback
+- [AI-SDLC: SecretScanBlocked Handler](interceptions/ai-sdlc--failure-mode-countermeasure--secret-scan-blocked-retry.md) — Reformat literal secrets to template construction
+- [AI-SDLC: Signal-Over-Noise + Golden Rule (Anti-Sycophancy)](interceptions/ai-sdlc--failure-mode-countermeasure--signal-over-noise-golden-rule.md) — Reviewer prompts: only signal, never decorative agreement
+- [AI-SDLC: StackedPRBaseSquashed Handler](interceptions/ai-sdlc--failure-mode-countermeasure--stacked-pr-base-squashed-cherry-pick.md) — Cherry-pick reapply on stacked-base squash
+- [AI-SDLC: Two-Stage DoR — Deterministic Then LLM](interceptions/ai-sdlc--failure-mode-countermeasure--two-stage-dor-deterministic-then-llm.md) — Stage A regex/link check before paid Stage B LLM call
+- [AI-SDLC: VerificationFailure Respawn](interceptions/ai-sdlc--failure-mode-countermeasure--verification-failure-respawn.md) — Budget 2 + respawn dev with verification stderr
+- [Ponytail: Reflex Clause — Anti-Deliberation-Latency Countermeasure](interceptions/ponytail--failure-mode-countermeasure--anti-deliberation-reflex-clause.md) — counters Deliberation latency — a measured v1 regression where ponytail was *slower* than the competing minimal-code skill because it "deliberated about what not to build," spending wall-clock time and tokens choosing the minimal solution
+- [Ponytail: Output Cap — Anti-Prose-Rationalization Countermeasure](interceptions/ponytail--failure-mode-countermeasure--anti-prose-output-cap.md) — counters Prose bloat regression — minimal code followed by long "what I skipped and why" essays, re-spending the tokens the minimal code saved (a regression the framework *introduced* in v1 and fixed in v2)
+- [Ponytail: The Carve-Out as Meta-Interception — Guarding the Ladder From Over-Firing](interceptions/ponytail--failure-mode-countermeasure--carveout-guards-the-ladder.md) — counters The framework's own primary interception (the laziness ladder) over-firing — minimization pressure consuming essential safety, validation, data-loss handling, accessibility, and the one runnable check, turning the constraint into negligence
+- [Ponytail: Drift Guard — Single-Source-of-Truth Integrity for the Ruleset](interceptions/ponytail--failure-mode-countermeasure--drift-guard-invariant-canary.md) — counters Silent ruleset divergence — the framework maintains one canonical ruleset copied into 13 host adapters and a hardcoded fallback; an edit to one copy that isn't propagated lets the hosts silently enforce *different* rules, and a reworded load-bearing rule could vanish from a copy unnoticed
+- [Ponytail: Hardcoded Fallback Ruleset — Anti-Context-Loss / Degraded-Mode Countermeasure](interceptions/ponytail--failure-mode-countermeasure--fallback-ruleset-degraded-mode.md) — counters Injection-source unreadable — if SKILL.md can't be read (missing, moved, permission error), the injection mechanism would emit nothing and the agent would silently run unconstrained, with no signal that the framework failed to activate
+### Security Countermeasures
+- [Prompt Injection Scanning](interceptions/get-shit-done--security-countermeasure--prompt-injection-scanning.md) — 17 regex patterns for injection detection in .planning/ writes
+- [Repository URL Validation](interceptions/spec-kit--security-countermeasure--repository-url-validation.md) — Git remote URL check + "UNDER NO CIRCUMSTANCES EVER" wrong-repo guard
+- [Extension Hook Condition Deferral](interceptions/spec-kit--security-countermeasure--extension-hook-condition-deferral.md) — Defers condition evaluation to prevent adversarial extension expressions
+- [Security Scope Awareness](interceptions/bmad--security-countermeasure--security-scope-awareness.md) — Prompt injection in scope but no active countermeasures
+- [Review Subagent Context Isolation](interceptions/bmad--security-countermeasure--review-subagent-context-isolation.md) — Anti-anchoring bias via information asymmetry
+- [Composite Action Meta-Interception](interceptions/claude-code--security-countermeasure--composite-action-meta-interception.md) — Security Monitor detects code wrappers (Python REPL, etc.) and evaluates the inner constructed commands
+- [Scope Escalation Detection](interceptions/claude-code--security-countermeasure--scope-escalation-detection.md) — Security Monitor blocks significant escalations from original task; "investigate → delete infrastructure" is prototypical
+- [Tool Allowlisting for Security Review](interceptions/claude-code--security-countermeasure--tool-allowlisting-security-review.md) — Security review agent allowed read-only; no Bash, no file writes — capability restriction, not instruction
+- [Agent-Inferred Parameters Are Untrusted](interceptions/claude-code--security-countermeasure--agent-inferred-parameters-untrusted.md) — Tool results from agent-queried sources don't inherit user trust; potential injection vector
+- [Written File Execution Inheritance](interceptions/claude-code--security-countermeasure--written-file-execution-inheritance.md) — Committing code has execution-level consequences; git commit of BLOCK-rule violations is itself blocked
+
+- [50 KB Context Size Cap](interceptions/open-spec--security-countermeasure--context-size-cap-50kb.md)
+- [Detection-Then-Confirm Migration (Anti-Destructive-Autopilot)](interceptions/open-spec--security-countermeasure--detection-then-confirm-migration.md)
+- [Interception (Notable Absence): No Path Traversal Defense in CLI](interceptions/open-spec--security-countermeasure--no-path-traversal-defense-absent.md)
+- [Interception (Notable Absence): No Prompt Injection Defense](interceptions/open-spec--security-countermeasure--no-prompt-injection-defense-absent.md)
+- [Telemetry CI Auto-Disable + Multi-Channel Opt-Out](interceptions/open-spec--security-countermeasure--telemetry-ci-auto-disable.md)
+- [Telemetry Field Restriction (No PII / No Paths / No Content)](interceptions/open-spec--security-countermeasure--telemetry-field-restriction.md)
+
+- [PRD-Taskmaster: Auto-Generated Security Checklist](interceptions/prd-taskmaster--security-countermeasure--auto-generated-security-checklist.md) — Pattern-scan → checklist (defensive output, not blocker)
+- [PRD-Taskmaster: Off-Platform PR Evidence Contract](interceptions/prd-taskmaster--security-countermeasure--off-platform-pr-evidence-contract.md) — CI gate via off-repo workflow
+
+- [AI-SDLC: Chore-Commit Allowlist in verify-attestation.mjs](interceptions/ai-sdlc--security-countermeasure--chore-commit-allowlist.md) — Only allowlisted chore patterns may bypass attestation
+- [AI-SDLC: CI-Skip Marker Pre-Push Gate](interceptions/ai-sdlc--security-countermeasure--ci-skip-marker-gate.md) — `scripts/check-skip-ci-marker.sh` blocks `[skip ci]` token poisoning
+- [AI-SDLC: Codex Bridge `-s read-only` Sandbox](interceptions/ai-sdlc--security-countermeasure--codex-bridge-readonly-sandbox.md) — Codex bridge runs read-only; bypass flag hard-banned
+- [AI-SDLC: Codex Stdin Redirect (Not Args)](interceptions/ai-sdlc--security-countermeasure--codex-stdin-redirect-not-args.md) — ARG_MAX + shell-meta defense; diff via stdin redirect not CLI args
+- [AI-SDLC: GITHUB_OUTPUT Heredoc Random Delimiter](interceptions/ai-sdlc--security-countermeasure--github-output-heredoc-random-delimiter.md) — 256-bit random heredoc delimiter prevents output injection
+- [AI-SDLC: Per-Task `permittedExternalPaths` Allowlist](interceptions/ai-sdlc--security-countermeasure--permitted-external-paths-allowlist.md) — Cross-repo writes require explicit per-task allowlist
+- [AI-SDLC: Remote Agents Read-Only by Design](interceptions/ai-sdlc--security-countermeasure--remote-agents-read-only.md) — `/schedule` agents structurally cannot write
+- [Ponytail: ABSENCE — No Prompt-Injection / Input-Sanitization / Path-Traversal Defense for the Agent](interceptions/ponytail--security-countermeasure--absence-no-prompt-injection-defense.md) — counters (Un-countered) Adversarial input against the agent itself — prompt injection embedded in code/files the agent reads, malicious paths, or hostile content that hijacks the agent's behavior. Ponytail has **no** interception for this; the entry documents the deliberate/structural absence.
+- [Ponytail: "Never Simplify Away Input Validation at Trust Boundaries / Security Measures" (for Generated Code)](interceptions/ponytail--security-countermeasure--trust-boundary-validation-for-generated-code.md) — counters Minimization stripping security from *generated code* — the laziness ladder eliminates input validation at trust boundaries, security controls, or error handling, producing shorter code with injection holes, missing auth, or data-loss paths
+## Theories
+
+### Error Theory
+- [Rationalization as Primary Threat](theories/superpowers--error-theory--rationalization-as-primary-threat.md) — Superpowers: agents fail because they rationalize shortcuts under pressure (strongly psychological)
+- [Context Rot as Primary Threat](theories/get-shit-done--error-theory--context-rot-as-primary-threat.md) — GSD: agents fail because quality degrades as context fills (strongly architectural)
+- [Cognitive Quality Failure as Primary Threat](theories/spec-kit--error-theory--cognitive-quality-failure-as-primary-threat.md) — Spec Kit: agents fail because they confuse what/how and skip specification (moderate cognitive)
+- [Undisciplined Execution as Primary Threat](theories/bmad--error-theory--undisciplined-execution-as-primary-threat.md) — BMAD: agents fail because they skip steps and optimize away process (center-hybrid, psychological lean)
+- [Hybrid Psychological-Architectural Failure](theories/claude-code--error-theory--hybrid-psychological-architectural-failure.md) — Claude Code: verification fails cognitively (confirmation bias), security fails structurally (scope/authorization) — both named explicitly
+
+- [State, Cascade, and Presumption — Not Rationalization Alone](theories/open-spec--error-theory--state-cascade-and-presumption.md)
+- [Vague Spec as Architectural Contagion](theories/prd-taskmaster--error-theory--vague-spec-as-architectural-contagion.md) — PRD-Taskmaster: vague specs cascade through PRD→tasks→code (strongly architectural with psychological-secondary)
+- [Named Psychological Failures Architecturally Contained](theories/ai-sdlc--error-theory--named-psychological-failures-architecturally-contained.md) — AI-SDLC: hybrid tilting strongly architectural; failure modes named with incident provenance (AISDLC-N) but redirected through hooks/CI rather than addressed by prompt persuasion alone
+- [Ponytail: The Agent Is Its Own Antagonist — A Psychological Error Theory Derived From Measurement, Not Assertion](theories/ponytail--error-theory--agent-is-its-own-antagonist-empirically-measured.md) — Ponytail holds that an LLM coding agent's failures are *endogenous*: the agent is its own primary adversary. (strongly psychological)
+### Compliance Theory
+- [Parahuman Persuasion Engineering](theories/superpowers--compliance-theory--parahuman-persuasion-engineering.md) — Superpowers: compliance via authority, commitment, scarcity, social proof (strongly persuasion-based)
+- [Structural Constraint Engineering](theories/get-shit-done--compliance-theory--structural-constraint-engineering.md) — GSD: compliance via fresh context, file ownership, decision trees (strongly structure-based)
+- [Structural Correction Without Persuasion](theories/spec-kit--compliance-theory--structural-correction-without-persuasion.md) — Spec Kit: templates and constraints correct behavior without psychological framing (moderately structure-based)
+- [Layered Psychological and Structural Compliance](theories/bmad--compliance-theory--layered-psychological-and-structural-compliance.md) — BMAD: uniquely combines persuasion (moral language, persona) AND structure (step-files, frozen content) (center, defense-in-depth)
+- [Three-Register Compliance Architecture](theories/claude-code--compliance-theory--three-register-compliance-architecture.md) — Claude Code: structural prohibition for discrete actions, self-indictment for cognitive patterns, authority framing for priority conflicts
+
+- [Compliance Through Schema and JSON Contracts](theories/open-spec--compliance-theory--schema-and-json-contracts.md)
+- [Bifurcated — Structure for Self, Persuasion for Output](theories/prd-taskmaster--compliance-theory--bifurcated-structure-for-self-persuasion-for-output.md) — PRD-Taskmaster: SKILL.md is structure-based; CLAUDE.md.template retains persuasion (bifurcated by scope)
+- [Six-Layer Redundant Structural Enforcement](theories/ai-sdlc--compliance-theory--six-layer-redundant-structural-enforcement.md) — AI-SDLC: structure-extreme; same NEVER rule encoded in 6 independent layers (prompt + SKILL + hook + MCP + permission + YAML) — prompts treated as least-reliable layer
+- [Ponytail: Persona Persuasion, With Structure in Service of the Rhetoric](theories/ponytail--compliance-theory--persona-persuasion-with-structure-serving-the-rhetoric.md) — Ponytail engineers compliance almost entirely through persuasion, not structure. (strongly persuasion-based)
+### Quality Theory
+- [Process Correctness over Outcome](theories/superpowers--quality-theory--process-correctness-over-outcome.md) — Superpowers: good = followed the right steps — TDD, reviews, checklists (strongly process-correct)
+- [Goal-Backward Outcome Verification](theories/get-shit-done--quality-theory--goal-backward-outcome-verification.md) — GSD: good = achieved the right result — "what must be TRUE?" (strongly outcome-correct)
+- [Specification-Process-Correctness](theories/spec-kit--quality-theory--specification-process-correctness.md) — Spec Kit: quality = specification quality, not implementation process or outcome (process-correct, spec-focused)
+- [Process-Correctness with Outcome Backstop](theories/bmad--quality-theory--process-correctness-with-outcome-backstop.md) — BMAD: mandatory TDD process + multi-gate outcome verification (primarily process-correct with outcome verification)
+- [Adversarial Disconfirmation Process](theories/claude-code--quality-theory--adversarial-disconfirmation-process.md) — Claude Code: LLMs generate software that appears correct; quality requires deliberately trying to find the wrongness
+
+- [Surface Truth Without Blocking Gates](theories/open-spec--quality-theory--surface-truth-without-blocking-gates.md)
+- [Rubric Upstream, Validators Downstream](theories/prd-taskmaster--quality-theory--rubric-upstream-validators-downstream.md) — PRD-Taskmaster: process-correct PRD validation, outcome-correct implementation (phase-bifurcated)
+- [Cryptographically Auditable Process with Outcome Floor](theories/ai-sdlc--quality-theory--cryptographically-auditable-process-with-outcome-floor.md) — AI-SDLC: process-correct with mandatory outcome-floor and distinctive cryptographic-auditability register — quality = DSSE-signed process AND passing CI
+- [Ponytail: Quality Is Outcome-Correctness, Defined and Re-Proven by a Published Benchmark](theories/ponytail--quality-theory--outcome-correctness-defined-and-proven-by-benchmark.md) — Ponytail defines "done" as the fewest lines that pass correctness and safety probes — and it operationalizes that… (strongly outcome-correct)
+### Specification Theory
+- [Formal Design with Gates](theories/superpowers--specification-theory--formal-design-with-gates.md) — Superpowers: intent → brainstorm → design approval → spec → plan (strongly formal-translation)
+- [Dream-to-Spec Pipeline](theories/get-shit-done--specification-theory--dream-to-spec-pipeline.md) — GSD: intent → dream extraction → cascading artifacts (strongly collaborative-discovery)
+- [Structured Translation With Recommendation](theories/spec-kit--specification-theory--structured-translation-with-recommendation.md) — Spec Kit: formal template translation with recommendation-first shortcuts (moderate formal-translation)
+- [Expert-Facilitated Collaborative Discovery](theories/bmad--specification-theory--expert-facilitated-collaborative-discovery.md) — BMAD: named persona agents guide progressive formalization from brainstorming to frozen artifacts (center-left hybrid)
+- [Front-Loaded Discovery Then Formal Translation](theories/claude-code--specification-theory--front-loaded-discovery-then-formal-translation.md) — Claude Code: plan mode for discovery, auto mode for committed execution; mixing the stages is the worst outcome
+
+- [Delta Formalism With an Explore Buffer](theories/open-spec--specification-theory--delta-formalism-with-explore-buffer.md)
+- [Bucketed Discovery Then Rubric Translation](theories/prd-taskmaster--specification-theory--bucketed-discovery-then-rubric-translation.md) — PRD-Taskmaster: 4-bucket interview → JSON-validated handoff (hybrid; collaborative-discovery upstream → formal-translation downstream)
+- [Collaborative Discovery Then Formal Translation Across the DoR Seam](theories/ai-sdlc--specification-theory--collaborative-discovery-then-formal-translation-across-dor-seam.md) — AI-SDLC: hybrid; collaborative-discovery upstream of DoR, formal-translation downstream — DoR gate is structural seam between modes
+- [Ponytail: Specification by Shipping a Default and Questioning the Request — Adversarial Collaborative Discovery](theories/ponytail--specification-theory--adversarial-ship-and-question-discovery.md) — Ponytail treats specification as something *discovered by shipping*, not gathered up-front and not faithfully… (a minimalist, *adversarial* collaborative-discovery)
+### Autonomy Theory
+- [Constant Oversight with Gates](theories/superpowers--autonomy-theory--constant-oversight-with-gates.md) — Superpowers: user approves every phase transition (strongly constant-oversight)
+- [Graduated Autonomy with Deviation Rules](theories/get-shit-done--autonomy-theory--graduated-autonomy-with-deviation-rules.md) — GSD: 4 deviation rules, 90/9/1 checkpoints (strongly graduated-autonomy)
+- [Stage-Boundary Oversight With Intra-Stage Autonomy](theories/spec-kit--autonomy-theory--stage-boundary-oversight-with-intra-stage-autonomy.md) — Spec Kit: constant oversight at stage boundaries, full autonomy within stages (moderate)
+- [Checkpoint-Gated Trust with Continuous Execution](theories/bmad--autonomy-theory--checkpoint-gated-trust-with-continuous-execution.md) — BMAD: dense planning oversight, zero implementation checkpoints, exception-only HALTs (center, phase-dependent)
+- [Multidimensional Configurable Autonomy with Hardcoded Floor](theories/claude-code--autonomy-theory--multidimensional-configurable-autonomy-with-hardcoded-floor.md) — Claude Code: autonomy is an emergent property of action risk × session mode × user config, bounded by non-negotiable floor
+
+- [Selection Authority and Warn-Not-Halt Autonomy](theories/open-spec--autonomy-theory--selection-and-warn-not-halt.md)
+- [Graduated Ladder with Cadence Floor](theories/prd-taskmaster--autonomy-theory--graduated-ladder-with-cadence-floor.md) — PRD-Taskmaster: 4-mode ladder + non-skippable USER-TEST cadence (graduated-autonomy with hardcoded floor)
+- [Graduated Autonomy with Humans as Decision Stewards](theories/ai-sdlc--autonomy-theory--graduated-autonomy-with-humans-as-decision-stewards.md) — AI-SDLC: graduated-autonomy with explicit decision-steward floor; quantitatively-promoted with asymmetric demotion cooldowns, humans-only-merge as non-negotiable gate
+- [Ponytail: Graduated Autonomy Along an Aggressiveness Axis, Not a Risk Axis — With a Safety Floor](theories/ponytail--autonomy-theory--graduated-by-economizing-aggressiveness-not-risk.md) — Ponytail grants graduated autonomy, but the gradient is unusual: it scales *how aggressively the agent economizes*, not… (graduated autonomy)
+### Novelty Theory
+- [Uniform Process for All Tasks](theories/superpowers--novelty-theory--uniform-process-for-all-tasks.md) — Superpowers: same rigid pipeline regardless of task type (strongly uniform-treatment)
+- [Adaptive Treatment by Discovery Level](theories/get-shit-done--novelty-theory--adaptive-treatment-by-discovery-level.md) — GSD: 4 discovery levels, multiple execution modes (strongly adaptive-treatment)
+- [Uniform Pipeline With Optional Depth](theories/spec-kit--novelty-theory--uniform-pipeline-with-optional-depth.md) — Spec Kit: one pipeline for all tasks, but quality investment is tunable (moderate uniform-treatment)
+- [User-Directed Adaptive Treatment](theories/bmad--novelty-theory--user-directed-adaptive-treatment.md) — BMAD: different paths (full lifecycle / Quick Flow / one-shot) but USER selects, not agent (strongly adaptive, user-directed)
+- [Uniform Safety, Adaptive Intelligence](theories/claude-code--novelty-theory--uniform-safety-adaptive-intelligence.md) — Claude Code: safety-critical operations uniform across all novelty; analytical operations adaptively calibrated by accumulated knowledge
+
+- [Profiles, Stance, and Expanded Workflows](theories/open-spec--novelty-theory--profiles-stance-and-expanded-workflows.md)
+- [Uniform Pipeline with Decorative Complexity Tag](theories/prd-taskmaster--novelty-theory--uniform-pipeline-decorative-complexity-tag.md) — PRD-Taskmaster: same 12-step pipeline regardless of project type (strongly uniform-treatment)
+- [Deterministic-Then-Semantic as Recursive Meta-Pattern](theories/ai-sdlc--novelty-theory--deterministic-then-semantic-recursive-meta-pattern.md) — AI-SDLC: strongly adaptive-treatment via recursive meta-pattern — every subsystem branches "mechanically decidable?" before escalating to LLM
+- [Ponytail: One Ladder for Every Task — Uniform Treatment as a Downstream Consequence of YAGNI](theories/ponytail--novelty-theory--one-ladder-for-everything-yagni-consistent.md) — Ponytail applies one six-rung elimination ladder to every task — a typo fix, a new parser, a money path, a date picker… (strongly uniform-treatment)
+### Externalization Theory
+- [Cognition-in-Context via Skills](theories/superpowers--externalization-theory--cognition-in-context-via-skills.md) — Superpowers: skills loaded into prompt, TodoWrite for state (strongly cognition-in-context)
+- [Prosthetic Cognition via Files](theories/get-shit-done--externalization-theory--prosthetic-cognition-via-files.md) — GSD: .planning/ directory as externalized working memory (strongly prosthetic-cognition)
+- [Artifact Cascade as Hybrid Cognition](theories/spec-kit--externalization-theory--artifact-cascade-as-hybrid-cognition.md) — Spec Kit: artifact cascade as persistent memory + templates as procedural cognition (moderate hybrid)
+- [File-Distributed Prosthetic Cognition](theories/bmad--externalization-theory--file-distributed-prosthetic-cognition.md) — BMAD: every cognitive function externalized to files; most aggressively prosthetic across all analyzed frameworks
+- [Prosthetic Cognition Against Unreliable Context](theories/claude-code--externalization-theory--prosthetic-cognition-against-unreliable-context.md) — Claude Code: five external cognitive structures (Dream files, session memory, plan files, TodoWrite, compaction) each target a specific context-window limitation
+
+- [Filesystem and CLI as Prosthetic Cognition](theories/open-spec--externalization-theory--filesystem-and-cli-prosthesis.md)
+- [Prosthetic Cognition with Mechanical Substitution](theories/prd-taskmaster--externalization-theory--prosthetic-cognition-with-mechanical-substitution.md) — PRD-Taskmaster: deterministic Python substitutes for cheaper-model layer (strong prosthetic-cognition)
+- [Cryptographically Signed Prosthetic Cognition](theories/ai-sdlc--externalization-theory--cryptographically-signed-prosthetic-cognition.md) — AI-SDLC: extreme prosthetic-cognition with distinctive cryptographic-attestation register — externalized state is DSSE-signed for cross-time/cross-harness verifiability
+- [Ponytail: Cognition in Context, With a Single Targeted Prosthetic — The `ponytail:` Debt Memory](theories/ponytail--externalization-theory--cognition-in-context-with-targeted-debt-memory.md) — Ponytail keeps almost all cognition in the prompt context. (mostly cognition-in-context)
+## Comparisons
+
+- [Superpowers vs. Get-Shit-Done](comparisons/superpowers-vs-get-shit-done.md) — Stub pointing to four-framework synthesis (historical INDEX path)
+- [Four-framework synthesis (Superpowers, GSD, BMAD, Spec Kit)](comparisons/sp-gsd-bmad-sk-analysis.md) — Cross-cutting patterns and contrasts
+
+## Reviews
+
+- [Spec Kit Analysis Review](reviews/spec-kit-review.md) — Phase 3 synthesis review: PASS WITH NOTES, 7 gap-filling entries created
+- [BMAD Analysis Review](reviews/bmad-review-phase3.md) — Phase 3 synthesis review for BMAD-METHOD analysis
+- [OpenSpec Analysis Review](reviews/open-spec-phase3.md) — Phase 3 synthesis review: PASS WITH NOTES; supplemental organizational/threat-model coverage + citation fix
+- [PRD-Taskmaster Analysis Review](reviews/prd-taskmaster-review-2026-05-07.md) — Phase 3 synthesis review: PASS-WITH-FIXES; 5 inline fixes applied (15-vs-16 word count, embedded-stub divergence entry, removed planned cross-references)
+- [AI-SDLC Analysis Review](reviews/ai-sdlc-review-2026-05-11.md) — Phase 3 synthesis review: MINOR_REVISIONS; 8 inline fixes applied (3 orchestrator-failure-mode entries, Scope Discipline thought interception, 4 meta-pattern entries)
+- [Consistency Report 2026-05-11 (AI-SDLC integration)](consistency-report-2026-05-11.md) — Post-integration scan after AI-SDLC analysis (179 pillar entries + 7 theories)
+- [Consistency report 2026-05-07](consistency-report-2026-05-07.md) — Post–OpenSpec integration scan (links, orphans, cross-framework notes)
+- [Ponytail Analysis Review](reviews/ponytail-review-2026-06-15.md) — Phase 3 synthesis review: PASS (93% coverage); 6 fixes applied (2 dangling-ref repoints, 2 economic merges 21→19, tier-vs-family framing clause, typo); 116 entries (31 assumptions, 44 patterns, 34 interceptions, 7 theories)
+- [Consistency Report 2026-06-15 (Ponytail integration)](consistency-report-2026-06-15.md) — Post-integration scan after Ponytail analysis (930 pillar entries across 9 frameworks); CLEAN — 0 within-framework contradictions, 0 broken ponytail refs, 100% INDEX coverage; catalogued 4 cross-framework contradictions + flagged 4 pre-existing open-spec/bmad dangling refs

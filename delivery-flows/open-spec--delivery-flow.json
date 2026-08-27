@@ -1,0 +1,750 @@
+{
+  "metadata": {
+    "framework_name": "OpenSpec",
+    "framework_version": "1.3.1",
+    "source_path": "/Users/chadyuk/Dropbox/Code/meta-think/OpenSpec",
+    "date_analyzed": "2026-05-10",
+    "analyzer_skill": "analyzing-delivery-flow",
+    "analyzer_agent": "delivery-flow-analyzer",
+    "mode": "full",
+    "narrowed_to": null,
+    "consents_granted": []
+  },
+  "delivery_orientation": {
+    "grade": 3,
+    "label": "delivery-oriented",
+    "rationale": {
+      "intent_clarity": "package.json self-describes as 'AI-native system for spec-driven development' and README.md commits to a proposal -> apply -> sync -> archive flow, so the delivery posture is declared, not implied.",
+      "stage_coverage": "Covers requirements (proposal), specification (specs), design, implementation planning (tasks), implementation (apply), spec reconciliation (sync) and archive/audit; silent on test, deploy/release, and operate/run.",
+      "stance_strength": "Hybrid: artifact format and the dependency DAG are rigid (Zod-validated schema, fixed markdown grammar, CLI-issued instructions), but stage progression is intentionally advisory ('Dependencies are enablers, not gates'; verify is non-blocking; archive only warns).",
+      "transition_specificity": "Transitions are concretely encoded as `requires:` edges in `schemas/spec-driven/schema.yaml` and surfaced as ready/blocked/done states by `openspec status --json`, but are explicitly framed as enablement rather than enforcement, with no mandatory approvals or human gates."
+    },
+    "citations": [
+      { "file": "package.json", "lines": "4" },
+      { "file": "README.md", "lines": "26-34" },
+      { "file": "README.md", "lines": "47-69" },
+      { "file": "README.md", "lines": "125-141" },
+      { "file": "schemas/spec-driven/schema.yaml", "lines": "1-153" },
+      { "file": "docs/concepts.md", "lines": "1-50" },
+      { "file": "docs/concepts.md", "lines": "540-590" },
+      { "file": "docs/workflows.md", "lines": "1-46" },
+      { "file": "docs/getting-started.md", "lines": "12-21" },
+      { "file": "docs/getting-started.md", "lines": "63-69" },
+      { "file": "../knowledge-base/frameworks/open-spec.md", "lines": "10-44" }
+    ]
+  },
+  "framework_intent": {
+    "targets": ["domain-agnostic", "brownfield software change-management", "agent-driven spec-first development"],
+    "summary": "OpenSpec is an AI-native, spec-driven change-management layer that sits between human intent and AI implementation, tooling-agnostic across 25+ coding agents and explicitly brownfield-first ('built for brownfield not just greenfield'). It organizes each unit of work into a per-change folder of proposal, specs, design, and tasks artifacts, then drives implementation, spec reconciliation, and archive through CLI-issued JSON instructions consumed by per-tool slash commands and skills.",
+    "shapes_flow": "The brownfield-first, change-as-folder framing produces a delta-spec stage where `openspec/changes/<name>/specs/` artifacts use ADDED/MODIFIED/REMOVED/RENAMED Requirements blocks against existing `openspec/specs/` rather than greenfield specs, and an explicit archive/sync stage that merges those deltas into the long-lived `openspec/specs/` source of truth (schemas/spec-driven/schema.yaml lines 30-83; docs/concepts.md lines 26-50). The tool-agnostic intent shapes flow by funnelling every stage through `openspec status --json` / `openspec instructions ... --json` so any of 25+ AI tools executes the same stage transitions (README.md lines 100-141; docs/concepts.md lines 540-590).",
+    "citations": [
+      { "file": "package.json", "lines": "4" },
+      { "file": "README.md", "lines": "26-34" },
+      { "file": "README.md", "lines": "100-141" },
+      { "file": "schemas/spec-driven/schema.yaml", "lines": "30-83" },
+      { "file": "schemas/spec-driven/schema.yaml", "lines": "148-153" },
+      { "file": "docs/concepts.md", "lines": "26-50" },
+      { "file": "docs/concepts.md", "lines": "540-590" },
+      { "file": "docs/workflows.md", "lines": "5-46" },
+      { "file": "../knowledge-base/frameworks/open-spec.md", "lines": "10-16" }
+    ]
+  },
+  "encoded_delivery_flow": [
+    {
+      "name": "explore",
+      "position": 0,
+      "expected_behavior": {
+        "text": "Enter explore mode as a thinking partner: read files, search code, investigate the codebase, compare approaches, visualize with ASCII diagrams, and surface risks — but never implement application code. Explicitly framed as 'a stance, not a workflow' with no required steps, sequence, or outputs. Optionally captures decisions back into existing OpenSpec artifacts when the user opts in. Transitions out are user-initiated: 'Ready to start? I can create a change proposal' (to /opsx:propose) or just provide clarity and continue. Available in the default core profile (CORE_WORKFLOWS includes 'explore').",
+        "citations": [
+          { "file": "src/core/templates/workflows/explore.ts", "lines": "13-18" },
+          { "file": "src/core/templates/workflows/explore.ts", "lines": "115-133" },
+          { "file": "src/core/templates/workflows/explore.ts", "lines": "251-274" },
+          { "file": "src/core/templates/workflows/explore.ts", "lines": "280-289" },
+          { "file": "docs/commands.md", "lines": "73-124" },
+          { "file": "src/core/profiles.ts", "lines": "10-15" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "no-artifacts-by-default",
+          "role": "produced",
+          "citations": [
+            { "file": "docs/commands.md", "lines": "119-123" },
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "13-15" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/changes/<name>/{proposal.md,design.md,specs/**/*.md} (optional, only if user asks)",
+          "role": "produced",
+          "citations": [
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "13-15" },
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "116-126" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec list --json (consumed for active-change context)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "84-94" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "agent (thinking partner)",
+          "kind": "agent",
+          "citations": [
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "16-18" },
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "22-30" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "human (drives questions and decides what to capture)",
+          "kind": "human",
+          "citations": [
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "129-133" },
+            { "file": "docs/commands.md", "lines": "98-117" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "propose",
+          "kind": "hand-off",
+          "description": "Optional, user-driven hand-off when 'insights crystallize': the agent offers to start a change proposal but does not auto-advance; the user must run /opsx:propose (or /opsx:new in the expanded profile) to leave explore mode.",
+          "citations": [
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "96-100" },
+            { "file": "src/core/templates/workflows/explore.ts", "lines": "251-274" },
+            { "file": "docs/commands.md", "lines": "92-117" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "propose",
+      "position": 1,
+      "expected_behavior": {
+        "text": "Create a new change folder and generate every artifact required by the schema's apply.requires before implementation. The CLI scaffolds openspec/changes/<name>/ via 'openspec new change'; the agent then loops {openspec status --change <name> --json → openspec instructions <artifact> --change <name> --json → write file using the returned template under the constraint of returned context+rules → re-check status} until every artifact in applyRequires has status 'done'. For the default spec-driven schema this fans the proposal stage out to proposal.md, specs/**/*.md, design.md, and tasks.md in dependency order (proposal → specs‖design → tasks). In the expanded profile this is split across /opsx:new (scaffold only), /opsx:continue (one artifact at a time), and /opsx:ff (all planning artifacts at once); /opsx:propose collapses them into one core-profile command.",
+        "citations": [
+          { "file": "src/core/templates/workflows/propose.ts", "lines": "13-22" },
+          { "file": "src/core/templates/workflows/propose.ts", "lines": "37-95" },
+          { "file": "src/core/templates/workflows/propose.ts", "lines": "106-111" },
+          { "file": "schemas/spec-driven/schema.yaml", "lines": "1-146" },
+          { "file": "schemas/spec-driven/schema.yaml", "lines": "148-150" },
+          { "file": "src/core/templates/workflows/new-change.ts", "lines": "13-75" },
+          { "file": "src/core/templates/workflows/continue-change.ts", "lines": "13-119" },
+          { "file": "src/core/templates/workflows/ff-change.ts", "lines": "13-100" },
+          { "file": "docs/commands.md", "lines": "9-30" },
+          { "file": "docs/workflows.md", "lines": "32-55" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "openspec/changes/<name>/.openspec.yaml (change metadata)",
+          "role": "produced",
+          "citations": [
+            { "file": "src/core/templates/workflows/propose.ts", "lines": "37-41" },
+            { "file": "src/core/templates/workflows/new-change.ts", "lines": "38-43" },
+            { "file": "docs/commands.md", "lines": "144-155" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/changes/<name>/proposal.md",
+          "role": "produced",
+          "citations": [
+            { "file": "schemas/spec-driven/schema.yaml", "lines": "5-28" },
+            { "file": "docs/concepts.md", "lines": "364-394" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/changes/<name>/specs/<capability>/spec.md (delta specs with ADDED/MODIFIED/REMOVED/RENAMED Requirements)",
+          "role": "produced",
+          "citations": [
+            { "file": "schemas/spec-driven/schema.yaml", "lines": "30-83" },
+            { "file": "docs/concepts.md", "lines": "478-527" },
+            { "file": "docs/getting-started.md", "lines": "71-117" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/changes/<name>/design.md (optional per schema's 'create only if any apply' guidance)",
+          "role": "produced",
+          "citations": [
+            { "file": "schemas/spec-driven/schema.yaml", "lines": "85-111" },
+            { "file": "docs/concepts.md", "lines": "400-446" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/changes/<name>/tasks.md (numbered checkbox checklist; 'apply' phase parses it)",
+          "role": "produced",
+          "citations": [
+            { "file": "schemas/spec-driven/schema.yaml", "lines": "113-146" },
+            { "file": "docs/concepts.md", "lines": "447-475" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/specs/<capability>/spec.md (consumed for MODIFIED delta workflow — research existing specs before drafting)",
+          "role": "consumed",
+          "citations": [
+            { "file": "schemas/spec-driven/schema.yaml", "lines": "16-22" },
+            { "file": "schemas/spec-driven/schema.yaml", "lines": "54-59" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/config.yaml (consumed: project context + per-artifact rules injected into instructions)",
+          "role": "consumed",
+          "citations": [
+            { "file": "docs/opsx.md", "lines": "108-125" },
+            { "file": "openspec/config.yaml", "lines": "1-37" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec status --change <name> --json (consumed: ready/blocked/done states and applyRequires)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/commands/workflow/status.ts", "lines": "75-78" },
+            { "file": "src/core/templates/workflows/propose.ts", "lines": "44-50" },
+            { "file": "openspec/specs/cli-artifact-workflow/spec.md", "lines": "27-43" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec instructions <artifact> --change <name> --json (consumed: template + context + rules + dependencies + outputPath)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/commands/workflow/instructions.ts", "lines": "45-95" },
+            { "file": "src/core/templates/workflows/propose.ts", "lines": "57-72" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "agent (creates artifacts via CLI-driven loop, fills templates from instructions JSON)",
+          "kind": "agent",
+          "citations": [
+            { "file": "src/core/templates/workflows/propose.ts", "lines": "13-95" },
+            { "file": "docs/concepts.md", "lines": "302-311" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "human (provides intent/context/constraints; clarifies via AskUserQuestion when context is critically unclear)",
+          "kind": "human",
+          "citations": [
+            { "file": "src/core/templates/workflows/propose.ts", "lines": "27-35" },
+            { "file": "src/core/templates/workflows/propose.ts", "lines": "85-91" },
+            { "file": "docs/concepts.md", "lines": "302-311" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "apply",
+          "kind": "gate",
+          "description": "Soft, schema-defined enablement gate (not a human approval): the loop stops when every artifact ID in schema.apply.requires has status 'done' (for spec-driven, that is ['tasks']). The CLI exposes this as the applyRequires array on 'openspec status --json'; if 'openspec instructions apply' finds missingArtifacts, the apply state is 'blocked' and the agent is told to use openspec-continue-change. Framework framing is enablement, not enforcement: 'Dependencies are enablers, not gates.'",
+          "citations": [
+            { "file": "schemas/spec-driven/schema.yaml", "lines": "148-150" },
+            { "file": "src/commands/workflow/instructions.ts", "lines": "260-340" },
+            { "file": "openspec/specs/cli-artifact-workflow/spec.md", "lines": "203-247" },
+            { "file": "docs/concepts.md", "lines": "565-586" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "apply",
+      "position": 2,
+      "expected_behavior": {
+        "text": "Implement the change by walking tasks.md sequentially. The agent runs 'openspec status --change <name> --json' to learn the schema, then 'openspec instructions apply --change <name> --json' to receive contextFiles (artifact ID → concrete paths), progress (total/complete/remaining), the parsed task list, and a state of 'blocked' | 'ready' | 'all_done'. It must read every contextFiles entry, then for each pending task: announce the task, make minimal scoped code changes, flip '- [ ]' → '- [x]' in tasks.md, and continue. Pause on unclear tasks, design issues, errors, or user interruption. Apply is the only stage where production code is written, and the framework explicitly supports re-entering it after partial implementation and editing earlier artifacts mid-stream ('not phase-locked, work fluidly').",
+        "citations": [
+          { "file": "src/core/templates/workflows/apply-change.ts", "lines": "13-95" },
+          { "file": "src/core/templates/workflows/apply-change.ts", "lines": "142-157" },
+          { "file": "src/commands/workflow/instructions.ts", "lines": "245-340" },
+          { "file": "schemas/spec-driven/schema.yaml", "lines": "148-153" },
+          { "file": "openspec/specs/cli-artifact-workflow/spec.md", "lines": "220-247" },
+          { "file": "docs/commands.md", "lines": "268-315" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "openspec/changes/<name>/tasks.md (consumed and produced — checkbox state is the single source of truth for progress)",
+          "role": "both",
+          "citations": [
+            { "file": "src/commands/workflow/instructions.ts", "lines": "218-239" },
+            { "file": "src/core/templates/workflows/apply-change.ts", "lines": "73-79" },
+            { "file": "schemas/spec-driven/schema.yaml", "lines": "148-153" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/changes/<name>/{proposal.md, design.md, specs/**/*.md} (consumed via contextFiles)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/core/templates/workflows/apply-change.ts", "lines": "55-65" },
+            { "file": "src/commands/workflow/instructions.ts", "lines": "274-281" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "production source code in the user's repository (produced; minimal, scoped per task)",
+          "role": "produced",
+          "citations": [
+            { "file": "src/core/templates/workflows/apply-change.ts", "lines": "67-79" },
+            { "file": "src/core/templates/workflows/apply-change.ts", "lines": "299-308" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec instructions apply --change <name> --json (consumed: contextFiles, state, progress, tasks, instruction)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/commands/workflow/instructions.ts", "lines": "245-340" },
+            { "file": "src/core/templates/workflows/apply-change.ts", "lines": "37-50" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "agent (implements tasks, edits checkboxes, makes code changes)",
+          "kind": "agent",
+          "citations": [
+            { "file": "src/core/templates/workflows/apply-change.ts", "lines": "13-95" },
+            { "file": "docs/commands.md", "lines": "281-310" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "human (clarifies ambiguous tasks; receives Pause prompts on blockers/design issues)",
+          "kind": "human",
+          "citations": [
+            { "file": "src/core/templates/workflows/apply-change.ts", "lines": "75-82" },
+            { "file": "src/core/templates/workflows/apply-change.ts", "lines": "121-140" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "verify",
+          "kind": "hand-off",
+          "description": "Optional, advisory hand-off available only in the expanded profile. After 'all_done' state, the agent suggests verify ('All tasks complete! Ready to archive this change. Consider running tests and reviewing the changes before archiving.'); verify is not in the core profile and is therefore skipped by default. /opsx:verify itself is explicitly non-blocking on archive.",
+          "citations": [
+            { "file": "src/commands/workflow/instructions.ts", "lines": "317-320" },
+            { "file": "src/core/profiles.ts", "lines": "10-31" },
+            { "file": "docs/workflows.md", "lines": "270-278" },
+            { "file": "docs/commands.md", "lines": "318-383" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "sync",
+          "kind": "hand-off",
+          "description": "Direct path in the core profile when not running verify: agent can hand off to /opsx:sync to merge delta specs before archive, or skip sync entirely and let archive prompt for it.",
+          "citations": [
+            { "file": "docs/getting-started.md", "lines": "9-21" },
+            { "file": "docs/commands.md", "lines": "386-440" },
+            { "file": "src/core/profiles.ts", "lines": "10-15" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "archive",
+          "kind": "hand-off",
+          "description": "Default terminal hand-off — apply hands directly to archive when 'all_done', and archive itself runs the sync assessment, so manual /opsx:sync is optional.",
+          "citations": [
+            { "file": "src/commands/workflow/instructions.ts", "lines": "317-320" },
+            { "file": "docs/commands.md", "lines": "386-392" },
+            { "file": "docs/commands.md", "lines": "443-490" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "verify",
+      "position": 3,
+      "expected_behavior": {
+        "text": "Validate that the implementation matches the change artifacts across three dimensions — Completeness (every tasks.md checkbox checked, every requirement implemented, every scenario covered), Correctness (implementation matches spec intent, edge cases handled, error states match), and Coherence (design decisions reflected in code, naming/patterns consistent with design.md). Issues are categorized CRITICAL / WARNING / SUGGESTION and surfaced as a verification report, but verify does NOT block archive ('Verify won't block archive, but it surfaces issues you might want to address first'). Available only when the operator opts into the expanded workflow ('verify' is in ALL_WORKFLOWS but not CORE_WORKFLOWS).",
+        "citations": [
+          { "file": "src/core/templates/workflows/verify-change.ts", "lines": "13-100" },
+          { "file": "docs/workflows.md", "lines": "230-278" },
+          { "file": "docs/commands.md", "lines": "318-383" },
+          { "file": "src/core/profiles.ts", "lines": "10-31" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "verification report (in-chat: COMPLETENESS / CORRECTNESS / COHERENCE sections with CRITICAL / WARNING / SUGGESTION items and recommendations)",
+          "role": "produced",
+          "citations": [
+            { "file": "src/core/templates/workflows/verify-change.ts", "lines": "44-100" },
+            { "file": "docs/workflows.md", "lines": "237-275" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/changes/<name>/{tasks.md, specs/**/*.md, design.md, proposal.md} (consumed via contextFiles)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/core/templates/workflows/verify-change.ts", "lines": "37-43" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "user repository source code (consumed: searched for implementation evidence and pattern adherence)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/core/templates/workflows/verify-change.ts", "lines": "67-100" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "agent (runs three-dimensional verification)",
+          "kind": "agent",
+          "citations": [
+            { "file": "src/core/templates/workflows/verify-change.ts", "lines": "13-100" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "human (selects change to verify; receives report and decides whether to act on warnings)",
+          "kind": "human",
+          "citations": [
+            { "file": "src/core/templates/workflows/verify-change.ts", "lines": "19-27" },
+            { "file": "docs/workflows.md", "lines": "270-278" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "sync",
+          "kind": "hand-off",
+          "description": "Recommended next step when warnings or critical issues exist that motivate updating delta specs or running sync before archive. Verify itself does not invoke sync.",
+          "citations": [
+            { "file": "docs/workflows.md", "lines": "224-232" },
+            { "file": "docs/commands.md", "lines": "375-383" }
+          ],
+          "is_inference": true,
+          "evidence_chain": "Verify is described as the optional gate before archive ('verify ──► archive' in workflows.md L227-232 and 'Run before archiving to catch mismatches early' in commands.md L378). Sync sits between them as an optional spec-merging step. The framework does not codify a verify→sync hand-off in CLI/skill code, hence inference."
+        },
+        {
+          "to": "archive",
+          "kind": "hand-off",
+          "description": "Advisory pass-through: verify reports 'Ready to archive: Yes (with warnings)' and the user decides whether to archive. Verify never blocks archive.",
+          "citations": [
+            { "file": "docs/workflows.md", "lines": "237-278" },
+            { "file": "docs/commands.md", "lines": "375-383" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "sync",
+      "position": 4,
+      "expected_behavior": {
+        "text": "Agent-driven merge of delta specs from openspec/changes/<name>/specs/<capability>/spec.md into the canonical openspec/specs/<capability>/spec.md. The agent reads both files and applies ADDED (append, or implicit MODIFIED if the requirement already exists), MODIFIED (locate requirement, apply partial updates while preserving unmentioned scenarios), REMOVED (delete the requirement block), and RENAMED (FROM/TO) sections. Explicitly framed as 'intelligent merging' and 'idempotent — running twice should give same result'. Sync is optional in the core profile ('Most users will never need to call this directly — archive prompts if needed') and the change remains active afterwards.",
+        "citations": [
+          { "file": "src/core/templates/workflows/sync-specs.ts", "lines": "13-139" },
+          { "file": "docs/commands.md", "lines": "386-440" },
+          { "file": "docs/concepts.md", "lines": "634-687" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "openspec/changes/<name>/specs/<capability>/spec.md (consumed: delta spec)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/core/templates/workflows/sync-specs.ts", "lines": "30-46" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/specs/<capability>/spec.md (produced/updated: source-of-truth spec, possibly newly created if capability did not exist)",
+          "role": "both",
+          "citations": [
+            { "file": "src/core/templates/workflows/sync-specs.ts", "lines": "47-79" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "agent (intelligent merger — applies delta semantics, not programmatic copy-paste)",
+          "kind": "agent",
+          "citations": [
+            { "file": "src/core/templates/workflows/sync-specs.ts", "lines": "14-16" },
+            { "file": "src/core/templates/workflows/sync-specs.ts", "lines": "108-115" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "human (selects which change to sync via AskUserQuestion; sync explicitly forbids auto-selection)",
+          "kind": "human",
+          "citations": [
+            { "file": "src/core/templates/workflows/sync-specs.ts", "lines": "21-28" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "archive",
+          "kind": "hand-off",
+          "description": "After sync the change remains active; the agent reports 'The change remains active - archive when implementation is complete' and the user must run /opsx:archive separately. Sync does not auto-archive.",
+          "citations": [
+            { "file": "src/core/templates/workflows/sync-specs.ts", "lines": "118-131" },
+            { "file": "docs/commands.md", "lines": "419-440" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "archive",
+      "position": 5,
+      "expected_behavior": {
+        "text": "Finalize the change by checking artifact and task completion, assessing delta-spec sync state, optionally running sync, and moving the change folder to openspec/changes/archive/YYYY-MM-DD-<name>/ for audit history. Specifically: (1) prompt the user to choose a change (no auto-select); (2) run 'openspec status --change <name> --json' and warn-but-not-block on incomplete artifacts; (3) parse tasks.md and warn-but-not-block on incomplete tasks; (4) compare each delta spec against the main spec, present a combined summary, and offer 'Sync now (recommended)' / 'Archive without syncing'; (5) mkdir -p openspec/changes/archive then mv the change directory under YYYY-MM-DD-<name>; if the target already exists, fail with rename guidance. Archive can succeed with warnings when artifacts or tasks are incomplete or sync was skipped.",
+        "citations": [
+          { "file": "src/core/templates/workflows/archive-change.ts", "lines": "13-115" },
+          { "file": "src/core/templates/workflows/archive-change.ts", "lines": "236-268" },
+          { "file": "docs/commands.md", "lines": "443-490" },
+          { "file": "docs/concepts.md", "lines": "634-687" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "openspec/changes/archive/YYYY-MM-DD-<name>/ (produced: full change folder preserved with .openspec.yaml and all artifacts)",
+          "role": "produced",
+          "citations": [
+            { "file": "src/core/templates/workflows/archive-change.ts", "lines": "70-94" },
+            { "file": "docs/concepts.md", "lines": "655-687" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/specs/<capability>/spec.md (produced/updated when archive triggers sync)",
+          "role": "both",
+          "citations": [
+            { "file": "src/core/templates/workflows/archive-change.ts", "lines": "54-67" },
+            { "file": "docs/concepts.md", "lines": "655-687" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec/changes/<name>/ (consumed: source folder is removed by mv)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/core/templates/workflows/archive-change.ts", "lines": "82-85" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "openspec status --change <name> --json (consumed: artifact completion warnings)",
+          "role": "consumed",
+          "citations": [
+            { "file": "src/core/templates/workflows/archive-change.ts", "lines": "29-40" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "agent (runs archival, performs sync assessment, executes mv)",
+          "kind": "agent",
+          "citations": [
+            { "file": "src/core/templates/workflows/archive-change.ts", "lines": "13-115" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "human (selects change; confirms archive on warnings; chooses sync-now vs archive-without-syncing)",
+          "kind": "human",
+          "citations": [
+            { "file": "src/core/templates/workflows/archive-change.ts", "lines": "19-50" },
+            { "file": "src/core/templates/workflows/archive-change.ts", "lines": "62-67" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Terminal stage of the encoded flow. The change folder moves to openspec/changes/archive/YYYY-MM-DD-<name>/, the source-of-truth specs/ is updated with merged deltas, and the next change is started by re-entering at /opsx:propose ('Specs updated. Ready for the next feature.'). The framework does not specify any post-archive stages (test, deploy, release, operate).",
+          "citations": [
+            { "file": "src/core/templates/workflows/archive-change.ts", "lines": "94-115" },
+            { "file": "README.md", "lines": "66-69" },
+            { "file": "docs/concepts.md", "lines": "634-687" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    }
+  ],
+  "stages_not_specified": [
+    {
+      "name": "test (automated test execution as a delivery stage)",
+      "citations": [
+        { "file": "src/core/profiles.ts", "lines": "19-31" },
+        { "file": "schemas/spec-driven/schema.yaml", "lines": "1-153" },
+        { "file": "docs/workflows.md", "lines": "431-447" },
+        { "file": "src/core/templates/workflows/apply-change.ts", "lines": "299-308" }
+      ]
+    },
+    {
+      "name": "deploy / release",
+      "citations": [
+        { "file": "src/core/profiles.ts", "lines": "19-31" },
+        { "file": "schemas/spec-driven/schema.yaml", "lines": "1-153" },
+        { "file": "docs/workflows.md", "lines": "431-447" },
+        { "file": "docs/commands.md", "lines": "9-30" }
+      ]
+    },
+    {
+      "name": "operate / run / monitor",
+      "citations": [
+        { "file": "src/core/profiles.ts", "lines": "19-31" },
+        { "file": "docs/concepts.md", "lines": "689-728" },
+        { "file": "schemas/spec-driven/schema.yaml", "lines": "1-153" }
+      ]
+    },
+    {
+      "name": "incident response / on-call",
+      "citations": [
+        { "file": "src/core/profiles.ts", "lines": "19-31" },
+        { "file": "schemas/spec-driven/schema.yaml", "lines": "1-153" },
+        { "file": "docs/commands.md", "lines": "9-30" }
+      ]
+    },
+    {
+      "name": "review / approval (human PR review or spec sign-off as a mandatory gate)",
+      "citations": [
+        { "file": "schemas/spec-driven/schema.yaml", "lines": "1-153" },
+        { "file": "src/core/templates/workflows/archive-change.ts", "lines": "108-115" },
+        { "file": "docs/concepts.md", "lines": "565-586" }
+      ]
+    },
+    {
+      "name": "code review / merge to main branch (VCS workflow integration)",
+      "citations": [
+        { "file": "src/core/profiles.ts", "lines": "19-31" },
+        { "file": "schemas/spec-driven/schema.yaml", "lines": "1-153" },
+        { "file": "docs/workflows.md", "lines": "431-447" }
+      ]
+    },
+    {
+      "name": "rollback / production-failure handling",
+      "citations": [
+        { "file": "schemas/spec-driven/schema.yaml", "lines": "1-153" },
+        { "file": "src/core/profiles.ts", "lines": "19-31" }
+      ]
+    },
+    {
+      "name": "onboard (offered as an expanded-profile teaching loop, not a delivery stage; cycles through propose→apply→archive on a small task)",
+      "citations": [
+        { "file": "src/core/templates/workflows/onboard.ts", "lines": "20-66" },
+        { "file": "src/core/profiles.ts", "lines": "10-31" }
+      ]
+    },
+    {
+      "name": "bulk-archive (multi-change finalization variant of archive in the expanded profile, not a separate delivery stage)",
+      "citations": [
+        { "file": "src/core/templates/workflows/bulk-archive-change.ts", "lines": "13-80" },
+        { "file": "src/core/profiles.ts", "lines": "10-31" }
+      ]
+    }
+  ],
+  "caveats": [
+    "Two profiles ship side-by-side and both are first-class. The full reconstruction takes the canonical sequence from the default core profile (CORE_WORKFLOWS = ['propose', 'explore', 'apply', 'sync', 'archive'] in src/core/profiles.ts L14) and folds the expanded-profile variants in as alternative names within each stage: /opsx:new + /opsx:continue + /opsx:ff fan out propose; /opsx:verify is the optional pre-archive checkpoint; /opsx:bulk-archive is a multi-change variant of archive; /opsx:onboard is a teaching loop, not a delivery stage. README.md says 'OPSX is now the standard workflow' so OPSX command names anchor the flow.",
+    "Stage progression is intentionally advisory at the process layer, even though the artifact format and the JSON contract are rigid. 'Dependencies are enablers, not gates' (docs/concepts.md L586); /opsx:verify is non-blocking on archive (src/core/templates/workflows/archive-change.ts L108-110, docs/workflows.md L277); /opsx:archive only warns on incomplete artifacts/tasks (src/core/templates/workflows/archive-change.ts L36-50). The only structurally enforced transition is the soft 'all required artifacts must exist' enablement gate from propose → apply, surfaced via applyRequires/missingArtifacts in 'openspec instructions apply --json'.",
+    "Workspace-level commands (workspace setup / list / link / relink / doctor / open and the planned workspace apply / verify / archive) are explicitly preview / under active development per docs/concepts.md L52-54 ('Workspace support is under active development and is not ready for use yet. Do not build external automation, integrations, or long-lived workflows on top of workspace behavior'); WORKSPACE_REIMPLEMENTATION_DIRECTION.md and openspec-parallel-merge-plan.md document the in-progress redirection. They are intentionally excluded from the encoded delivery flow.",
+    "OpenSpec is silent on test execution, deploy/release, operate/run, incident response, rollback, and code review/merge as delivery stages — none appear in CORE_WORKFLOWS or ALL_WORKFLOWS (src/core/profiles.ts L14-31), in the spec-driven schema's artifacts or apply block (schemas/spec-driven/schema.yaml L1-153), or in the workflow patterns table (docs/workflows.md L431-447). Apply mentions 'runs tests as needed' (src/core/templates/workflows/apply-change.ts L299-308) but only as an in-task action, not a stage.",
+    "Apply is the only stage that produces production code; tasks.md is its single source of truth for progress (parsed by 'openspec instructions apply' at src/commands/workflow/instructions.ts L218-239 and 286-298). Tasks not formatted as '- [ ] X.Y' are silently untracked (schemas/spec-driven/schema.yaml L120-122).",
+    "Spec/specs/sync semantics are agent-driven, not programmatic: 'unlike programmatic merging, you can apply partial updates' (src/core/templates/workflows/sync-specs.ts L108-115) and merge correctness depends on the agent honoring delta semantics. openspec-parallel-merge-plan.md identifies this as a known data-loss surface for parallel deltas — relevant to bulk-archive and to any sync invocation across overlapping capabilities.",
+    "Local-only run; no outbound consents requested or granted.",
+    "The supplementary structural report at ../knowledge-base/frameworks/open-spec.md was used as background context but every primary citation in the encoded delivery flow comes from the OpenSpec clone itself."
+  ]
+}

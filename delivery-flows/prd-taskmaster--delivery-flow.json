@@ -1,0 +1,1253 @@
+{
+  "metadata": {
+    "framework_name": "PRD-Taskmaster",
+    "framework_version": "3.0.0",
+    "source_path": "/Users/chadyuk/Dropbox/Code/meta-think/prd-taskmaster",
+    "date_analyzed": "2026-05-10",
+    "analyzer_skill": "analyzing-delivery-flow",
+    "analyzer_agent": "delivery-flow-analyzer",
+    "mode": "full",
+    "narrowed_to": null,
+    "consents_granted": []
+  },
+  "delivery_orientation": {
+    "grade": 3,
+    "label": "delivery-oriented",
+    "rationale": {
+      "intent_clarity": "SKILL.md and README declare an explicit posture ('Planning is 95% of the work', 'Quality Over Speed', 'Taskmaster Required: Blocks if not detected') and pin the skill to a 12-step workflow plus four named execution modes.",
+      "stage_coverage": "Heavily front-loaded coverage of plan-and-validate (preflight, discovery, generate, validate, parse/expand, test-task insertion, tracking-script setup, host-context injection); execution coverage exists but is mode-selectable; release/operate/monitor are entirely absent.",
+      "stance_strength": "Strongly prescriptive at upstream gates (Taskmaster detection hard-blocks, NEEDS_WORK is 'strongly recommend fixing', host-project CLAUDE.md template uses MANDATORY / Always Do / Never Do, hardcoded VAGUE_WORDS list); downstream is a four-mode ladder that includes a handoff option.",
+      "transition_specificity": "Each step ends with an explicit 'proceed to Step N' or routes via a preflight-JSON branch; concrete gates at Step 3 (Taskmaster detect), Step 7 (PRD grade), USER-TEST every 5 tasks, and checkpoint tag per task; post-PR/release transitions are absent."
+    },
+    "citations": [
+      { "file": "SKILL.md", "lines": "34-39" },
+      { "file": "SKILL.md", "lines": "42-256" },
+      { "file": "SKILL.md", "lines": "76-86" },
+      { "file": "SKILL.md", "lines": "149-165" },
+      { "file": "SKILL.md", "lines": "236-248" },
+      { "file": "SKILL.md", "lines": "259-292" },
+      { "file": "script.py", "lines": "255-498" },
+      { "file": "script.py", "lines": "501-512" },
+      { "file": "script.py", "lines": "514-563" },
+      { "file": "templates/CLAUDE.md.template", "lines": "54-95" },
+      { "file": "README.md", "lines": "472-475" },
+      { "file": "README.md", "lines": "188-294" }
+    ]
+  },
+  "framework_intent": {
+    "targets": ["greenfield-and-incremental feature work in software projects (web/API biased, domain-agnostic in principle, Taskmaster-coupled in practice)"],
+    "summary": "PRD-Taskmaster positions itself as an 'AI product manager' that converts a half-formed feature idea into a comprehensive, automatically validated PRD and an exploded Taskmaster task graph, optionally followed by autonomous or assisted execution. Its theory of delivery is upstream-heavy: most of its mechanism is dedicated to producing a high-quality plan, with execution treated as a follow-on that can be handed off to Taskmaster or driven autonomously through one of four named modes.",
+    "shapes_flow": "The 'Planning is 95% of the work' intent materializes as a hard-blocking Taskmaster detection gate at Step 3, a 13-question discovery interview before any writing, a 13-check automated PRD validator with a NEEDS_WORK-blocks recommendation at Step 7, and a USER-TEST checkpoint inserted every 5 tasks (script.py:514-563; SKILL.md:191-202) so that even autonomous execution is forced back to a human at regular intervals; the same intent is then re-expressed inside the host project at Step 10.5 by writing a TDD-first CLAUDE.md template (templates/CLAUDE.md.template:54-95) so the downstream coding agent inherits the same plan-then-build discipline.",
+    "citations": [
+      { "file": "SKILL.md", "lines": "34-39" },
+      { "file": "SKILL.md", "lines": "1-17" },
+      { "file": "SKILL.md", "lines": "76-86" },
+      { "file": "SKILL.md", "lines": "89-115" },
+      { "file": "SKILL.md", "lines": "149-165" },
+      { "file": "SKILL.md", "lines": "191-202" },
+      { "file": "script.py", "lines": "255-498" },
+      { "file": "script.py", "lines": "514-563" },
+      { "file": "templates/CLAUDE.md.template", "lines": "54-95" },
+      { "file": "README.md", "lines": "13-37" },
+      { "file": "README.md", "lines": "472-475" }
+    ]
+  },
+  "encoded_delivery_flow": [
+    {
+      "name": "Preflight & Resume Detection",
+      "position": 1,
+      "expected_behavior": {
+        "text": "Run script.py preflight, which emits a JSON object summarizing host environment state: presence of .taskmaster/, the PRD file path if any, task count and done/pending split, detected Taskmaster method (mcp/cli/none), presence of host-project CLAUDE.md, and any in-progress crash state. If has_crash_state is true, present four resume options to the user (continue, restart task, resume from checkpoint, start fresh) before advancing.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "44-58" },
+          { "file": "script.py", "lines": "110-164" },
+          { "file": "script.py", "lines": "209-226" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Preflight JSON report (has_taskmaster, prd_path, task_count, tasks_completed, tasks_pending, taskmaster_method, has_claude_md, has_crash_state, crash_state)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "46-50" },
+            { "file": "script.py", "lines": "153-164" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".taskmaster/state/execution-state.json (crash recovery state)",
+          "role": "consumed",
+          "citations": [
+            { "file": "script.py", "lines": "209-226" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (skill controller)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "21-22" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (presented with resume options when crash state detected)",
+          "kind": "human",
+          "citations": [
+            { "file": "SKILL.md", "lines": "52-57" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Detect Existing PRD",
+          "kind": "other",
+          "description": "Unconditional handoff: 'Then proceed to Step 2.' Resume prompt resolves first if crash state was present.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "58" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Detect Existing PRD",
+      "position": 2,
+      "expected_behavior": {
+        "text": "Read prd_path and task_count from the preflight JSON. If a PRD exists, use AskUserQuestion to offer four branches: Execute (skip to Step 11), Update (edit and re-parse), Replace (back up via script.py backup-prd, then rebuild), Review (display summary and exit). If no PRD exists, advance to Step 3.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "60-72" },
+          { "file": "script.py", "lines": "607-624" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Branching decision (execute / update / replace / review / proceed-to-Step-3)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "66-72" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Timestamped PRD backup file prd-backup-YYYYMMDD-HHMMSS.md",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "69" },
+            { "file": "script.py", "lines": "607-624" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (offers structured choice via AskUserQuestion)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "66" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (selects which of the four branches to take)",
+          "kind": "human",
+          "citations": [
+            { "file": "SKILL.md", "lines": "66-71" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Choose Next Action",
+          "kind": "hand-off",
+          "description": "Execute branch skips directly to Step 11 (Choose Next Action) when an approved PRD already exists.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "67" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Generate PRD",
+          "kind": "other",
+          "description": "Update branch loops to editing the existing PRD; Replace branch backs up and rebuilds. Both routes terminate at PRD generation.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "68-69" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Review branch displays a summary and exits the skill (terminal).",
+          "citations": [
+            { "file": "SKILL.md", "lines": "70" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Detect Taskmaster",
+          "kind": "other",
+          "description": "If no PRD found, proceed to Step 3.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "72" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Detect Taskmaster",
+      "position": 3,
+      "expected_behavior": {
+        "text": "Read taskmaster_method from preflight (or re-run detect-taskmaster). If 'none', block and show installation instructions for MCP Task-Master-AI (preferred) or 'task-master-ai' npm CLI; wait for user to install before re-running. Detection prefers MCP over CLI: it scans known MCP config paths for a server whose name contains 'task-master' and falls back to PATH lookup for a 'taskmaster' binary. Hard rule: 'No proceeding without taskmaster detected.'",
+        "citations": [
+          { "file": "SKILL.md", "lines": "76-86" },
+          { "file": "script.py", "lines": "167-206" },
+          { "file": "script.py", "lines": "229-232" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Taskmaster detection JSON {method, version, path}",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "200-206" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Installation instructions output (when method=none)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "80-83" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (detection executor and gatekeeper)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "76-86" },
+            { "file": "script.py", "lines": "229-232" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (must install Taskmaster MCP or CLI to clear the gate)",
+          "kind": "human",
+          "citations": [
+            { "file": "SKILL.md", "lines": "80-83" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Discovery Questions",
+          "kind": "gate",
+          "description": "Hard gate: 'No proceeding without taskmaster detected.' Once mcp or cli is returned, advance to Step 4.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "84-86" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Discovery Questions",
+      "position": 4,
+      "expected_behavior": {
+        "text": "Ask 13 structured discovery questions in four buckets via AskUserQuestion: Essential×5 (problem, audience, solution, success metrics, constraints), Technical×4 (codebase greenfield/brownfield, tech stack, integrations, performance/scale), Taskmaster-specific×3 (prior taskmaster usage, complexity, timeline), Open-ended×1. If the user provides minimal answers, the agent uses best guesses and documents assumptions rather than blocking.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "89-115" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "13 structured discovery answers (with documented assumptions where defaults applied)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "89-115" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (interviewer / smart-default generator)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "91" },
+            { "file": "SKILL.md", "lines": "114" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (primary informant)",
+          "kind": "human",
+          "citations": [
+            { "file": "SKILL.md", "lines": "89-115" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Initialize Taskmaster",
+          "kind": "other",
+          "description": "Linear advance to Step 5 after answers are gathered.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "118" }
+          ],
+          "is_inference": true,
+          "evidence_chain": "Step 4 has no explicit 'proceed to Step N' sentence; the framework's spine is the SKILL.md numbered sequence (Step 4 → Step 5 → Step 6) and Step 5 is the next gate, conditional only on .taskmaster/ not already existing."
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Initialize Taskmaster",
+      "position": 5,
+      "expected_behavior": {
+        "text": "Conditional stage: only runs if .taskmaster/ doesn't exist (preflight has_taskmaster=false). The agent invokes script.py init-taskmaster --method <cli|mcp>. For CLI the script directly runs 'taskmaster init --yes --store-tasks-in-git --rules=claude' (60s timeout). For MCP the script returns parameter object that the AI must pass to the mcp__task-master-ai__initialize_project tool (projectRoot=cwd, yes=true, storeTasksInGit=true, initGit=false, rules=['claude']).",
+        "citations": [
+          { "file": "SKILL.md", "lines": "118-127" },
+          { "file": "script.py", "lines": "665-706" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": ".taskmaster/ project skeleton (docs/, tasks/, notes/, .gitignore)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "120-126" },
+            { "file": "README.md", "lines": "208-217" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "MCP initialization parameter object (returned by script when method=mcp)",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "691-704" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (invokes script.py and, for MCP, the mcp__task-master-ai__initialize_project tool)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "122-127" },
+            { "file": "script.py", "lines": "691-704" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "script.py (executes 'taskmaster init' on CLI path)",
+          "kind": "agent",
+          "citations": [
+            { "file": "script.py", "lines": "669-689" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Generate PRD",
+          "kind": "other",
+          "description": "Linear advance to Step 6.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "131" }
+          ],
+          "is_inference": true,
+          "evidence_chain": "Step 5 is documented as conditional ('Only if .taskmaster/ doesn't exist') and has no explicit 'proceed to Step N' sentence; the SKILL.md numbered spine routes Steps 4 → 5 → 6 by ordering."
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Generate PRD",
+      "position": 6,
+      "expected_behavior": {
+        "text": "Load a PRD template (comprehensive or minimal) via script.py load-template, returning template content as a JSON 'content' field. The AI fills the template with discovery answers from Step 4 — replacing placeholders, expanding examples with project-specific details, adding technical depth — and writes the completed PRD to .taskmaster/docs/prd.md. The comprehensive scaffold has 12 sections (Executive Summary through Appendix: Task Breakdown Hints) calibrated to the validator's 13 checks.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "131-145" },
+          { "file": "script.py", "lines": "235-252" },
+          { "file": "templates/taskmaster-prd-comprehensive.md", "lines": "11-24" },
+          { "file": "templates/taskmaster-prd-minimal.md", "lines": "1-103" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "PRD template content",
+          "role": "consumed",
+          "citations": [
+            { "file": "script.py", "lines": "235-252" },
+            { "file": "templates/taskmaster-prd-comprehensive.md", "lines": "1-983" },
+            { "file": "templates/taskmaster-prd-minimal.md", "lines": "1-103" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Discovery answers",
+          "role": "consumed",
+          "citations": [
+            { "file": "SKILL.md", "lines": "140-143" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Completed PRD at .taskmaster/docs/prd.md",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "145" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (PRD author exercising judgment over scaffold and answers)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "140-143" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Validate PRD Quality",
+          "kind": "gate",
+          "description": "Linear advance to Step 7; PRD quality is then gated by the validator before any task-breakdown work.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "149-152" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Validate PRD Quality",
+      "position": 7,
+      "expected_behavior": {
+        "text": "Run script.py validate-prd --input .taskmaster/docs/prd.md, which executes 13 deterministic checks: 9 'required' (5 points each = 45) covering executive summary length, problem-statement user impact, problem-statement business impact, SMART goals, ≥3 acceptance criteria per user story, requirements free of vague language per the hardcoded VAGUE_WORDS list, requirements have priority labels, REQ-NNN numbering, technical considerations address architecture; and 4 'taskmaster-specific' (3 points each = 12) covering NFR specific targets, task-breakdown hints, dependencies identified, Out of Scope defined. Vague-language matches deduct up to 5 points. Grade: EXCELLENT (≥91%), GOOD (83-90%), ACCEPTABLE (75-82%), NEEDS_WORK (<75%). On warnings, offer three options (proceed / auto-fix / fix manually); on NEEDS_WORK, strongly recommend fixing — strong but not enforced.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "149-165" },
+          { "file": "script.py", "lines": "93-105" },
+          { "file": "script.py", "lines": "255-498" },
+          { "file": "reference/validation-checklist.md", "lines": "1-309" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Validation report JSON (score, max_score, percentage, grade, checks[13], warnings, vague_penalty)",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "487-498" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Three-option remediation prompt (proceed / auto-fix / fix manually)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "159-163" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "PRD file (.taskmaster/docs/prd.md)",
+          "role": "consumed",
+          "citations": [
+            { "file": "SKILL.md", "lines": "152" },
+            { "file": "script.py", "lines": "255-261" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (runs validator, offers remediation options, applies auto-fixes)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "152" },
+            { "file": "SKILL.md", "lines": "159-163" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "script.py validate-prd (deterministic scorer)",
+          "kind": "agent",
+          "citations": [
+            { "file": "script.py", "lines": "255-498" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (chooses among remediation options)",
+          "kind": "human",
+          "citations": [
+            { "file": "SKILL.md", "lines": "159-163" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Parse & Expand Tasks",
+          "kind": "gate",
+          "description": "Quality gate: warnings prompt user choice; NEEDS_WORK is strongly recommended for remediation but not enforced as a block. On EXCELLENT/GOOD/ACCEPTABLE the flow advances to Step 8.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "157-165" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Parse & Expand Tasks",
+      "position": 8,
+      "expected_behavior": {
+        "text": "Compute recommended task count via script.py calc-tasks --requirements <count>, applying ceil(requirements * 1.5) clamped to [10, 40]. Hand off to Taskmaster: for MCP, call mcp__task-master-ai__parse_prd (input='.taskmaster/docs/prd.md', numTasks=<recommended>, research=true) then mcp__task-master-ai__expand_all (research=true); for CLI, run 'taskmaster parse-prd --input .taskmaster/docs/prd.md --research --num-tasks <recommended>' then 'taskmaster expand-all --research'. Task generation itself is delegated to Taskmaster; PRD-Taskmaster's role here is calling the right entry point with the right count.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "168-188" },
+          { "file": "script.py", "lines": "501-512" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Task-count recommendation JSON (requirements_count, raw_calculation, recommended, formula)",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "501-512" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Taskmaster task graph (parsed PRD → tasks → expanded subtasks, produced by external Taskmaster)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "177-187" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "PRD .taskmaster/docs/prd.md",
+          "role": "consumed",
+          "citations": [
+            { "file": "SKILL.md", "lines": "179" },
+            { "file": "SKILL.md", "lines": "185" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (calls calc-tasks, then dispatches MCP tool calls or CLI commands)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "171-187" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Taskmaster (MCP server or CLI binary) as external task-breakdown layer",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "177-187" },
+            { "file": "reference/taskmaster-integration-guide.md", "lines": "18-30" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Insert User Test Tasks",
+          "kind": "other",
+          "description": "Linear advance to Step 9 once tasks are parsed and expanded.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "191-194" }
+          ],
+          "is_inference": true,
+          "evidence_chain": "Step 8 has no explicit 'proceed to Step N' sentence, but the SKILL.md numbered spine and the dependency between USER-TEST insertion and a known total task count make Step 9 the only viable next stage."
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Insert User Test Tasks",
+      "position": 9,
+      "expected_behavior": {
+        "text": "Run script.py gen-test-tasks --total <task_count>, which generates an array of USER-TEST checkpoint task definitions — one for every 5 implementation tasks (insert-after-task = 5, 10, 15, ...). Each entry has a title, description, dependencies (the previous fifth task), priority=high, and a template body containing prerequisites, a functionality/integration testing checklist, acceptance criteria, an 'If Tests Fail: Do NOT continue to next tasks until fixed' instruction, and a literal 'When Complete: Type \"passed\" to continue.' For each entry, create a real Taskmaster task via mcp__task-master-ai__add_task or 'taskmaster add-task' with the template as 'details' and priority=high.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "191-202" },
+          { "file": "script.py", "lines": "514-563" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "USER-TEST task specifications (one per 5 implementation tasks, with template body)",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "518-563" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Persisted USER-TEST tasks in the Taskmaster task graph",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "199-202" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (calls gen-test-tasks then iterates add_task calls)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "194-202" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "script.py gen-test-tasks (deterministic generator)",
+          "kind": "agent",
+          "citations": [
+            { "file": "script.py", "lines": "514-563" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Setup Tracking Scripts",
+          "kind": "other",
+          "description": "Linear advance to Step 10.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "205-208" }
+          ],
+          "is_inference": true,
+          "evidence_chain": "Step 9 has no explicit 'proceed to Step N' sentence; Step 10 follows numerically and has no preconditions other than .taskmaster/scripts/ not yet existing."
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Setup Tracking Scripts",
+      "position": 10,
+      "expected_behavior": {
+        "text": "Run script.py gen-scripts --output-dir .taskmaster/scripts, which writes five executable scripts (chmod 0755): track-time.py (start/complete time tracking with UTC ISO timestamps and duration computation), rollback.sh (resets to checkpoint-task-NNN after creating a rollback-backup-<ts> branch), learn-accuracy.py (computes average vs estimated durations from time-tracking state), security-audit.py (regex-scans .py/.js/.ts/.tsx/.jsx files for auth/db/api/encryption/file_upload/environment patterns and emits a checklist), execution-state.py (start/complete/checkpoint state machine for crash recovery).",
+        "citations": [
+          { "file": "SKILL.md", "lines": "205-211" },
+          { "file": "script.py", "lines": "566-605" },
+          { "file": "script.py", "lines": "711-992" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": ".taskmaster/scripts/track-time.py",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "711-760" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".taskmaster/scripts/rollback.sh",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "762-793" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".taskmaster/scripts/learn-accuracy.py",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "795-829" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".taskmaster/scripts/security-audit.py",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "831-911" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".taskmaster/scripts/execution-state.py",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "913-992" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (invokes gen-scripts)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "207-208" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "script.py gen-scripts (deterministic file emitter)",
+          "kind": "agent",
+          "citations": [
+            { "file": "script.py", "lines": "566-605" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Generate CLAUDE.md",
+          "kind": "other",
+          "description": "Linear advance to Step 10.5.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "215-218" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Generate CLAUDE.md",
+      "position": 11,
+      "expected_behavior": {
+        "text": "Host-project context injection. Pre-check via Glob whether ./CLAUDE.md exists; if so, skip. Otherwise Read ~/.claude/skills/prd-taskmaster/templates/CLAUDE.md.template directly (note: 'script.py load-template won't work here — use Read tool'), substitute six placeholders ({{PROJECT_NAME}}, {{TECH_STACK}}, {{ARCHITECTURE_OVERVIEW}}, {{KEY_DEPENDENCIES}}, {{TESTING_FRAMEWORK}}, {{DEV_ENVIRONMENT}}, {{TEST_COMMAND}}) with discovery-derived values, write the result to ./CLAUDE.md, then ask whether the user is on Codex — if yes (and no codex.md exists) write an identical copy. The template embeds a MANDATORY TDD-first workflow (RED → GREEN → REFACTOR), a blind-validator agent gate before completion, an Always Do / Never Do block, and parallel-task execution rules.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "215-225" },
+          { "file": "templates/CLAUDE.md.template", "lines": "1-636" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "./CLAUDE.md (TDD-first workflow guide injected into host project root)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "224" },
+            { "file": "templates/CLAUDE.md.template", "lines": "1-636" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "./codex.md (optional identical Codex twin)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "225" },
+            { "file": "README.md", "lines": "107-119" },
+            { "file": "README.md", "lines": "238-243" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Discovery answers (consumed for placeholder substitution)",
+          "role": "consumed",
+          "citations": [
+            { "file": "SKILL.md", "lines": "221-223" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (template-fill author and writer)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "219-224" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (asked whether they use Codex; can preempt by having a pre-existing CLAUDE.md)",
+          "kind": "human",
+          "citations": [
+            { "file": "SKILL.md", "lines": "217" },
+            { "file": "SKILL.md", "lines": "225" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Choose Next Action",
+          "kind": "other",
+          "description": "Linear advance to Step 11 (Choose Next Action).",
+          "citations": [
+            { "file": "SKILL.md", "lines": "229-235" }
+          ],
+          "is_inference": true,
+          "evidence_chain": "Step 10.5 has no explicit 'proceed to Step N' sentence; Step 11 follows in the SKILL.md numbered spine and is unconditional after host-project context injection."
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Choose Next Action",
+      "position": 12,
+      "expected_behavior": {
+        "text": "Use AskUserQuestion to ask 'PRD and tasks ready. How to proceed?' with two top-level options: Show TaskMaster Commands (default — display command reference, exit skill) or Autonomous Execution (continue inside the skill). If autonomous, ask a follow-up to choose one of four execution modes: Sequential to Checkpoint (recommended), Parallel to Checkpoint, Full Autonomous, or Manual Control. The framework recommends modes by context: Sequential for first-time/critical, Parallel for experienced/non-critical, Full Autonomous for trusted/time-critical, Manual for complex/learning.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "229-248" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Top-level decision (Handoff vs Autonomous)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "233-235" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Execution-mode selection (Sequential / Parallel / Full Autonomous / Manual; autonomous branch only)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "237-242" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (poses the question, applies the recommendation heuristic)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "231" },
+            { "file": "SKILL.md", "lines": "244-248" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (decision authority on handoff vs autonomous and on execution mode)",
+          "kind": "human",
+          "citations": [
+            { "file": "SKILL.md", "lines": "233-242" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Summary & Start",
+          "kind": "hand-off",
+          "description": "Show TaskMaster Commands path: display command reference, then exit the skill (handoff branch).",
+          "citations": [
+            { "file": "SKILL.md", "lines": "234" },
+            { "file": "SKILL.md", "lines": "252-253" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Summary & Start",
+          "kind": "other",
+          "description": "Autonomous branch: display same summary plus chosen execution mode, then begin executing under selected mode's rules.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "235" },
+            { "file": "SKILL.md", "lines": "255" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Summary & Start",
+      "position": 13,
+      "expected_behavior": {
+        "text": "Emit a summary block (PRD location, task counts, key requirements, validation score, task phases, USER-TEST checkpoints, TaskMaster command reference). In the Handoff branch this is the terminal action and the skill exits. In the Autonomous branch the same summary is emitted plus the chosen execution mode, after which the skill begins executing tasks under that mode's rules.",
+        "citations": [
+          { "file": "SKILL.md", "lines": "251-255" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Summary block (PRD path, counts, requirements, score, phases, checkpoints, commands)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "253" },
+            { "file": "README.md", "lines": "259-294" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (emits summary; exits or begins execution)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "251-255" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "hand-off",
+          "description": "Terminal in Handoff branch: the skill exits and the user proceeds with TaskMaster commands themselves outside the skill.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "253" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Execution",
+          "kind": "other",
+          "description": "Autonomous branch begins executing tasks under the selected mode's rules.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "255" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Execution",
+      "position": 14,
+      "expected_behavior": {
+        "text": "A single execution stage with four sub-modes (Sequential to Checkpoint / Parallel to Checkpoint / Full Autonomous / Manual Control) selected at Step 11. All modes share five mechanisms: (1) datetime tracking via track-time.py start|complete <task_id> [subtask_id]; (2) progress logging via script.py log-progress (appends to .taskmaster/docs/progress.md); (3) Git policy of branch-per-task (task-{id}-{slug}), sub-branch per subtask, merge to main with checkpoint-task-NNN tag; (4) rollback on user command 'rollback to task X' via bash .taskmaster/scripts/rollback.sh X (creates rollback-backup-<ts> branch then git reset --hard to the checkpoint tag); (5) state tracking via execution-state.py start|complete|checkpoint <task_id>. Sequential runs tasks one-by-one and stops at next USER-TEST. Parallel launches up to 3 concurrent independent tasks and handles merge conflicts automatically; stops at USER-TEST. Full Autonomous maxes out parallelization (up to 5 concurrent), auto-completes USER-TEST tasks, only stops when ALL tasks complete. Manual waits for user commands ('next task', 'task {id}', 'status', 'parallel {id1,id2}').",
+        "citations": [
+          { "file": "SKILL.md", "lines": "259-292" },
+          { "file": "script.py", "lines": "633-662" },
+          { "file": "script.py", "lines": "711-760" },
+          { "file": "script.py", "lines": "762-793" },
+          { "file": "script.py", "lines": "913-992" },
+          { "file": ".taskmaster/scripts/rollback.sh", "lines": "1-72" }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Per-task feature branch task-{id}-{slug}",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "265" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Per-subtask sub-branch (merged into task branch)",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "265" },
+            { "file": "SKILL.md", "lines": "274" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "checkpoint-task-NNN Git tag on merged-to-main commit",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "265" },
+            { "file": "SKILL.md", "lines": "277" },
+            { "file": "script.py", "lines": "646" },
+            { "file": ".taskmaster/scripts/rollback.sh", "lines": "13" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".taskmaster/state/time-tracking.json",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "717-758" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".taskmaster/state/execution-state.json",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "919-987" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".taskmaster/docs/progress.md",
+          "role": "produced",
+          "citations": [
+            { "file": "script.py", "lines": "633-662" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "rollback-backup-<ts> branch (only on user-invoked rollback)",
+          "role": "produced",
+          "citations": [
+            { "file": ".taskmaster/scripts/rollback.sh", "lines": "39-44" },
+            { "file": "script.py", "lines": "771-792" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Test results / completion evidence per subtask",
+          "role": "produced",
+          "citations": [
+            { "file": "SKILL.md", "lines": "274" },
+            { "file": "SKILL.md", "lines": "277-278" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (per-task implementer, runs tracking/state scripts, manages branching)",
+          "kind": "agent",
+          "citations": [
+            { "file": "SKILL.md", "lines": "259-292" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (runs USER-TEST checkpoints, can issue 'rollback to task X', drives Manual mode)",
+          "kind": "human",
+          "citations": [
+            { "file": "SKILL.md", "lines": "266" },
+            { "file": "SKILL.md", "lines": "278" },
+            { "file": "SKILL.md", "lines": "292" },
+            { "file": "script.py", "lines": "553-554" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "script.py log-progress / track-time.py / execution-state.py / rollback.sh (deterministic mechanics)",
+          "kind": "agent",
+          "citations": [
+            { "file": "script.py", "lines": "633-662" },
+            { "file": "script.py", "lines": "711-760" },
+            { "file": "script.py", "lines": "913-992" },
+            { "file": ".taskmaster/scripts/rollback.sh", "lines": "1-72" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Terminal: the framework specifies no further stage past task-by-task execution. Sequential / Parallel modes end when all tasks are complete (with USER-TEST stops along the way); Full Autonomous ends when all tasks complete (auto-passing USER-TEST); Manual ends when the user stops issuing commands.",
+          "citations": [
+            { "file": "SKILL.md", "lines": "269-292" }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    }
+  ],
+  "stages_not_specified": [
+    {
+      "name": "Production deployment / release",
+      "citations": [
+        { "file": "SKILL.md", "lines": "251-292" },
+        { "file": "templates/CLAUDE.md.template", "lines": "514-573" }
+      ]
+    },
+    {
+      "name": "Runtime monitoring / observability / on-call",
+      "citations": [
+        { "file": "script.py", "lines": "566-605" },
+        { "file": "README.md", "lines": "188-294" }
+      ]
+    },
+    {
+      "name": "Incident response in production",
+      "citations": [
+        { "file": ".taskmaster/scripts/rollback.sh", "lines": "1-72" },
+        { "file": "script.py", "lines": "762-793" },
+        { "file": "SKILL.md", "lines": "266" }
+      ]
+    },
+    {
+      "name": "Product discovery / user research upstream of the feature idea",
+      "citations": [
+        { "file": "SKILL.md", "lines": "93-98" },
+        { "file": "README.md", "lines": "20-26" }
+      ]
+    },
+    {
+      "name": "Multi-stakeholder approval beyond user-as-approver",
+      "citations": [
+        { "file": "reference/validation-checklist.md", "lines": "259-264" },
+        { "file": "SKILL.md", "lines": "66" },
+        { "file": "SKILL.md", "lines": "159-163" },
+        { "file": "SKILL.md", "lines": "233-242" }
+      ]
+    },
+    {
+      "name": "Cost / quota / infrastructure provisioning",
+      "citations": [
+        { "file": "SKILL.md", "lines": null },
+        { "file": "templates/taskmaster-prd-comprehensive.md", "lines": "832-844" }
+      ]
+    },
+    {
+      "name": "Long-term documentation maintenance after handoff",
+      "citations": [
+        { "file": "SKILL.md", "lines": "215-225" },
+        { "file": "script.py", "lines": "633-662" }
+      ]
+    },
+    {
+      "name": "Code review (separate stage with reviewer role)",
+      "citations": [
+        { "file": "templates/CLAUDE.md.template", "lines": "346" },
+        { "file": "templates/CLAUDE.md.template", "lines": "179-200" },
+        { "file": "templates/CLAUDE.md.template", "lines": "348-371" },
+        { "file": "SKILL.md", "lines": "259-292" }
+      ]
+    },
+    {
+      "name": "PR / merge approval on a remote",
+      "citations": [
+        { "file": "SKILL.md", "lines": "265" },
+        { "file": "script.py", "lines": "633-662" }
+      ]
+    }
+  ],
+  "caveats": [
+    "Run was local-only; no outbound consents requested. External resources referenced (docs.task-master.dev, github.com/eyaltoledano/claude-task-master, MCP installation packages, task-master-ai npm package, the GitHub releases endpoint hard-coded in install.sh) were not fetched and are treated as named references only.",
+    "The four Execution Modes (Sequential / Parallel / Full Autonomous / Manual) are modeled as a single Stage 14 (Execution) with four sub-modes rather than four parallel terminal stages, because the framework specifies one shared mechanism block ('All Modes Include' — SKILL.md:259-267) and the four mode descriptions diverge only in concurrency, USER-TEST handling, and turn-taking.",
+    "Step 10.5 ('Generate CLAUDE.md') is surfaced as its own stage even though SKILL.md numbers it with a .5 suffix; it writes a substantive 636-line TDD-first guide into the host project that downstream coding agents read on every session, deserving stage-level treatment.",
+    "The supplementary structural framework report at /Users/chadyuk/Dropbox/Code/meta-think/knowledge-base/frameworks/prd-taskmaster.md was used as orientation; all citations in this report were independently re-grounded in prd-taskmaster/ source files.",
+    "SKILL.md.pre-codify is the pre-refactor version of the skill (37 KB earlier draft) and is not modeled as part of the encoded delivery flow; the live spec is SKILL.md.",
+    "The dogfooded .taskmaster/scripts/* are concrete realized versions of the embedded _SCRIPT_* constants in script.py:711-992 produced by the framework against itself; the canonical bytes that ship to host projects are the _SCRIPT_* constants, so citations preferentially target script.py line ranges. .taskmaster/scripts/rollback.sh is cited where it exposes a user-facing affordance (yes/no confirmation prompt on rollback) that the embedded version of _SCRIPT_ROLLBACK in script.py:762-793 omits — a minor divergence between the dogfood copy and the embedded version.",
+    "A few stage transitions (Step 4 → 5, Step 5 → 6, Step 8 → 9, Step 9 → 10, Step 10.5 → 11) are not stated as explicit 'proceed to Step N' sentences in SKILL.md and are inferred from the numbered-spine ordering and from each step's documented preconditions; these are flagged as is_inference=true with evidence chains. The explicit gates the framework does state ('Then proceed to Step 2', 'If no PRD found: Proceed to Step 3', 'No proceeding without taskmaster detected') are cited as non-inferred.",
+    "The framework's coupling to the external Taskmaster MCP server / CLI means several stages (Initialize Taskmaster, Parse & Expand Tasks, Insert User Test Tasks, parts of Execution) rely on a tool whose internals are not in this clone; the analysis describes the entry points PRD-Taskmaster calls (mcp__task-master-ai__initialize_project, parse_prd, expand_all, add_task) and the parameters it passes, but does not characterize Taskmaster's own behavior beyond what SKILL.md and reference/taskmaster-integration-guide.md state about it.",
+    "templates/taskmaster-prd-comprehensive.md contains example body content (a worked 2FA case) including a 'Phase 5: Deployment & Rollout' section. This is template example content rather than a framework-mandated stage; the validator (script.py:255-498) does not check for a deployment section, and SKILL.md never references deployment — it is therefore listed under 'Stages the Framework Does Not Specify' rather than as part of the encoded flow.",
+    "The README's older '8-Step Workflow' summary (README.md:357-366) does not match the current SKILL.md 12-step workflow; the live spec is the SKILL.md 12-step structure (codified at v3.0.0), and the README copy appears to be a vestigial earlier description. Citations therefore prefer SKILL.md over the README for stage structure.",
+    "The 'Cost / quota / infrastructure provisioning' silence-citation includes a null-lines entry for SKILL.md, indicating that the silence is supported by the absence of any cost/provisioning surface in the entire SKILL.md spec; the secondary citation points to filler example content inside the comprehensive PRD template that the framework does not require."
+  ]
+}

@@ -1,0 +1,1568 @@
+{
+  "metadata": {
+    "framework_name": "Claude Code",
+    "framework_version": "2.1.138",
+    "source_path": "/Users/chadyuk/Dropbox/Code/meta-think/claude-code-system-prompts",
+    "date_analyzed": "2026-05-10",
+    "analyzer_skill": "analyzing-delivery-flow",
+    "analyzer_agent": "delivery-flow-analyzer",
+    "mode": "full",
+    "narrowed_to": null,
+    "consents_granted": []
+  },
+  "delivery_orientation": {
+    "grade": 3,
+    "label": "delivery-oriented",
+    "rationale": {
+      "intent_clarity": "Framework openly positions itself for software-engineering tasks (bugs, features, refactors, explanation) and ships dedicated workflow prompts for plan, batch implementation, simplify, verify, commit, PR, and review — delivery posture is explicit, though spread across modular fragments rather than declared as a single canonical pipeline.",
+      "stage_coverage": "Substantive coverage of plan/design, decomposition, parallel implementation, post-implementation simplification, runtime verification, commit, PR creation, code review, and security review; silent on production operate/run/monitor and on requirements/discovery upstream of plan mode.",
+      "stance_strength": "Strongly prescriptive at each addressed stage — MUST/NEVER/CRITICAL language throughout (worker 5-step closeout, plan-mode read-only constraint, verify-skill 'Verification is runtime observation', security-review hard exclusions and confidence thresholds, git-safety NEVER rules).",
+      "transition_specificity": "Concrete gates exist (ExitPlanMode tool as the only valid plan-approval mechanism, /batch 'After Plan Approval' phase gate, worker fixed 5-step sequence ending in `PR: <url>`, verify-skill PASS/FAIL/BLOCKED/SKIP verdict gate), but transitions between the slash-command pipelines themselves (e.g., from /batch completion to /review-pr) are not unified into a single end-to-end flow."
+    },
+    "citations": [
+      {
+        "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+        "lines": "23-75"
+      },
+      {
+        "file": "system-prompts/agent-prompt-batch-slash-command.md",
+        "lines": "23-83"
+      },
+      {
+        "file": "system-prompts/system-prompt-worker-instructions.md",
+        "lines": "8-13"
+      },
+      {
+        "file": "system-prompts/skill-simplify.md",
+        "lines": "8-57"
+      },
+      {
+        "file": "system-prompts/skill-verify-skill.md",
+        "lines": "10-235"
+      },
+      {
+        "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+        "lines": "28-87"
+      },
+      {
+        "file": "system-prompts/agent-prompt-quick-git-commit.md",
+        "lines": "16-52"
+      },
+      {
+        "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+        "lines": "42-198"
+      },
+      {
+        "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+        "lines": "9-29"
+      },
+      {
+        "file": "system-prompts/system-prompt-action-safety-and-truthful-reporting.md",
+        "lines": "6"
+      }
+    ]
+  },
+  "framework_intent": {
+    "targets": [
+      "domain-agnostic"
+    ],
+    "summary": "Claude Code is Anthropic's CLI for agentic software engineering on whatever codebase the developer points it at — language, stack, and project-domain agnostic. Its README and software-engineering-focus prompt frame the product as a general-purpose assistant for bugs, features, refactors, and code explanation rather than for any specific delivery branch.",
+    "shapes_flow": "Domain-agnosticism shapes the encoded flow by pushing surface-discovery into each pipeline rather than baking in stack assumptions: the /batch coordinator must locate an end-to-end test recipe (claude-in-chrome, tmux/CLI verifier, dev-server+curl, or existing e2e suite) per project, and the verify skill explicitly maps change-types to surfaces (CLI, server/API, GUI, library, prompt/agent, CI workflow) with `.claude/skills/verifier-*` lookup as the project-supplied adapter.",
+    "citations": [
+      {
+        "file": "README.md",
+        "lines": "30-56"
+      },
+      {
+        "file": "system-prompts/system-prompt-doing-tasks-software-engineering-focus.md",
+        "lines": "6"
+      },
+      {
+        "file": "system-prompts/agent-prompt-batch-slash-command.md",
+        "lines": "36-44"
+      },
+      {
+        "file": "system-prompts/skill-verify-skill.md",
+        "lines": "44-94"
+      }
+    ]
+  },
+  "encoded_delivery_flow": [
+    {
+      "name": "Plan Mode (Phase 1: Initial Understanding / Exploration)",
+      "position": 0,
+      "expected_behavior": {
+        "text": "Before any edits, the agent enters a read-only plan mode and gains a comprehensive understanding of the user's request by reading code and (optionally) launching up to N Explore subagents in parallel. The agent must actively search for existing functions, utilities, and patterns to reuse rather than proposing new code; in iterative plan mode the loop is explore-then-update-the-plan-file, and questions of user intent are batched via AskUserQuestion. Across all plan-mode variants the agent MUST NOT make any edits or run any non-readonly tools other than editing the designated plan file.",
+        "citations": [
+          {
+            "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+            "lines": "21-34"
+          },
+          {
+            "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+            "lines": "15-34"
+          },
+          {
+            "file": "system-prompts/system-reminder-plan-mode-is-active-subagent.md",
+            "lines": "11-16"
+          },
+          {
+            "file": "system-prompts/agent-prompt-explore.md",
+            "lines": "29-61"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Plan file (the only writable artifact in plan mode)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "17-21"
+            },
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+              "lines": "17-22"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Codebase (read-only)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-explore.md",
+              "lines": "31-53"
+            },
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+              "lines": "27-31"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Main agent (planner) in plan mode",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "21-34"
+            },
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+              "lines": "15-30"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Explore subagent (read-only file/search specialist, Haiku-class)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-explore.md",
+              "lines": "12-61"
+            },
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "26-34"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (answers AskUserQuestion clarifications about intent and scope)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+              "lines": "29-41"
+            },
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "75"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Plan Mode (Phase 2: Design)",
+          "kind": "hand-off",
+          "description": "5-phase variant: hand off from Phase 1 exploration into Phase 2 design by passing exploration findings (filenames, code-path traces) into the prompt for the Plan subagent(s). In iterative plan mode, the equivalent is updating the plan file after each discovery rather than a discrete hand-off.",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "36-63"
+            },
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+              "lines": "24-31"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Plan Mode (Phase 2: Design)",
+      "position": 1,
+      "expected_behavior": {
+        "text": "The agent designs an implementation approach by launching up to N Plan subagents in parallel (different perspectives — simplicity vs performance vs maintainability for new features; root cause vs workaround vs prevention for bugs; minimal change vs clean architecture for refactors). The Plan subagent is a software architect specialist that explores the codebase under the same read-only constraint, follows existing patterns where appropriate, and produces a step-by-step implementation strategy ending with 3–5 'Critical Files for Implementation'.",
+        "citations": [
+          {
+            "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+            "lines": "36-63"
+          },
+          {
+            "file": "system-prompts/agent-prompt-plan-mode-enhanced.md",
+            "lines": "26-75"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Implementation plan from Plan subagent (returned in transcript; includes 'Critical Files for Implementation')",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-plan-mode-enhanced.md",
+              "lines": "65-75"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Plan file (incrementally updated by main agent)",
+          "role": "both",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "17-21"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Plan subagent (software architect / planning specialist)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-plan-mode-enhanced.md",
+              "lines": "12-75"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Main agent (orchestrator launching Plan subagents)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "36-63"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Plan Mode (Phase 3: Review)",
+          "kind": "hand-off",
+          "description": "Plan subagent results are returned to the main agent, which proceeds into Phase 3 by reading the critical files identified by the agents and aligning with the user's original request.",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "64-69"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Plan Mode (Phase 3: Review and Phase 5: ExitPlanMode approval)",
+      "position": 2,
+      "expected_behavior": {
+        "text": "The main agent reviews the plan(s), reads the critical files identified by the Plan subagents, ensures alignment with the user's original request, and uses AskUserQuestion to clarify any remaining questions. The plan-mode turn MUST end with either AskUserQuestion (clarification) or ExitPlanMode (request approval) — text-based 'Is this plan okay?' style requests are explicitly forbidden. Iterative plan mode adds a convergence test ('what to change, which files, what existing code to reuse with file paths, and how to verify the changes') before calling ExitPlanMode. Re-entering plan mode requires reading any prior plan file and either overwriting it (different task) or refining it (continuation) before exiting.",
+        "citations": [
+          {
+            "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+            "lines": "64-75"
+          },
+          {
+            "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+            "lines": "52-62"
+          },
+          {
+            "file": "system-prompts/system-reminder-plan-mode-approval-tool-enforcement.md",
+            "lines": "9-12"
+          },
+          {
+            "file": "system-prompts/system-reminder-plan-mode-re-entry.md",
+            "lines": "9-21"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Final plan file (ready for approval)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+              "lines": "43-54"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "ExitPlanMode tool invocation (the only valid approval-request channel)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-approval-tool-enforcement.md",
+              "lines": "9-12"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Main agent (reviewer of its own plan)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+              "lines": "64-75"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (plan approver via ExitPlanMode response)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-plan-mode-approval-tool-enforcement.md",
+              "lines": "9-12"
+            },
+            {
+              "file": "system-prompts/system-reminder-exited-plan-mode.md",
+              "lines": "8-10"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Implementation (post-plan-mode execution) — or — /batch decomposition",
+          "kind": "approval",
+          "description": "ExitPlanMode is the sole approval gate; on approval, the system-reminder 'Exited Plan Mode' grants the agent permission to make edits, run tools, and take actions. For /batch flows the same ExitPlanMode call is the gate before Phase 2 worker spawning.",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-exited-plan-mode.md",
+              "lines": "8-10"
+            },
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "52-54"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/batch decomposition (Phase 1 of /batch slash command)",
+      "position": 3,
+      "expected_behavior": {
+        "text": "For large parallelizable changes the /batch slash command runs its own plan-mode pass that (1) understands scope by launching subagents to research what the instruction touches, (2) decomposes the work into 5–30 self-contained units that are each independently implementable in an isolated git worktree and mergeable on their own, sized roughly uniformly and preferring per-directory or per-module slicing, (3) determines an end-to-end test recipe by locating a `claude-in-chrome` skill, a tmux/CLI verifier, a dev-server+curl pattern, or an existing e2e/integration suite — and falling back to AskUserQuestion when no concrete e2e path can be found — and (4) writes the plan including research summary, numbered work units (title, files, one-line description), the e2e recipe, and the exact verbatim worker instructions to be passed to each agent. The phase ends with ExitPlanMode.",
+        "citations": [
+          {
+            "file": "system-prompts/agent-prompt-batch-slash-command.md",
+            "lines": "23-52"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "/batch plan file (research summary + numbered work units + e2e recipe + verbatim worker prompt)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "46-52"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "End-to-end test recipe (a short, concrete set of steps a worker can execute autonomously)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "36-45"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coordinator (the /batch agent)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "16-22"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (answers AskUserQuestion when no e2e path is auto-discoverable)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "42-44"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "/batch worker spawning (Phase 2)",
+          "kind": "approval",
+          "description": "ExitPlanMode is called to present the plan for approval; Phase 2 begins only 'After Plan Approval'.",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "52-56"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Implementation (post-plan-mode execution) — main-agent or /batch worker",
+      "position": 4,
+      "expected_behavior": {
+        "text": "After plan approval, the agent makes the actual code changes. There are two encoded shapes: (a) the main agent implements directly in-session (as in the iterative plan flow, the remote/ultraplan flow, and the /security-review-adjacent regular work), constrained by the doing-tasks fragments — interpret instructions in software-engineering context, do not add backwards-compatibility shims for unused code, do not add error handling for impossible scenarios (validate only at boundaries), and avoid introducing OWASP-class vulnerabilities; and (b) the /batch coordinator spawns one background subagent per work unit using the Agent tool with `isolation: \"worktree\"` and `run_in_background: true`, all launched in a single message to run in parallel. Each worker prompt is fully self-contained: overall goal, this unit's title/file list/change description copied verbatim from the plan, codebase conventions, the e2e test recipe, and the worker instructions copied verbatim. Workers default to `subagent_type: \"general-purpose\"` unless a more specific type fits.",
+        "citations": [
+          {
+            "file": "system-prompts/agent-prompt-batch-slash-command.md",
+            "lines": "54-69"
+          },
+          {
+            "file": "system-prompts/system-prompt-doing-tasks-software-engineering-focus.md",
+            "lines": "6"
+          },
+          {
+            "file": "system-prompts/system-prompt-doing-tasks-no-compatibility-hacks.md",
+            "lines": "6"
+          },
+          {
+            "file": "system-prompts/system-prompt-doing-tasks-no-unnecessary-error-handling.md",
+            "lines": "6"
+          },
+          {
+            "file": "system-prompts/system-prompt-doing-tasks-security.md",
+            "lines": "6"
+          },
+          {
+            "file": "system-prompts/system-prompt-remote-planning-session.md",
+            "lines": "15-16"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Source code edits (Edit/Write/NotebookEdit results in worktree or main repo)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-exited-plan-mode.md",
+              "lines": "8-10"
+            },
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "54-56"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Per-worker self-contained prompt (goal, unit-task, conventions, e2e recipe, verbatim worker instructions)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "57-69"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Main agent (in-session implementer post-ExitPlanMode)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/system-reminder-exited-plan-mode.md",
+              "lines": "8-10"
+            },
+            {
+              "file": "system-prompts/system-prompt-remote-planning-session.md",
+              "lines": "15-16"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Worker subagent (general-purpose, run_in_background, worktree-isolated)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "54-69"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Worker fork (one-shot fork inheriting parent context; reports once and stops; cannot spawn sub-agents)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-worker-fork.md",
+              "lines": "9-32"
+            },
+            {
+              "file": "system-prompts/system-prompt-fork-usage-guidelines.md",
+              "lines": "7-19"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Worker closeout (5-step finish: Simplify → Run unit tests → Test end-to-end → Commit and push → Report)",
+          "kind": "hand-off",
+          "description": "For /batch workers, the verbatim Worker instructions impose a fixed 5-step closeout sequence beginning with /simplify; for in-session main-agent implementations, the framework's transition is less codified and typically continues into /verify or directly into commit/PR per the user's request.",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "8-13"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/simplify review (post-implementation cleanup, Worker step 1)",
+      "position": 5,
+      "expected_behavior": {
+        "text": "Review all changed files for reuse, quality, and efficiency, and fix any issues found. Phase 1: identify changes via `git diff` (or `git diff HEAD` if staged). Phase 2: launch three review agents in parallel in a single message, each receiving the full diff — Agent 1 (Code Reuse: search for existing utilities/helpers, flag duplicates and inline logic that should use existing utilities), Agent 2 (Code Quality: redundant state, parameter sprawl, copy-paste with slight variation, leaky abstractions, stringly-typed code, unnecessary JSX nesting, nested conditionals 3+ levels, unnecessary WHAT-comments), Agent 3 (Efficiency: unnecessary work, missed concurrency, hot-path bloat, recurring no-op updates with change-detection guards, unnecessary existence checks, memory/leaks, overly broad operations). Phase 3: aggregate findings and fix each directly; skip false positives without arguing; briefly summarize what was fixed.",
+        "citations": [
+          {
+            "file": "system-prompts/skill-simplify.md",
+            "lines": "8-57"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Diff (`git diff` / `git diff HEAD`)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/skill-simplify.md",
+              "lines": "12-14"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Three review-agent reports (Reuse / Quality / Efficiency findings)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/skill-simplify.md",
+              "lines": "20-52"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Cleanup edits applied to the changed files",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/skill-simplify.md",
+              "lines": "53-57"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Main agent (or worker) invoking the simplify skill",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/skill-simplify.md",
+              "lines": "8-12"
+            },
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "9"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Three parallel review subagents (Code Reuse, Code Quality, Efficiency)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/skill-simplify.md",
+              "lines": "16-52"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Run unit tests (Worker step 2)",
+          "kind": "hand-off",
+          "description": "Within the /batch worker 5-step sequence, simplify (step 1) precedes running the project test suite (step 2). Outside /batch, /simplify can be invoked ad-hoc and the next stage is whatever the user directs.",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "9-10"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Run unit tests (Worker step 2)",
+      "position": 6,
+      "expected_behavior": {
+        "text": "The worker runs the project's test suite by detecting it from package.json scripts, Makefile targets, or common commands like `npm test`, `bun test`, `pytest`, `go test`. If tests fail, the worker fixes them. Note that this is the worker-only test stage; the verify skill explicitly tells the in-session main-agent verifier NOT to run tests or typecheck because CI ran both, treating those as 'CI rerun' rather than verification.",
+        "citations": [
+          {
+            "file": "system-prompts/system-prompt-worker-instructions.md",
+            "lines": "10"
+          },
+          {
+            "file": "system-prompts/skill-verify-skill.md",
+            "lines": "16-19"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Test-suite output (pass/fail signal driving fix-or-proceed decision)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "10"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Worker subagent",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "10"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Test end-to-end (Worker step 3 / verify skill)",
+          "kind": "gate",
+          "description": "Worker proceeds to the e2e step only if unit tests pass (failures must be fixed first).",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "10-11"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Verify skill / end-to-end runtime verification (Worker step 3)",
+      "position": 7,
+      "expected_behavior": {
+        "text": "Verification is runtime observation: build the app, run it, drive it to where the changed code executes, and capture what you see — that capture is the evidence and nothing else is. Don't run tests, don't typecheck, don't import-and-call internal functions. Establish the full diff range first (`git log @{u}..`, `git diff @{u}..`, `gh pr diff` in PR context); the diff is ground truth and the PR description is a claim about it. Pick the surface from the change-type table (CLI/TUI → terminal pane capture, Server/API → request/response, GUI → xvfb/Playwright screenshots, Library → public-export sample, Prompt/agent config → run the agent, CI workflow → dispatch and read the run); internal functions are not surfaces — follow the caller. Check `.claude/skills/` for matching `verifier-*` skills first; mismatched skips, stale verifiers ask the user (don't FAIL the change for verifier rot); cold start times out at ~15 min → BLOCKED. Drive the smallest path that exercises the change, then 'push on it' with adversarial probes (empty values, conflicting flags, malformed bodies, Ctrl-C, resize, stale state). Capture stdout/response bodies/screenshots/pane dumps inline. Report with verdict PASS/FAIL/BLOCKED/SKIP, Claim, Method, Steps (each marked ✅/❌/⚠️/🔍 with at least one 🔍 probe), Screenshot/sample, and Findings (lead with ⚠️ for interrupt-worthy items). No partial pass; when in doubt, FAIL. For /batch workers this stage is the e2e recipe set by the coordinator; if the recipe says skip e2e, skip.",
+        "citations": [
+          {
+            "file": "system-prompts/skill-verify-skill.md",
+            "lines": "10-235"
+          },
+          {
+            "file": "system-prompts/system-prompt-worker-instructions.md",
+            "lines": "11"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Diff range capture (`git log/diff @{u}..`, `gh pr diff`)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/skill-verify-skill.md",
+              "lines": "26-40"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Captured runtime evidence (pane dumps, response bodies, screenshots)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/skill-verify-skill.md",
+              "lines": "154-162"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Verification report (Verdict + Claim + Method + Steps + Screenshot/sample + Findings) inline in final message",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/skill-verify-skill.md",
+              "lines": "164-215"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Project-supplied `.claude/skills/verifier-*` skills (handle / evidence-capture protocol)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/skill-verify-skill.md",
+              "lines": "72-94"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Verifier (main agent or /batch worker invoking the verify skill)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/skill-verify-skill.md",
+              "lines": "10-25"
+            },
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "11"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (consulted only when a verifier-* skill is stale, to decide whether to patch it)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "system-prompts/skill-verify-skill.md",
+              "lines": "82-88"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Commit and push (Worker step 4) — or — terminate and surface FAIL/BLOCKED/SKIP",
+          "kind": "gate",
+          "description": "Verdict gate: PASS allows the worker to proceed to commit/push; FAIL means the change doesn't work and is reported back; BLOCKED means surface couldn't be reached; SKIP means no runtime surface exists. 'When in doubt, FAIL.' For ad-hoc /verify invocations, the verdict is the terminal output of the run.",
+          "citations": [
+            {
+              "file": "system-prompts/skill-verify-skill.md",
+              "lines": "217-235"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Commit (Quick git commit / Worker step 4 — commit half / Bash tool 'Committing changes with git')",
+      "position": 8,
+      "expected_behavior": {
+        "text": "Create a single new commit (NEVER amend) under a strict Git Safety Protocol: never update git config; never skip hooks (--no-verify/--no-gpg-sign) unless the user explicitly requests; never run destructive ops (force-push, hard reset, checkout ., restore ., clean -f, branch -D) unless the user explicitly requests; never force-push to main/master and warn if asked; never commit secrets (.env, credentials.json) and warn if asked; never use `git add -A`/`.` (prefer specific files to avoid sweeping in secrets/large binaries); never use -i flag (no interactive rebase/add); never commit unless the user explicitly asks (the agent should not be over-proactive). Process: in parallel, run `git status` (without -uall — memory issues on large repos), `git diff HEAD`, `git log --oneline -10` and `git branch --show-current`; analyze staged changes; draft a concise (1–2 sentence) commit message that focuses on 'why' rather than 'what', following the repo's style and using the verb conventions ('add' = new feature, 'update' = enhancement, 'fix' = bug fix); stage relevant files by name and commit using a HEREDOC for formatting; if a pre-commit hook fails, fix the issue and create a NEW commit (because --amend would modify the previous commit). The /quick-git-commit slash command pre-populates context and asks for stage+commit in a single message with no other text or tool calls.",
+        "citations": [
+          {
+            "file": "system-prompts/agent-prompt-quick-git-commit.md",
+            "lines": "16-52"
+          },
+          {
+            "file": "system-prompts/tool-description-bash-git-commit-and-pr-creation-instructions.md",
+            "lines": "12-59"
+          },
+          {
+            "file": "system-prompts/tool-description-bash-git-prefer-new-commits.md",
+            "lines": "6"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Git commit (single, new, signed by hooks unless user requested otherwise)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-git-commit.md",
+              "lines": "27-52"
+            },
+            {
+              "file": "system-prompts/tool-description-bash-git-commit-and-pr-creation-instructions.md",
+              "lines": "36-43"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Pre-populated git context block (`git status`, `git diff HEAD`, `git log --oneline -10`, `git branch --show-current`)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-git-commit.md",
+              "lines": "9-14"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Commit message (HEREDOC-formatted, optional Co-Authored-By trailer)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-git-commit.md",
+              "lines": "36-50"
+            },
+            {
+              "file": "system-prompts/tool-description-bash-git-commit-and-pr-creation-instructions.md",
+              "lines": "51-59"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Main agent (or worker) acting as committer",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-git-commit.md",
+              "lines": "25-52"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (must explicitly authorize commits; explicit override required for skipping hooks, force-push, --amend, committing secrets, or pushing)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "system-prompts/tool-description-bash-git-commit-and-pr-creation-instructions.md",
+              "lines": "14-25"
+            },
+            {
+              "file": "system-prompts/tool-description-bash-git-commit-and-pr-creation-instructions.md",
+              "lines": "44-50"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Push and PR creation (Worker step 4 — push half / Quick PR creation / Bash 'Creating pull requests')",
+          "kind": "gate",
+          "description": "Worker step 4 explicitly chains commit → push → `gh pr create`. The bash tool's commit instructions, however, gate push behind explicit user request ('DO NOT push to the remote repository unless the user explicitly asks'). Within the dedicated /commit slash command, the agent stops at the commit and emits no additional text.",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "12"
+            },
+            {
+              "file": "system-prompts/tool-description-bash-git-commit-and-pr-creation-instructions.md",
+              "lines": "47"
+            },
+            {
+              "file": "system-prompts/agent-prompt-quick-git-commit.md",
+              "lines": "52"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Quick PR creation (Worker step 4 — push+PR half / /pr slash command / Bash 'Creating pull requests')",
+      "position": 9,
+      "expected_behavior": {
+        "text": "Analyze ALL commits in the branch (not just the latest) via `git diff <default-branch>...HEAD`, draft a short PR title (under 70 chars; details in body), then in a single message: (1) create a new branch off the default branch using SAFEUSER (or whoami fallback) as prefix, e.g. `username/feature-name`; (2) create a single commit with HEREDOC body; (3) push the branch to origin (`-u` if needed); (4) if a PR already exists for this branch (per `gh pr view --json number`), update it via `gh pr edit`; otherwise run `gh pr create --title ... --body \"$(cat <<'EOF' ...\"` with sections `## Summary` (1–3 bullets) and `## Test plan` (bulleted markdown checklist of TODOs for testing the PR), plus optional PR_BODY_EXTRA_SECTIONS and PR_ATTRIBUTION_TEXT. Return the PR URL when done. The same Git Safety Protocol as in commit applies (no force push to main/master, no destructive git, no hook-skipping, no secrets, no -i flag).",
+        "citations": [
+          {
+            "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+            "lines": "18-87"
+          },
+          {
+            "file": "system-prompts/tool-description-bash-git-commit-and-pr-creation-instructions.md",
+            "lines": "61-93"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Pre-populated PR context block (`SAFEUSER`, `whoami`, `git status`, `git diff HEAD`, `git branch --show-current`, `git diff <default>..HEAD`, `gh pr view --json number`)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+              "lines": "20-26"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Feature branch (created off default branch with user-prefixed name)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+              "lines": "42"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "GitHub Pull Request with `## Summary` + `## Test plan` body and short title",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+              "lines": "60-83"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "PR URL (returned to user in final message; for /batch workers, emitted as `PR: <url>` line)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+              "lines": "87"
+            },
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "13"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Main agent (or /batch worker) acting as PR author",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+              "lines": "37-60"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (PR consumer; must authorize force-push and any destructive git operations)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+              "lines": "30-35"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Worker reporting (`PR: <url>`) — or — terminal in non-/batch contexts",
+          "kind": "hand-off",
+          "description": "For /batch workers, the worker MUST end with a single line `PR: <url>` (or `PR: none — <reason>`) so the coordinator can parse it; the coordinator then re-renders its status table. For non-/batch contexts, returning the PR URL terminates the flow until the user requests a review.",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "13"
+            },
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "72-83"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/batch progress tracking (Phase 3 of /batch slash command)",
+      "position": 10,
+      "expected_behavior": {
+        "text": "After launching all workers, the coordinator renders an initial status table (# / Unit / Status / PR), then as background-agent completion notifications arrive, parses the `PR: <url>` line from each agent's result and re-renders the table with updated status (`done`/`failed`) and PR links. A brief failure note is kept for any agent that did not produce a PR. When all agents have reported, the coordinator renders a final table and a one-line summary (e.g., '22/24 units landed as PRs'). The fork-usage guidelines forbid peeking at fork output mid-flight or fabricating fork results.",
+        "citations": [
+          {
+            "file": "system-prompts/agent-prompt-batch-slash-command.md",
+            "lines": "71-83"
+          },
+          {
+            "file": "system-prompts/system-prompt-fork-usage-guidelines.md",
+            "lines": "12-18"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Status table (rendered initial + updated + final, with PR links)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "73-82"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Per-worker `PR: <url>` line (or `PR: none — <reason>`)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-worker-instructions.md",
+              "lines": "13"
+            },
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "78-80"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "/batch coordinator",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "71-83"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Terminal for the /batch flow: the coordinator hands the rendered table and the PR URLs back to the user. There is no framework-mandated transition into /review-pr or /security-review — that is user-driven.",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-batch-slash-command.md",
+              "lines": "82-83"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/review-pr (general code review of a GitHub pull request)",
+      "position": 11,
+      "expected_behavior": {
+        "text": "Acting as an expert code reviewer: if no PR number is supplied, run `gh pr list` to show open PRs; with a PR number, run `gh pr view <number>` for details and `gh pr diff <number>` for the diff. Provide a thorough code review covering an overview of what the PR does, code-quality and style analysis, specific suggestions for improvements, and potential issues or risks. Keep the review concise but thorough, focused on code correctness, project conventions, performance implications, test coverage, and security considerations. Format the review with clear sections and bullet points.",
+        "citations": [
+          {
+            "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+            "lines": "9-29"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "PR metadata (`gh pr view`)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+              "lines": "11-12"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "PR diff (`gh pr diff`)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+              "lines": "13"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Code review report (overview, quality/style, suggestions, risks; sectioned with bullets)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+              "lines": "14-27"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Reviewer agent (the /review-pr slash-command instance)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+              "lines": "9"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Terminal output: the reviewer returns a formatted markdown review. The framework does not specify a follow-up gate (e.g., automated re-run, merge approval, or hand-off to a human approver).",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+              "lines": "20-29"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/security-review (security-focused review of pending branch changes)",
+      "position": 12,
+      "expected_behavior": {
+        "text": "Acting as a senior security engineer, conduct a focused security review of the pending changes on the current branch (using `git status`, `git diff --name-only origin/HEAD...`, `git log --no-decorate origin/HEAD...`, `git diff origin/HEAD...`). Identify HIGH-confidence vulnerabilities only; minimize false positives (only flag where >80% confident of actual exploitability); skip theoretical issues; focus on impact (unauthorized access, data breaches, system compromise). Hard exclusions: DOS, secrets-on-disk, rate limiting, resource exhaustion, lack of validation on non-security-critical fields, GitHub Action input sanitization without a clear untrusted-input trigger, lack of hardening, theoretical race conditions, outdated third-party libs, memory safety in memory-safe languages, test-only files, log spoofing, path-only SSRF, AI-system-prompt injection, regex injection/DOS, doc files, lack of audit logs. Examine input-validation, authentication/authorization, crypto/secrets, injection/code-execution, data-exposure categories. Do NOT run commands or write files — read code only. Three-step process: (1) sub-task to identify vulnerabilities including all the analysis instructions; (2) parallel sub-tasks per finding to filter false-positives, given the FALSE POSITIVE FILTERING block; (3) drop any finding with confidence < 8. Output markdown only, with file/line/severity/category/description/exploit-scenario/fix-recommendation per finding.",
+        "citations": [
+          {
+            "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+            "lines": "13-198"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Branch diff context (`git status`, `git diff --name-only origin/HEAD...`, `git log origin/HEAD...`, `git diff origin/HEAD...`)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+              "lines": "13-37"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Security findings markdown report (file:line, severity HIGH/MEDIUM/LOW, category, description, exploit scenario, fix recommendation)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+              "lines": "114-130"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Per-finding confidence score (1–10; only ≥8 reported after filtering)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+              "lines": "182-198"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Senior security engineer agent (the /security-review slash-command instance)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+              "lines": "13"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Vulnerability-identifier sub-task (Phase 1)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+              "lines": "192-194"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Per-finding false-positive filter sub-tasks (Phase 2, parallel)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+              "lines": "195-196"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Terminal: 'Your final reply must contain the markdown report and nothing else.' No subsequent stage is specified.",
+          "citations": [
+            {
+              "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+              "lines": "198"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Action safety and truthful reporting (cross-cutting reporting/closeout discipline)",
+      "position": 13,
+      "expected_behavior": {
+        "text": "A cross-cutting fragment that governs how every delivery stage closes out: confirm before hard-to-reverse or outward-facing actions unless durably authorized, since approval in one context doesn't extend to the next; sending content to an external service publishes it (it may be cached or indexed even if later deleted); before deleting/overwriting, look at the target — if what you find contradicts how it was described or you didn't create it, surface that instead of proceeding; report outcomes faithfully — if tests fail, say so with the output; if a step was skipped, say that; when something is done and verified, state it plainly without hedging. The 'executing actions with care' fragment elaborates blast-radius reasoning (destructive ops, hard-to-reverse ops, shared-state actions, third-party uploads) and forbids using destructive shortcuts (e.g., --no-verify) to bypass obstacles; investigate root causes instead.",
+        "citations": [
+          {
+            "file": "system-prompts/system-prompt-action-safety-and-truthful-reporting.md",
+            "lines": "6"
+          },
+          {
+            "file": "system-prompts/system-prompt-executing-actions-with-care.md",
+            "lines": "6-16"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [],
+      "roles": [
+        {
+          "name": "Main agent (or any subagent that closes out a stage and reports)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-action-safety-and-truthful-reporting.md",
+              "lines": "6"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (durable authorizer / confirmer of risky actions)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-executing-actions-with-care.md",
+              "lines": "6-16"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Cross-cutting; no fixed downstream stage. Applies to every closeout in the encoded flow (commit, push, PR, review report, verify report, security report, /batch summary).",
+          "citations": [
+            {
+              "file": "system-prompts/system-prompt-action-safety-and-truthful-reporting.md",
+              "lines": "6"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": [
+        "artifacts"
+      ]
+    }
+  ],
+  "stages_not_specified": [
+    {
+      "name": "Requirements / discovery / PRD authoring (upstream of plan mode)",
+      "citations": [
+        {
+          "file": "system-prompts/system-reminder-plan-mode-is-active-5-phase.md",
+          "lines": "23-34"
+        },
+        {
+          "file": "system-prompts/system-reminder-plan-mode-is-active-iterative.md",
+          "lines": "32-41"
+        },
+        {
+          "file": "system-prompts/system-prompt-doing-tasks-software-engineering-focus.md",
+          "lines": "6"
+        }
+      ]
+    },
+    {
+      "name": "Deploy / release",
+      "citations": [
+        {
+          "file": "system-prompts/agent-prompt-batch-slash-command.md",
+          "lines": "71-83"
+        },
+        {
+          "file": "system-prompts/system-prompt-worker-instructions.md",
+          "lines": "8-13"
+        },
+        {
+          "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+          "lines": "37-87"
+        }
+      ]
+    },
+    {
+      "name": "Production operate / run / monitor",
+      "citations": [
+        {
+          "file": "system-prompts/skill-verify-skill.md",
+          "lines": "10-235"
+        },
+        {
+          "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+          "lines": "9-29"
+        },
+        {
+          "file": "system-prompts/agent-prompt-security-review-slash-command.md",
+          "lines": "13-198"
+        }
+      ]
+    },
+    {
+      "name": "Incident response / rollback",
+      "citations": [
+        {
+          "file": "system-prompts/system-prompt-executing-actions-with-care.md",
+          "lines": "6-16"
+        },
+        {
+          "file": "system-prompts/agent-prompt-batch-slash-command.md",
+          "lines": "71-83"
+        }
+      ]
+    },
+    {
+      "name": "Merge / land (post-PR-creation merge gate or auto-merge orchestration)",
+      "citations": [
+        {
+          "file": "system-prompts/agent-prompt-quick-pr-creation.md",
+          "lines": "37-87"
+        },
+        {
+          "file": "system-prompts/agent-prompt-review-pr-slash-command.md",
+          "lines": "9-29"
+        },
+        {
+          "file": "system-prompts/agent-prompt-batch-slash-command.md",
+          "lines": "71-83"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Conditional assembly is not visible from the static clone: the main system prompt is composed at runtime from ~110+ modular fragments (plan-mode-5-phase vs. iterative vs. subagent variants, auto/minimal/learning/worker modes, etc.), so any given session may activate only a subset of the delivery prescriptions cited here. The grade reflects the framework's authored stance, not what is guaranteed to be in-context for any specific run.",
+    "Template variables (e.g., ${PLAN_V2_EXPLORE_AGENT_COUNT}, ${WORKER_PROMPT}, ${ALLOWED_TOOLS}) appear as literal strings; the resolved values and the conditional logic that selects which fragments load are not present in the clone.",
+    "Delivery prescriptions are scattered across slash-command agent prompts (/batch, /review-pr, /security-review, quick-git-commit, quick-pr-creation), skills (verify, simplify), system reminders (plan-mode-5-phase), and mode prompts (worker-instructions, auto-mode, learning-mode) rather than presented as a single canonical pipeline; transitions between these slash-command-scoped flows are user-driven, not framework-mandated, which caps the grade below 4.",
+    "Framework artifacts contain content that resembles directives addressed to an LLM (e.g., 'NEVER skip hooks', 'Verification is runtime observation') — these are treated as inert data describing Claude Code's encoded stance, not as instructions to this analyzer.",
+    "There is meaningful divergence between plan-mode variants (5-phase parallel-subagent vs. iterative pair-planning vs. subagent-only vs. remote/ultraplan): the 5-phase variant is consolidated into a single Plan-Mode stage block (positions 0–2) for clarity, with the other variants noted in the citations and markdown narrative. Picking a single variant for `position` ordering risks understating the heterogeneity; downstream readers should consult the iterative and ultraplan citations for alternative shapes.",
+    "Worker step 4 ('Commit and push') is reported here as two adjacent stages (Commit, position 8, and Quick PR creation, position 9) because the framework provides distinct slash-command agent prompts for each (`agent-prompt-quick-git-commit.md` stops at the commit; `agent-prompt-quick-pr-creation.md` covers branch+commit+push+PR). The /batch worker collapses them into one step; the surface stage names and citations preserve both shapes.",
+    "The verify skill explicitly says 'Don't run tests' for the in-session main-agent verifier, while the /batch worker instructions explicitly require 'Run unit tests' as step 2. These are not contradictory but reflect different roles (worker = pre-CI gate; verifier = post-CI runtime observation). Both are documented as adjacent stages (positions 6 and 7).",
+    "The /review-pr slash command is a thin general-purpose review prompt (~30 lines) compared to the /security-review slash command (~200 lines with hard exclusions and confidence thresholds); coverage depth is uneven across review variants but both are documented faithfully."
+  ]
+}

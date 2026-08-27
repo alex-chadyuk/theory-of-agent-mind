@@ -1,0 +1,2064 @@
+{
+  "metadata": {
+    "framework_name": "get-shit-done-cc",
+    "framework_version": "1.50.0-canary.0",
+    "source_path": "/Users/chadyuk/Dropbox/Code/meta-think/get-shit-done",
+    "date_analyzed": "2026-05-10",
+    "analyzer_skill": "analyzing-delivery-flow",
+    "analyzer_agent": "delivery-flow-analyzer",
+    "mode": "full",
+    "narrowed_to": null,
+    "consents_granted": []
+  },
+  "delivery_orientation": {
+    "grade": 4,
+    "label": "delivery-prescriptive",
+    "rationale": {
+      "intent_clarity": "README and ARCHITECTURE.md explicitly declare a 'spec-driven development' pipeline (Requirements -> research -> plans -> execution -> verification) and a six-command delivery loop, leaving no ambiguity about delivery posture.",
+      "stage_coverage": "Addresses initialize, discuss, plan, execute, verify, ship, complete-milestone end to end (with optional UI-spec, security audit, code review, milestone archival/git tag); only post-merge runtime operation is routinely outside scope.",
+      "stance_strength": "Heavily prescriptive — mandatory artifact set, ~33 named role-specialized agents, fixed pipeline shape; configurability is over which optional gates run, not over pipeline shape.",
+      "transition_specificity": "gates.md defines a four-type gate taxonomy (Pre-flight / Revision / Escalation / Abort) with a per-workflow Gate Matrix; ARCHITECTURE.md enumerates explicit blocking gates and explicit hand-offs between commands."
+    },
+    "citations": [
+      {
+        "file": "README.md",
+        "lines": "69-128"
+      },
+      {
+        "file": "docs/ARCHITECTURE.md",
+        "lines": "22-66"
+      },
+      {
+        "file": "docs/ARCHITECTURE.md",
+        "lines": "97-105"
+      },
+      {
+        "file": "docs/ARCHITECTURE.md",
+        "lines": "394-461"
+      },
+      {
+        "file": "get-shit-done/references/gates.md",
+        "lines": "1-58"
+      },
+      {
+        "file": "get-shit-done/workflows/plan-phase.md",
+        "lines": "1379-1494"
+      },
+      {
+        "file": "agents",
+        "lines": null
+      },
+      {
+        "file": "commands/gsd",
+        "lines": null
+      }
+    ]
+  },
+  "framework_intent": {
+    "targets": [
+      "solo-developer / small-team greenfield software delivery",
+      "brownfield onboarding via /gsd-map-codebase",
+      "domain-agnostic with first-class UI-build support",
+      "multi-runtime AI coding agents"
+    ],
+    "summary": "GSD is an opinionated spec-driven delivery pipeline aimed at solo developers and small teams who let an AI coding agent (Claude Code, Codex, OpenCode, Gemini CLI, Copilot, etc.) do the keyboard work; it targets greenfield product delivery by default, supports brownfield onboarding via a dedicated codebase-mapping stage, and is domain-agnostic with first-class UI-build support.",
+    "shapes_flow": "The 'fresh context per subagent' principle shapes the execute stage into wave-based parallel dispatch with one atomic commit per task and per-plan SUMMARY.md hand-off; the solo-developer intent treats roadmap approval, discuss-phase decisions, and verify-work UAT as the only required human checkpoints; the spec-driven intent shapes the plan stage with two coverage gates (Requirements Coverage and BLOCKING Decision Coverage) before plans are accepted.",
+    "citations": [
+      {
+        "file": "README.md",
+        "lines": "55-66"
+      },
+      {
+        "file": "README.md",
+        "lines": "7-9"
+      },
+      {
+        "file": "docs/ARCHITECTURE.md",
+        "lines": "22-30"
+      },
+      {
+        "file": "docs/ARCHITECTURE.md",
+        "lines": "70-105"
+      },
+      {
+        "file": "docs/ARCHITECTURE.md",
+        "lines": "356-391"
+      },
+      {
+        "file": "get-shit-done/workflows/plan-phase.md",
+        "lines": "1379-1494"
+      },
+      {
+        "file": "get-shit-done/workflows/verify-work.md",
+        "lines": "260-368"
+      },
+      {
+        "file": "commands/gsd/map-codebase.md",
+        "lines": "1-83"
+      }
+    ]
+  },
+  "encoded_delivery_flow": [
+    {
+      "name": "Map Codebase (optional pre-stage, brownfield)",
+      "position": 0,
+      "expected_behavior": {
+        "text": "Spawn four parallel gsd-codebase-mapper subagents (tech, arch, quality, concerns) which each write documents directly into .planning/codebase/ so the orchestrator never absorbs the raw exploration; orchestrator only collects confirmations and line counts. Optional --paths flag enables incremental remapping driven by the post-execute drift gate.",
+        "citations": [
+          {
+            "file": "commands/gsd/map-codebase.md",
+            "lines": "1-83"
+          },
+          {
+            "file": "get-shit-done/workflows/map-codebase.md",
+            "lines": "1-200"
+          },
+          {
+            "file": "docs/ARCHITECTURE.md",
+            "lines": "512-585"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": ".planning/codebase/STACK.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "117-127"
+            },
+            {
+              "file": "commands/gsd/map-codebase.md",
+              "lines": "62-74"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/codebase/INTEGRATIONS.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "117-127"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/codebase/ARCHITECTURE.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "117-127"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/codebase/STRUCTURE.md (carries last_mapped_commit YAML frontmatter for the post-execute drift gate)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "117-127"
+            },
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "562-585"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/codebase/CONVENTIONS.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "117-127"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/codebase/TESTING.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "117-127"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/codebase/CONCERNS.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "117-127"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Working tree (existing source code)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "139-196"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator (workflow runner)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "14-25"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-codebase-mapper (4 parallel)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "139-196"
+            },
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "344-353"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (Refresh / Update / Skip choice)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "80-108"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Initialize (/gsd-new-project)",
+          "kind": "hand-off",
+          "description": "On brownfield detection, /gsd-new-project asks 'Map codebase first', exits, and tells the user to run /gsd-map-codebase then return.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "114-138"
+            },
+            {
+              "file": "commands/gsd/map-codebase.md",
+              "lines": "43-46"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Execute Phase (drift remap)",
+          "kind": "other",
+          "description": "Post-execute codebase_drift_gate compares last_mapped_commit..HEAD against STRUCTURE.md and either warns or auto-spawns gsd-codebase-mapper --paths based on workflow.drift_threshold / workflow.drift_action.",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "562-585"
+            },
+            {
+              "file": "get-shit-done/workflows/map-codebase.md",
+              "lines": "30-66"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Initialize (/gsd-new-project)",
+      "position": 1,
+      "expected_behavior": {
+        "text": "Take the project from idea to ready-to-build via questioning -> optional 4-way parallel domain research (gsd-project-researcher x4 across STACK/FEATURES/ARCHITECTURE/PITFALLS) and gsd-research-synthesizer -> interactive scope sizing into v1/v2/out-of-scope REQ-IDs -> gsd-roadmapper deriving phases from requirements with mandatory 100% requirement-to-phase coverage and 2-5 success criteria per phase -> commit PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, config.json, optional research/, and runtime-appropriate CLAUDE.md/AGENTS.md. --auto supports non-interactive ingestion of a PRD/idea document.",
+        "citations": [
+          {
+            "file": "commands/gsd/new-project.md",
+            "lines": "1-42"
+          },
+          {
+            "file": "get-shit-done/workflows/new-project.md",
+            "lines": "1-1432"
+          },
+          {
+            "file": "docs/ARCHITECTURE.md",
+            "lines": "394-422"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": ".planning/PROJECT.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "346-451"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/config.json",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "226-240"
+            },
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "648-672"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/research/{STACK,FEATURES,ARCHITECTURE,PITFALLS,SUMMARY}.md (optional)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "708-963"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/REQUIREMENTS.md (v1/v2/out-of-scope, REQ-IDs)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "966-1118"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/ROADMAP.md (phases via gsd-roadmapper, mode-aware MVP/standard)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "1135-1302"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/STATE.md (project memory)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "510-560"
+            },
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "1390-1431"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "CLAUDE.md / AGENTS.md (runtime-appropriate project guidance)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "99-104"
+            },
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "1290-1302"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User idea / PRD document",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "34-50"
+            },
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "281-345"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/codebase/*.md from /gsd-map-codebase (consumed for brownfield Validated requirements)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "377-402"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator (workflow runner)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "55-105"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-project-researcher (4 parallel)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "9-14"
+            },
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "754-916"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-research-synthesizer",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "921-944"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-roadmapper",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "1164-1192"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (founder/visionary): questioning, scope, roadmap approval",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "281-344"
+            },
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "1247-1287"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Discuss Phase (/gsd-discuss-phase 1)",
+          "kind": "approval",
+          "description": "Roadmap approval gate is BLOCKING in interactive mode (Approve / Adjust phases / Review full file); after approval, the workflow's Done step instructs /clear then /gsd-discuss-phase 1 (or /gsd-ui-phase 1 first if Phase 1 has UI). --auto auto-approves and chains to discuss.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "1247-1287"
+            },
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "1304-1387"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Map Codebase (/gsd-map-codebase)",
+          "kind": "hand-off",
+          "description": "Brownfield detection branches the workflow out to map-codebase first.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/new-project.md",
+              "lines": "114-138"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "UI Design Contract (/gsd-ui-phase) (optional, blocking gate when applicable)",
+      "position": 2,
+      "expected_behavior": {
+        "text": "For UI-bearing phases, generate a UI-SPEC.md design contract via gsd-ui-researcher and validate it across six dimensions via gsd-ui-checker. The plan-phase UI Design Contract Gate refuses to continue planning a UI-bearing phase when UI-SPEC.md is missing unless --skip-ui or running inside an --auto/--chain pipeline (in which case gsd-ui-phase --auto is auto-spawned).",
+        "citations": [
+          {
+            "file": "get-shit-done/workflows/ui-phase.md",
+            "lines": "1-200"
+          },
+          {
+            "file": "get-shit-done/workflows/plan-phase.md",
+            "lines": "549-614"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "{padded_phase}-UI-SPEC.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "144-147"
+            },
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "467-477"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-CONTEXT.md (user decisions)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "131-141"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-RESEARCH.md (when present)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "131-141"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Sketch / spike findings skill (when present)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "32-90"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "11-15"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-ui-researcher",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "112-167"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-ui-checker",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "177-199"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (Update / View / Skip on existing UI-SPEC; pre-validated sketch decisions are locked)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "92-110"
+            },
+            {
+              "file": "get-shit-done/workflows/ui-phase.md",
+              "lines": "82-90"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Plan Phase",
+          "kind": "gate",
+          "description": "UI Design Contract Gate (workflows/plan-phase.md §5.6): when phase has UI indicators, no UI-SPEC.md, no --skip-ui, and not inside --auto/--chain, plan-phase exits with a recommendation to run /gsd-ui-phase {N} first; otherwise auto-spawns gsd-ui-phase --auto and continues.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "549-614"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Discuss Phase (/gsd-discuss-phase)",
+      "position": 3,
+      "expected_behavior": {
+        "text": "Capture implementation decisions as a thinking partner, not an interviewer. Load prior PROJECT/REQUIREMENTS/STATE/CONTEXT context and any spike/sketch findings; scout the codebase for reusable assets; identify phase-specific gray areas (not generic categories); let the user multi-select which to discuss; deep-dive each under the active mode (default / advisor / --auto / --all / --batch / --analyze / --text / --power); enforce a strict scope guardrail that diverts new-capability requests to ## Deferred Ideas; write incremental *-DISCUSS-CHECKPOINT.json after each area; emit {padded_phase}-CONTEXT.md (consumed downstream) plus {padded_phase}-DISCUSSION-LOG.md (human-only audit trail). A MANDATORY <canonical_refs> section enumerates every spec/ADR/doc downstream agents must read.",
+        "citations": [
+          {
+            "file": "commands/gsd/discuss-phase.md",
+            "lines": "1-75"
+          },
+          {
+            "file": "get-shit-done/workflows/discuss-phase.md",
+            "lines": "1-499"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "{padded_phase}-CONTEXT.md (locked decisions, canonical_refs, deferred ideas)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "369-399"
+            },
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "467-477"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-DISCUSSION-LOG.md (human-only audit trail)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "431-452"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-DISCUSS-CHECKPOINT.json (per-area incremental checkpoint, deleted after CONTEXT.md write)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "209-225"
+            },
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "360-365"
+            },
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "442-446"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "PROJECT.md, REQUIREMENTS.md, STATE.md, prior CONTEXT.md files, ROADMAP.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "228-262"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-SPEC.md (optional; when present, requirements are pre-locked)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "174-191"
+            },
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "289-309"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator (thinking partner)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "1-54"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-advisor-researcher (advisor mode, when USER-PROFILE.md exists)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "130-148"
+            },
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "308-310"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (founder/visionary): selects gray areas, answers each, accepts CONTEXT.md indirectly via outputs",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "46-54"
+            },
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "312-343"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Plan Phase (/gsd-plan-phase {N})",
+          "kind": "hand-off",
+          "description": "Manual mode: confirm_creation prints '/clear then /gsd-plan-phase {PHASE}'. With --chain or --auto, auto_advance chains into plan-phase (and transitively into execute-phase via the chain mode file).",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "401-474"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "UI Design Contract (/gsd-ui-phase {N})",
+          "kind": "other",
+          "description": "Surfaced as 'Also available' next-step in manual mode.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/discuss-phase.md",
+              "lines": "419-428"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Plan Phase (/gsd-plan-phase)",
+      "position": 4,
+      "expected_behavior": {
+        "text": "Convert phase scope into executable PLAN.md files via Research -> Plan -> Verify with a bounded revision loop (max 3 iterations) plus stall-detection. Steps: load CONTEXT.md (or generate from --prd express path); spawn gsd-phase-researcher (Package Legitimacy / supply-chain audit); optionally create VALIDATION.md (Nyquist); optional security-threat-model gate; UI Design Contract gate; Schema Push gate (injects [BLOCKING] schema-push task for ORM-relevant phases); optional gsd-pattern-mapper for PATTERNS.md; spawn gsd-planner (single-shot or chunked) producing per-plan PLAN.md with frontmatter (wave, depends_on, files_modified, autonomous) and per-task <read_first>/<acceptance_criteria> (mandatory anti-shallow rules); spawn gsd-plan-checker with the revision loop and stall escalation; optional --bounce external refinement; then run two coverage gates: Requirements Coverage Gate (every phase REQ-ID in some plan) and BLOCKING Decision Coverage Gate (every trackable D-ID from CONTEXT.md <decisions> in some plan's must_haves/truths). Record planning completion in STATE.md, annotate ROADMAP.md with wave dependencies and cross-cutting constraints, optionally commit, and emit a non-blocking unified Post-Planning Gap Analysis report.",
+        "citations": [
+          {
+            "file": "commands/gsd/plan-phase.md",
+            "lines": "1-60"
+          },
+          {
+            "file": "get-shit-done/workflows/plan-phase.md",
+            "lines": "1-1723"
+          },
+          {
+            "file": "docs/ARCHITECTURE.md",
+            "lines": "430-446"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "{padded_phase}-RESEARCH.md (with Package Legitimacy Audit table)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "454-457"
+            },
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "660-680"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-VALIDATION.md (Nyquist, optional)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "493-521"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-PATTERNS.md (codebase analog map, optional)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "732-792"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-{plan_id}-PLAN.md files (frontmatter + tasks)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "793-912"
+            },
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "467-477"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-SKELETON.md (Walking Skeleton, MVP+Phase 1+new project only)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "91-105"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-PLAN-OUTLINE.md (chunked-mode resume artifact)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "944-1035"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "STATE.md planned-phase update + ROADMAP wave annotations",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "1496-1528"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "CONTEXT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, RESEARCH.md, UI-SPEC.md, PATTERNS.md, REVIEWS.md, VERIFICATION.md/UAT.md (--gaps), spike/sketch findings, --prd file",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "805-832"
+            },
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "159-262"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "15-21"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-phase-researcher",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "424-466"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-pattern-mapper (optional)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "732-792"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-planner (single-shot or chunked)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "793-1035"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-plan-checker (in revision loop)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "1134-1183"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (resolves coverage gaps, source-audit gaps, phase-split, revision-stall)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "1106-1132"
+            },
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "1240-1306"
+            },
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "1411-1494"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Discuss Phase",
+          "kind": "gate",
+          "description": "Pre-flight: when CONTEXT.md is missing, plan-phase §4 surfaces 'Continue without context / Run discuss-phase first / Gather context (assumptions mode)' and exits if discuss-first is chosen.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "264-313"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Execute Phase (/gsd-execute-phase)",
+          "kind": "hand-off",
+          "description": "Decision Coverage Gate is BLOCKING (exit 1 when passed:false); Requirements Coverage Gate offers Re-plan / Move / Proceed; auto-advanced under --auto/--chain/workflow.auto_advance.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "1379-1494"
+            },
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "1577-1644"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Phase split / sub-phase insert (/gsd-phase --insert)",
+          "kind": "other",
+          "description": "Escalation when planner returns ## PHASE SPLIT RECOMMENDED or ## ⚠ Source Audit: Unplanned Items Found.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/plan-phase.md",
+              "lines": "1074-1132"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Execute Phase (/gsd-execute-phase)",
+      "position": 5,
+      "expected_behavior": {
+        "text": "Run all phase plans through wave-based, optionally parallel execution by gsd-executor subagents. Orchestrator stays lean (~10–15% context budget): discover plans/waves via gsd-sdk query phase-plan-index; optionally branch off origin/HEAD; run intra-wave files_modified overlap check (forces sequential within a wave on conflict); spawn one executor per plan in isolation=worktree mode (fresh 200K context, atomic commit per task, mandatory SUMMARY.md committed before return); enforce a per-wave HEAD-assertion guard against worktree branch drift; support cross-AI delegation via workflow.cross_ai_command; enforce MVP+TDD RED-commit gate per task. Optional --interactive runs each plan inline with user checkpoints. After plans pass, run the post-execute schema-drift gate, then codebase_drift_gate (warn or auto-remap), then spawn gsd-verifier to produce VERIFICATION.md (which fires a non-blocking Decision Coverage Gate). Failures route to gsd-debugger and to /gsd-execute-phase --gaps-only re-runs.",
+        "citations": [
+          {
+            "file": "commands/gsd/execute-phase.md",
+            "lines": "1-64"
+          },
+          {
+            "file": "get-shit-done/workflows/execute-phase.md",
+            "lines": "1-770"
+          },
+          {
+            "file": "docs/ARCHITECTURE.md",
+            "lines": "356-461"
+          },
+          {
+            "file": "docs/ARCHITECTURE.md",
+            "lines": "562-585"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "{padded_phase}-{plan_id}-SUMMARY.md (per plan; MUST be committed before executor returns in worktree mode)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "586-595"
+            },
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "630-635"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Atomic git commits per task; per-plan worktree branches in worktree-agent-* namespace",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "548-595"
+            },
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "386-391"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-VERIFICATION.md (gsd-verifier, post-wave)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "449-461"
+            },
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "443-489"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "STATE.md updates: state.begin-phase, plan progression, completion",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "296-303"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "PLAN.md, CONTEXT.md, RESEARCH.md, PATTERNS.md, UI-SPEC.md, PROJECT.md, STATE.md, CLAUDE.md, project skills",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "597-619"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/codebase/STRUCTURE.md (last_mapped_commit) for the post-execute drift gate",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "562-585"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator (lean coordinator)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "5-7"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-executor (one per plan, parallel in worktrees within a wave)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "33-49"
+            },
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "536-637"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-verifier (sequential, after all executors)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "344-353"
+            },
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "443-489"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-debugger (on UAT-failure diagnosis path)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "344-353"
+            },
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "520-539"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-codebase-mapper (auto-spawned on drift_action=auto-remap)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "562-585"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (only on stalls, blocking-anti-pattern, executor-stall surveillance, intra-wave conflict, hook failure, or --interactive)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "184-254"
+            },
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "700-722"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Verify Work (/gsd-verify-work)",
+          "kind": "hand-off",
+          "description": "Post-execute hand-off — gsd-verifier emits VERIFICATION.md and the workflow points to verify-work next.",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "449-461"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Debug / Fix (/gsd-execute-phase --gaps-only after verify-work generates fix plans)",
+          "kind": "other",
+          "description": "On UAT issues > 0, verify-work auto-spawns parallel debug agents and auto-plans gap_closure plans for re-execution.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "520-571"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "Pre-flight: refuses to start if STATE.md is in error state, blocking anti-patterns are unanswered, the safe-resume check finds production commits without a SUMMARY.md, or the MVP+TDD RED commit is missing for a behaviour-adding task. Captured as gate-type 'Pre-flight' in references/gates.md.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "151-181"
+            },
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "184-206"
+            },
+            {
+              "file": "get-shit-done/references/gates.md",
+              "lines": "46-58"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Verify Work (/gsd-verify-work)",
+      "position": 6,
+      "expected_behavior": {
+        "text": "Validate built features through conversational human UAT with persistent state, plus optional automated UI verification via Playwright-MCP. Extract user-observable test items from *-SUMMARY.md files, optionally inject a Cold Start Smoke Test when boot/seed/migration files were modified, then walk the user through one test at a time using a fixed checkpoint render (uat.render-checkpoint). Free-text responses are classified into pass/skip/blocked/issue with severity inferred; failures populate a structured Gaps block consumed by /gsd-plan-phase --gaps. After all tests, on issues > 0 auto-spawn parallel debug agents to diagnose root causes, then auto-plan fix plans (gap_closure: true) for re-execution; on issues == 0 enforce the optional Security gate, then auto-run the transition workflow to mark the phase complete in ROADMAP.md and STATE.md. MVP-mode reorders tests so user-flow steps run first and stops on first user-flow failure.",
+        "citations": [
+          {
+            "file": "commands/gsd/verify-work.md",
+            "lines": "1-38"
+          },
+          {
+            "file": "get-shit-done/workflows/verify-work.md",
+            "lines": "1-571"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "{padded_phase}-UAT.md (structured YAML test list, summary, gaps section)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "200-256"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-VERIFICATION.md (gsd-verifier output during execute-phase; consumed by ship preflight)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "docs/ARCHITECTURE.md",
+              "lines": "449-461"
+            },
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "38-50"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-{plan_id}-SUMMARY.md files (source of testable deliverables)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "132-198"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "{padded_phase}-UI-SPEC.md (when present; for automated Playwright-MCP UI verification)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "96-130"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Gaps block in UAT.md → /gsd-plan-phase --gaps (structured input for fix plans)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "352-361"
+            },
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "540-571"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "1-26"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (UAT subject) — 'User tests, Claude records'",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "1-21"
+            },
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "260-283"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-debugger (parallel diagnose on issues)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "520-539"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "gsd-planner + gsd-plan-checker (auto-spawned for gap-closure planning)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "540-571"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Playwright-MCP / Puppeteer-MCP (conditional automated UI verification)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "96-130"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Execute Phase (/gsd-execute-phase --gaps-only)",
+          "kind": "other",
+          "description": "Escalation: when issues are diagnosed and gap-closure plans are generated, the workflow chains back into execute-phase with the gap_closure-only filter.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "540-571"
+            },
+            {
+              "file": "commands/gsd/execute-phase.md",
+              "lines": "42-58"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Ship (/gsd-ship)",
+          "kind": "hand-off",
+          "description": "Only after VERIFICATION.md status: pass per ship's preflight (PHASE_VERIFICATION_INCOMPLETE blocks otherwise).",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "38-50"
+            },
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "481-489"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "(Phase complete — auto-transition)",
+          "kind": "gate",
+          "description": "Auto-transition: when UAT issues == 0 and Security gate passes, the workflow runs transition.md inline to mark the phase complete in ROADMAP.md and STATE.md.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "471-489"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Security review (/gsd-secure-phase)",
+          "kind": "gate",
+          "description": "Required before next phase if workflow.security_enforcement=true and no *-SECURITY.md exists with threats_open=0.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/verify-work.md",
+              "lines": "447-471"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Ship (/gsd-ship)",
+      "position": 7,
+      "expected_behavior": {
+        "text": "Bridge local completion to a merged PR. Pre-flight gates: VERIFICATION.md status:pass|passed (block with PHASE_VERIFICATION_INCOMPLETE otherwise), clean working tree, on a feature branch (warn if on base), origin remote configured, gh installed and authenticated. Push the branch (with --set-upstream fallback), generate a rich PR body from PLAN/SUMMARY/REQUIREMENTS/VERIFICATION/STATE, create the PR via gh pr create, optionally invoke a configured external code-review command (workflow.code_review_command) over the diff with a 120s timeout and structured JSON verdict, and finally offer 'Skip review / Self-review / Request review'. STATE.md is stamped with the shipping action.",
+        "citations": [
+          {
+            "file": "commands/gsd/ship.md",
+            "lines": "1-24"
+          },
+          {
+            "file": "get-shit-done/workflows/ship.md",
+            "lines": "1-302"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "GitHub Pull Request (gh pr create) — rich body auto-generated from planning artifacts",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "89-159"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "STATE.md 'Phase X shipped — PR #N' update",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "250-261"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "*-VERIFICATION.md, *-SUMMARY.md, ROADMAP.md, REQUIREMENTS.md, STATE.md (for the PR body)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "42-50"
+            },
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "89-144"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "External code-review command output (JSON: verdict / confidence / issues; optional)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "161-219"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "11-36"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "External code-reviewer command (configurable, runs over stdin)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "161-219"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (Self-review / Request review choice; performs merge — 'User handles merging')",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "222-247"
+            },
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "289-291"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Optional teammate reviewer (gh pr edit --add-reviewer)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "241-244"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "Complete Milestone (/gsd-complete-milestone)",
+          "kind": "hand-off",
+          "description": "Surfaced when the shipped phase is the last in the milestone.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "264-294"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "Next phase (/gsd-execute-phase {next})",
+          "kind": "hand-off",
+          "description": "Surfaced as next-step option after shipping.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "264-294"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Terminal for GSD's responsibility — 'Merge when CI passes' is presented as a developer next-step list, not a workflow GSD runs. Post-merge actions are explicitly out of scope.",
+          "citations": [
+            {
+              "file": "get-shit-done/workflows/ship.md",
+              "lines": "264-283"
+            },
+            {
+              "file": "get-shit-done/workflows/execute-phase.md",
+              "lines": "289-291"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "Complete Milestone (/gsd-complete-milestone)",
+      "position": 8,
+      "expected_behavior": {
+        "text": "Mark a shipped version (e.g., v1.0) complete. Run a comprehensive audit-open artifact audit (Resolve / Acknowledge / Cancel), recommend /gsd-audit-milestone if absent or stale (and gap-closure phases via /gsd-phase --insert <N> if gaps_found), verify all phases have SUMMARY.md, gather stats (phases, plans, tasks, git range, file changes, LOC, timeline), extract 4–6 accomplishments from phase SUMMARYs, archive milestone to .planning/milestones/v{X.Y}-ROADMAP.md and requirements to v{X.Y}-REQUIREMENTS.md, collapse ROADMAP.md to a one-line entry per milestone, perform full PROJECT.md Evolution review, archive UI artifacts and clean up .planning/ui-reviews/ screenshots, commit the archive, and git tag -a v{X.Y}. Offers /gsd-new-milestone to start the next version.",
+        "citations": [
+          {
+            "file": "commands/gsd/complete-milestone.md",
+            "lines": "1-143"
+          },
+          {
+            "file": "get-shit-done/workflows/complete-milestone.md",
+            "lines": "1-80"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": ".planning/milestones/v{X.Y}-ROADMAP.md (full milestone archive)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "89-94"
+            },
+            {
+              "file": "get-shit-done/workflows/complete-milestone.md",
+              "lines": "17-30"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/milestones/v{X.Y}-REQUIREMENTS.md (archived requirements with outcomes)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "96-101"
+            },
+            {
+              "file": "get-shit-done/workflows/complete-milestone.md",
+              "lines": "17-30"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/ROADMAP.md collapsed to a one-line entry (Backlog preserved)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "121-131"
+            },
+            {
+              "file": "get-shit-done/workflows/complete-milestone.md",
+              "lines": "23-30"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/PROJECT.md Evolution update",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "103-108"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".planning/MILESTONES.md entry + git tag v{X.Y}",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "110-119"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "All phase SUMMARY/UI-SPEC/UI-REVIEW + REQUIREMENTS.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "78-101"
+            },
+            {
+              "file": "get-shit-done/workflows/complete-milestone.md",
+              "lines": "17-30"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "v{version}-MILESTONE-AUDIT.md (when present)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "42-67"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Orchestrator",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "38-119"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Developer (pre-close audit prompt, milestone scope confirmation, accomplishments approval, push-tag prompt)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "71-117"
+            },
+            {
+              "file": "get-shit-done/workflows/complete-milestone.md",
+              "lines": "51-77"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "New milestone (/gsd-new-milestone)",
+          "kind": "hand-off",
+          "description": "Offered as the next-step option to begin the next version.",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "116-118"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Terminal for the version pipeline — closes the version's pipeline; subsequent work re-enters at /gsd-new-milestone → discuss/plan/execute/verify/ship for new phases.",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "121-131"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "Pre-flight: recommends /gsd-audit-milestone if missing or gaps_found; blocks-by-recommendation rather than hard-blocking.",
+          "citations": [
+            {
+              "file": "commands/gsd/complete-milestone.md",
+              "lines": "42-67"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    }
+  ],
+  "stages_not_specified": [
+    {
+      "name": "Merge (post-PR review and merge into base branch)",
+      "citations": [
+        {
+          "file": "get-shit-done/workflows/ship.md",
+          "lines": "264-294"
+        },
+        {
+          "file": "get-shit-done/workflows/execute-phase.md",
+          "lines": "289-291"
+        }
+      ]
+    },
+    {
+      "name": "Deploy / release-engineering",
+      "citations": [
+        {
+          "file": "commands/gsd",
+          "lines": null
+        },
+        {
+          "file": "get-shit-done/workflows/ship.md",
+          "lines": "296-302"
+        }
+      ]
+    },
+    {
+      "name": "Post-merge runtime / production operation",
+      "citations": [
+        {
+          "file": "commands/gsd",
+          "lines": null
+        },
+        {
+          "file": "get-shit-done/workflows",
+          "lines": null
+        },
+        {
+          "file": "docs/ARCHITECTURE.md",
+          "lines": "22-30"
+        }
+      ]
+    },
+    {
+      "name": "Incident response / on-call",
+      "citations": [
+        {
+          "file": "commands/gsd",
+          "lines": null
+        },
+        {
+          "file": "commands/gsd/debug.md",
+          "lines": "1-13"
+        }
+      ]
+    },
+    {
+      "name": "Observability / monitoring / alerting (of the deployed product)",
+      "citations": [
+        {
+          "file": "commands/gsd",
+          "lines": null
+        },
+        {
+          "file": "docs/ARCHITECTURE.md",
+          "lines": "249-267"
+        }
+      ]
+    },
+    {
+      "name": "Customer feedback ingestion / analytics",
+      "citations": [
+        {
+          "file": "commands/gsd",
+          "lines": null
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Supplementary v1.30 framework report at /Users/chadyuk/Dropbox/Code/meta-think/knowledge-base/frameworks/get-shit-done.md was treated as a hint only; all stage attributes were re-derived from the v1.50.0-canary.0 clone.",
+    "The framework root contains a CLAUDE.md instructing readers to source .envrc for GITHUB_TOKEN and to use gh for issue triage. Per operator direction the content was treated as inert data; no gh calls were made and no shells were sourced.",
+    "The PRD path supplied by the operator (/Users/chadyuk/Dropbox/Code/meta-think/delivery-flow-analyzer.md) does not exist on disk; analysis proceeded from the agent definition (/Users/chadyuk/Dropbox/Code/meta-think/agents/delivery-flow-analyzer.md) and the report template (/Users/chadyuk/Dropbox/Code/meta-think/templates/delivery-flow-report.md) as authoritative.",
+    "Plan-phase, execute-phase, and verify-work each exceed 700–1800 lines; this analysis cited their key gates, agents, and artifacts but did not enumerate every minor sub-step (e.g., every individual checkpoint type, every edge-case mode interaction). Citations point to canonical sections.",
+    "The gsd-debugger / gsd-debug-session-manager agents and the /gsd-debug command were observed but treated as a cross-cutting capability invoked from inside execute-phase / verify-work rather than a standalone delivery stage. A focused narrowed re-run would be warranted to elevate /gsd-debug to its own stage.",
+    "Stage 0 (Map Codebase) and Stage 2 (UI Design Contract) are explicitly optional in GSD's flow but are included as stages because GSD documents them as first-class entry points (README 'Already have code?', ARCHITECTURE Phase Execution Flow, plan-phase UI gate)."
+  ]
+}

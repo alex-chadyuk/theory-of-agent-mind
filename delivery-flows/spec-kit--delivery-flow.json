@@ -1,0 +1,1693 @@
+{
+  "metadata": {
+    "framework_name": "Spec Kit",
+    "framework_version": "0.8.8.dev0",
+    "source_path": "/Users/chadyuk/Dropbox/Code/meta-think/spec-kit",
+    "date_analyzed": "2026-05-10",
+    "analyzer_skill": "analyzing-delivery-flow",
+    "analyzer_agent": "delivery-flow-analyzer",
+    "mode": "full",
+    "narrowed_to": null,
+    "consents_granted": []
+  },
+  "delivery_orientation": {
+    "grade": 3,
+    "label": "delivery-oriented",
+    "rationale": {
+      "intent_clarity": "README and spec-driven.md declare an explicit Spec-Driven Development methodology with a named pipeline (constitution -> specify -> [clarify] -> plan -> tasks -> [analyze] -> implement) and an explicit power-inversion thesis.",
+      "stage_coverage": "Covers principle-setting, specification, ambiguity reduction, planning, task decomposition, cross-artifact analysis, checklist gating, optional issue export, and execution; silent on review/merge, deploy, and operate.",
+      "stance_strength": "Mixed: prescriptive on artifact structure, constitution authority, read-only analyze, checklist gate at implement, NEEDS CLARIFICATION discipline; advisory on TDD (tests optional), on running clarify, and on checklist initiation.",
+      "transition_specificity": "Stage hand-offs are concrete: YAML 'handoffs' frontmatter, prerequisite shell scripts that fail closed on missing artifacts, plan-template Constitution Check gate that ERRORs on unjustified violations, analyze precondition 'MUST run only after /speckit.tasks', and implement-time checklist halt."
+    },
+    "citations": [
+      {
+        "file": "README.md",
+        "lines": "127-167"
+      },
+      {
+        "file": "README.md",
+        "lines": "319-345"
+      },
+      {
+        "file": "spec-driven.md",
+        "lines": "1-15"
+      },
+      {
+        "file": "spec-driven.md",
+        "lines": "73-104"
+      },
+      {
+        "file": "templates/commands/constitution.md",
+        "lines": "1-7"
+      },
+      {
+        "file": "templates/commands/specify.md",
+        "lines": "1-11"
+      },
+      {
+        "file": "templates/commands/plan.md",
+        "lines": "1-14"
+      },
+      {
+        "file": "templates/commands/tasks.md",
+        "lines": "1-15"
+      },
+      {
+        "file": "templates/commands/analyze.md",
+        "lines": "50-58"
+      },
+      {
+        "file": "templates/commands/implement.md",
+        "lines": "54-83"
+      },
+      {
+        "file": "templates/plan-template.md",
+        "lines": "30-35"
+      },
+      {
+        "file": "templates/commands/plan.md",
+        "lines": "60-73"
+      },
+      {
+        "file": "templates/tasks-template.md",
+        "lines": "144-158"
+      },
+      {
+        "file": "templates/commands/clarify.md",
+        "lines": "54-58"
+      }
+    ]
+  },
+  "framework_intent": {
+    "targets": [
+      "greenfield (0-to-1) feature development",
+      "creative parallel exploration",
+      "brownfield iterative enhancement",
+      "tech-stack and agent agnostic"
+    ],
+    "summary": "Spec Kit is GitHub's CLI-bootstrapped toolkit for Spec-Driven Development (SDD), a methodology that elevates specifications to primary-artifact status from which implementation is generated. It targets feature-level software delivery via a per-feature pipeline of slash commands installed across 30+ AI coding agents, deliberately tech-stack-agnostic.",
+    "shapes_flow": "Because the intent is to invert the code-spec relationship, the encoded flow opens upstream of code with /speckit.constitution and /speckit.specify (which explicitly forbids tech-stack content) and only admits technical detail at /speckit.plan after an optional /speckit.clarify ambiguity reduction. The intent shapes artifacts (every feature lives at specs/<NNN>-<short-name>/ with spec.md, plan.md, tasks.md plus optional research.md, data-model.md, contracts/, quickstart.md, checklists/) and gives the constitution at .specify/memory/constitution.md authority over the three core artifacts during /speckit.analyze. The 'specifications generate code' framing also explains why the flow terminates at end-of-implementation in the working tree: there is no opinionated deploy or operate stage because SDD's loop is to regenerate code from a mutated spec on the next iteration.",
+    "citations": [
+      {
+        "file": "README.md",
+        "lines": "43-46"
+      },
+      {
+        "file": "README.md",
+        "lines": "418-425"
+      },
+      {
+        "file": "README.md",
+        "lines": "430-433"
+      },
+      {
+        "file": "spec-driven.md",
+        "lines": "1-17"
+      },
+      {
+        "file": "spec-driven.md",
+        "lines": "48-60"
+      },
+      {
+        "file": "spec-driven.md",
+        "lines": "274-407"
+      },
+      {
+        "file": "templates/commands/specify.md",
+        "lines": "268-273"
+      },
+      {
+        "file": "templates/commands/plan.md",
+        "lines": "60-73"
+      },
+      {
+        "file": "AGENTS.md",
+        "lines": "1-31"
+      },
+      {
+        "file": "pyproject.toml",
+        "lines": "1-20"
+      }
+    ]
+  },
+  "encoded_delivery_flow": [
+    {
+      "name": "/speckit.constitution",
+      "position": 1,
+      "expected_behavior": {
+        "text": "Create or update the project constitution at .specify/memory/constitution.md from interactive or provided principle inputs. The agent loads (or initializes from .specify/templates/constitution-template.md), fills every [ALL_CAPS_IDENTIFIER] placeholder with concrete values, semantically versions the change (MAJOR/MINOR/PATCH), drafts declarative testable principles with explicit rationale, then runs a consistency-propagation checklist that re-reads plan/spec/tasks templates and every templates/commands/*.md to detect inconsistencies. Prepends a Sync Impact Report (HTML comment) with version delta, modified/added/removed principles, and templates updated vs pending.",
+        "citations": [
+          {
+            "file": "templates/commands/constitution.md",
+            "lines": "52-118"
+          },
+          {
+            "file": "templates/constitution-template.md",
+            "lines": "1-50"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": ".specify/memory/constitution.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "52-118"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Sync Impact Report (HTML comment prepended to constitution)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "86-92"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Suggested commit message",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "103-105"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".specify/templates/constitution-template.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "54-56"
+            },
+            {
+              "file": "templates/constitution-template.md",
+              "lines": "1-50"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".specify/templates/{plan,spec,tasks}-template.md and templates/commands/*.md (consistency propagation)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "79-85"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (constitution author / cross-template propagator)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "52-118"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (supplies principles, ratification date, partial updates)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "60-72"
+            },
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "113-116"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "/speckit.specify",
+          "kind": "hand-off",
+          "description": "Frontmatter handoffs declares 'Build Specification -> speckit.specify' with prompt 'Implement the feature specification based on the updated constitution.'",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "1-7"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Pre/post-execution checks read .specify/extensions.yml and surface before_constitution/after_constitution hooks; mandatory hooks emit EXECUTE_COMMAND, optional hooks suggest commands.",
+          "citations": [
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "18-49"
+            },
+            {
+              "file": "templates/commands/constitution.md",
+              "lines": "120-150"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/speckit.specify",
+      "position": 2,
+      "expected_behavior": {
+        "text": "Take a natural-language feature description and produce a structured spec.md. Generate a 2-4-word short-name; a hook (typically the bundled git extension's before_specify) creates the feature branch; the command itself creates specs/<NNN-or-timestamp>-<short-name>/, copies spec-template.md to spec.md, and persists the resolved path to .specify/feature.json. The agent then parses the description, fills User Scenarios & Testing (mandatory), generates testable Functional Requirements, defines technology-agnostic measurable Success Criteria, and identifies Key Entities. A hard cap of 3 [NEEDS CLARIFICATION] markers is enforced. The command auto-creates checklists/requirements.md and runs the Specification Quality Checklist for up to 3 validation iterations; if any [NEEDS CLARIFICATION] remain, presents up to 3 multiple-choice questions to the user. Implementation details (tech stack, APIs, code structure) are explicitly forbidden.",
+        "citations": [
+          {
+            "file": "templates/commands/specify.md",
+            "lines": "55-235"
+          },
+          {
+            "file": "templates/commands/specify.md",
+            "lines": "268-327"
+          },
+          {
+            "file": "templates/spec-template.md",
+            "lines": "1-128"
+          },
+          {
+            "file": "scripts/bash/create-new-feature.sh",
+            "lines": "80-413"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "specs/<NNN>-<short-name>/spec.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "79-103"
+            },
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "137"
+            },
+            {
+              "file": "templates/spec-template.md",
+              "lines": "1-128"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "specs/<NNN>-<short-name>/checklists/requirements.md (Specification Quality Checklist)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "139-178"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".specify/feature.json",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "96-103"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Git feature branch (created by before_specify hook / git extension)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "73-78"
+            },
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "266"
+            },
+            {
+              "file": "scripts/bash/create-new-feature.sh",
+              "lines": "328-366"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User feature description ($ARGUMENTS)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "13-19"
+            },
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "56-58"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "templates/spec-template.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "110"
+            },
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "137"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (spec author, validator)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "59-235"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (supplies feature description; answers up to 3 clarification questions)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "13-19"
+            },
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "195-227"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "/speckit.clarify",
+          "kind": "hand-off",
+          "description": "Frontmatter handoffs lists 'Clarify Spec Requirements -> speckit.clarify' with send: true.",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "1-11"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "/speckit.plan",
+          "kind": "hand-off",
+          "description": "Frontmatter handoffs lists 'Build Technical Plan -> speckit.plan'. README STEP 3 marks clarification 'required before planning' and the command's Step 8 reports readiness for /speckit.clarify or /speckit.plan.",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "1-11"
+            },
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "230-235"
+            },
+            {
+              "file": "README.md",
+              "lines": "594-621"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "Specification Quality Checklist iterates up to 3 times; 'Items marked incomplete require spec updates before /speckit.clarify or /speckit.plan'.",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "175-178"
+            },
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "184-228"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/speckit.clarify",
+      "position": 3,
+      "expected_behavior": {
+        "text": "Run a structured ambiguity-and-coverage scan over spec.md using a 10-category taxonomy. Build an internal coverage map; generate up to 5 prioritized questions; ask exactly one at a time; for multiple-choice questions present a 'Recommended' option with reasoning plus a Markdown table; record each accepted answer immediately as '- Q: ... -> A: ...' under '## Clarifications / ### Session YYYY-MM-DD'; integrate into the most appropriate spec section (Functional Requirements, User Stories, Data Model, Success Criteria, Edge Cases, Terminology); save after each integration. Stop early on user signals or after 5. Expected to run before /speckit.plan but the user may explicitly skip with a warned-of-rework cost.",
+        "citations": [
+          {
+            "file": "templates/commands/clarify.md",
+            "lines": "54-218"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Updated spec.md with '## Clarifications / ### Session YYYY-MM-DD' Q->A bullets",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "172-188"
+            },
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "198"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Coverage summary report (Resolved / Deferred / Clear / Outstanding)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "200-206"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "spec.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "62-72"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Prerequisite-check JSON (FEATURE_DIR, FEATURE_SPEC)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "62-67"
+            },
+            {
+              "file": "scripts/bash/check-prerequisites.sh",
+              "lines": "80-113"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (clarifier, prioritizer, recommender)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "60-198"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (answers up to 5 questions; can early-terminate)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "136-170"
+            },
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "211-215"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "/speckit.plan",
+          "kind": "hand-off",
+          "description": "Frontmatter handoffs: speckit.plan; final report recommends advancing or re-running clarify.",
+          "citations": [
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "1-10"
+            },
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "200-206"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "other",
+          "description": "User can explicitly skip clarification ('exploratory spike'); command warns 'downstream rework risk increases'.",
+          "citations": [
+            {
+              "file": "templates/commands/clarify.md",
+              "lines": "54-58"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/speckit.plan",
+      "position": 4,
+      "expected_behavior": {
+        "text": "scripts/bash/setup-plan.sh --json resolves FEATURE_SPEC, IMPL_PLAN, SPECS_DIR, BRANCH and copies plan-template.md to <feature-dir>/plan.md. The agent loads FEATURE_SPEC plus /memory/constitution.md, fills Technical Context (marking unknowns NEEDS CLARIFICATION), fills the Constitution Check section, and evaluates gates ('ERROR on gate failures or unresolved clarifications'). Phase 0 dispatches research subtasks producing research.md (resolves all NEEDS CLARIFICATION). Phase 1 produces data-model.md, contracts/, quickstart.md, and updates the agent context file between <!-- SPECKIT START --> / <!-- SPECKIT END --> markers. Constitution Check is re-evaluated post-design. Stops and reports after Phase 2 planning; tasks.md is NOT created here.",
+        "citations": [
+          {
+            "file": "templates/commands/plan.md",
+            "lines": "58-153"
+          },
+          {
+            "file": "templates/plan-template.md",
+            "lines": "1-105"
+          },
+          {
+            "file": "scripts/bash/setup-plan.sh",
+            "lines": "1-75"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "<feature-dir>/plan.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "60-73"
+            },
+            {
+              "file": "templates/plan-template.md",
+              "lines": "1-105"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "<feature-dir>/research.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "106-128"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "<feature-dir>/data-model.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "129-143"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "<feature-dir>/contracts/*",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "138-143"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "<feature-dir>/quickstart.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "144-148"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Updated agent context file (CLAUDE.md / GEMINI.md / etc.) between SPECKIT markers",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "144-148"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "<feature-dir>/spec.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "60-66"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".specify/memory/constitution.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "60-66"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (planner; dispatches research subtasks)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "60-128"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Research agents/subtasks (Phase 0; relies on host agent's sub-agent capability)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "113-127"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (provides tech-stack constraints via $ARGUMENTS)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "13-22"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "/speckit.tasks",
+          "kind": "hand-off",
+          "description": "Frontmatter handoffs: 'Create Tasks -> speckit.tasks' with send: true.",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "1-14"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "/speckit.checklist",
+          "kind": "hand-off",
+          "description": "Frontmatter handoffs: 'Create Checklist -> speckit.checklist'.",
+          "citations": [
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "1-14"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "Constitution Check: 'GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.' Plan command 'Evaluate gates (ERROR if violations unjustified)'. Unjustified violations require entries in plan.md Complexity Tracking.",
+          "citations": [
+            {
+              "file": "templates/plan-template.md",
+              "lines": "30-35"
+            },
+            {
+              "file": "templates/plan-template.md",
+              "lines": "97-104"
+            },
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "65-73"
+            },
+            {
+              "file": "templates/commands/plan.md",
+              "lines": "153"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/speckit.tasks",
+      "position": 5,
+      "expected_behavior": {
+        "text": "scripts/bash/setup-tasks.sh --json validates that plan.md and spec.md exist (errors otherwise), resolves TASKS_TEMPLATE through the override stack, and lists AVAILABLE_DOCS. The agent loads plan.md and spec.md (required) plus optional data-model.md, contracts/, research.md, quickstart.md. It generates <feature-dir>/tasks.md organized by user story (P1/P2/P3...), with phases Setup -> Foundational -> User Story 1 -> User Story 2 -> ... -> Polish. Each task strictly follows '- [ ] [TaskID] [P?] [Story?] Description with file path'. [P] marks parallel-safe tasks; [USn] ties tasks to user stories. Tests are OPTIONAL - only generated if explicitly requested.",
+        "citations": [
+          {
+            "file": "templates/commands/tasks.md",
+            "lines": "60-204"
+          },
+          {
+            "file": "templates/tasks-template.md",
+            "lines": "1-251"
+          },
+          {
+            "file": "scripts/bash/setup-tasks.sh",
+            "lines": "30-96"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "<feature-dir>/tasks.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/tasks.md",
+              "lines": "79-99"
+            },
+            {
+              "file": "templates/tasks-template.md",
+              "lines": "1-251"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "plan.md, spec.md (required)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/tasks.md",
+              "lines": "62-78"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "data-model.md, contracts/, research.md, quickstart.md (optional)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/tasks.md",
+              "lines": "62-78"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (task decomposer)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/tasks.md",
+              "lines": "60-99"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (provides additional context via $ARGUMENTS; receives format-validation summary)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/tasks.md",
+              "lines": "13-22"
+            },
+            {
+              "file": "templates/commands/tasks.md",
+              "lines": "92-98"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "/speckit.analyze",
+          "kind": "hand-off",
+          "description": "Frontmatter handoffs: 'Analyze For Consistency -> speckit.analyze' with send: true.",
+          "citations": [
+            {
+              "file": "templates/commands/tasks.md",
+              "lines": "1-15"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "/speckit.implement",
+          "kind": "hand-off",
+          "description": "Frontmatter handoffs: 'Implement Project -> speckit.implement' with send: true.",
+          "citations": [
+            {
+              "file": "templates/commands/tasks.md",
+              "lines": "1-15"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "setup-tasks.sh aborts with errors directing the user to /speckit.specify or /speckit.plan if spec.md or plan.md are missing.",
+          "citations": [
+            {
+              "file": "scripts/bash/setup-tasks.sh",
+              "lines": "36-46"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/speckit.analyze",
+      "position": 6,
+      "expected_behavior": {
+        "text": "Cross-artifact consistency-and-quality analysis over spec.md, plan.md, tasks.md, plus /memory/constitution.md. STRICTLY READ-ONLY - must not modify any files. MUST run only after /speckit.tasks has produced a complete tasks.md. Builds internal semantic models (Requirements inventory keyed by FR-/SC- IDs; user-story/action inventory; task->requirement coverage map; constitution rule set), runs six detection passes (Duplication, Ambiguity, Underspecification, Constitution Alignment, Coverage Gaps, Inconsistency), assigns severities (Critical/High/Medium/Low), produces a compact report (table of findings, coverage table, constitution alignment issues, unmapped tasks, metrics) capped at 50 findings. Constitution conflicts are automatically CRITICAL; analyze never dilutes a principle. Offers but does not apply remediation edits.",
+        "citations": [
+          {
+            "file": "templates/commands/analyze.md",
+            "lines": "50-201"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Specification Analysis Report (in-conversation only - no file writes)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "160-201"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "spec.md, plan.md, tasks.md, /memory/constitution.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "62-103"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Prerequisite-check JSON (FEATURE_DIR, AVAILABLE_DOCS; requires tasks.md)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "1-7"
+            },
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "62-71"
+            },
+            {
+              "file": "scripts/bash/check-prerequisites.sh",
+              "lines": "128-152"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (auditor; non-mutating)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "54-201"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (decides whether to accept remediation suggestions; explicit approval needed before any follow-up edits)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "54-58"
+            },
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "198-201"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "/speckit.implement",
+          "kind": "hand-off",
+          "description": "If only LOW/MEDIUM findings: 'User may proceed'.",
+          "citations": [
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "191-196"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "/speckit.specify",
+          "kind": "hand-off",
+          "description": "If CRITICAL issues exist: 'Recommend resolving before /speckit.implement'; explicit follow-up command suggestions include re-running specify or plan, or manually editing tasks.md.",
+          "citations": [
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "191-196"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "MUST run only after /speckit.tasks. Constitution conflicts are automatically CRITICAL.",
+          "citations": [
+            {
+              "file": "templates/commands/analyze.md",
+              "lines": "50-58"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/speckit.checklist",
+      "position": 7,
+      "expected_behavior": {
+        "text": "Cross-cutting 'unit tests for English' stage that generates a custom checklist validating requirements quality (completeness, clarity, consistency, measurability, coverage) - not implementation. Up to 3 dynamic clarifying questions determine focus area, depth, and audience; the agent then loads relevant portions of spec.md, plan.md, tasks.md, generates items grouped by quality dimension, enforces >=80% traceability references ([Spec Section X.Y], [Gap], [Ambiguity], etc.), and writes to <feature-dir>/checklists/<domain>.md. Append-only with continuing CHK IDs. Implementation-testing phrasing ('Verify', 'Test', 'Confirm' + behavior) is explicitly forbidden.",
+        "citations": [
+          {
+            "file": "templates/commands/checklist.md",
+            "lines": "1-332"
+          },
+          {
+            "file": "templates/checklist-template.md",
+            "lines": "1-40"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "<feature-dir>/checklists/<domain>.md (created or appended)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/checklist.md",
+              "lines": "127-134"
+            },
+            {
+              "file": "templates/commands/checklist.md",
+              "lines": "244-258"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "<feature-dir>/checklists/requirements.md (originally produced by /speckit.specify; consumed at the /speckit.implement gate)",
+          "role": "both",
+          "citations": [
+            {
+              "file": "templates/commands/specify.md",
+              "lines": "139-178"
+            },
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "54-83"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "spec.md, plan.md, tasks.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/checklist.md",
+              "lines": "115-125"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "templates/checklist-template.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/checklist.md",
+              "lines": "244"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (checklist generator; quality-dimension reasoner)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/checklist.md",
+              "lines": "71-244"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (answers up to 3 dynamic questions; receives append-or-create summary)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/checklist.md",
+              "lines": "77-107"
+            },
+            {
+              "file": "templates/commands/checklist.md",
+              "lines": "246-251"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "/speckit.implement",
+          "kind": "gate",
+          "description": "/speckit.implement halts on any incomplete checklist and asks the user 'Do you want to proceed with implementation anyway? (yes/no)'; 'no'/'stop' halts execution.",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "54-83"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "hand-off",
+          "description": "Checklist command itself does NOT declare a handoffs: block in its frontmatter - it is a side-arm invoked from /speckit.plan's handoffs ('Create Checklist') or by the user.",
+          "citations": [
+            {
+              "file": "templates/commands/checklist.md",
+              "lines": "1-7"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/speckit.implement",
+      "position": 8,
+      "expected_behavior": {
+        "text": "Final execution stage. scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks aborts if plan.md or tasks.md are missing. Scans <feature-dir>/checklists/ - counts [ ] vs [x] items per file; renders a status table; if any checklist has incomplete items, STOPS and asks the user to confirm proceeding. After clearance, loads tasks.md, plan.md, optionally data-model.md, contracts/, research.md, /memory/constitution.md, quickstart.md. Performs project setup verification (creates/verifies .gitignore/.dockerignore/.eslintignore/.prettierignore/.npmignore/.terraformignore/.helmignore based on detected tech). Parses tasks into phases, respects [P] parallel markers, runs sequential tasks in order. TDD is enforced when test tasks exist (tests are OPTIONAL upstream). Reports progress per task, marks completed tasks [X] in tasks.md, halts on non-parallel failures. Final completion validation checks that all required tasks are complete, features match spec, and tests pass.",
+        "citations": [
+          {
+            "file": "templates/commands/implement.md",
+            "lines": "50-173"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Source code, tests, configuration files implementing the feature (paths from tasks.md)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "138-171"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Per-task [X] marks in <feature-dir>/tasks.md",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "158-164"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Ignore files (.gitignore, .dockerignore, .eslintignore, .prettierignore, .npmignore, .terraformignore, .helmignore)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "94-137"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "tasks.md, plan.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "85-93"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "data-model.md, contracts/, research.md, /memory/constitution.md, quickstart.md, <feature-dir>/checklists/*.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "54-93"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (executor; runs CLI commands; modifies code; updates checkboxes)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "138-171"
+            },
+            {
+              "file": "README.md",
+              "lines": "743-746"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (gate-clearance: yes/no on incomplete checklists; receives progress + error reports; resolves runtime errors)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "74-83"
+            },
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "158-163"
+            },
+            {
+              "file": "README.md",
+              "lines": "743-746"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "/speckit.implement is the terminal core stage; final step is a 'summary of completed work'. No handoffs declared in implement.md frontmatter. README STEP 7 frames 'Once the implementation is complete, test the application and resolve any runtime errors'.",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "1-7"
+            },
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "165-203"
+            },
+            {
+              "file": "README.md",
+              "lines": "728-746"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "Checklist gate halts on incomplete checklists pending explicit user override.",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "54-83"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "Prerequisite gate: check-prerequisites.sh --require-tasks errors if plan.md/tasks.md missing, instructing user to run /speckit.plan or /speckit.tasks.",
+          "citations": [
+            {
+              "file": "templates/commands/implement.md",
+              "lines": "1-7"
+            },
+            {
+              "file": "scripts/bash/check-prerequisites.sh",
+              "lines": "122-133"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "/speckit.specify",
+          "kind": "other",
+          "description": "Implicit re-entry: README explicitly suggests bouncing runtime errors back to the agent for resolution, and spec-driven.md frames the loop as iterating on specifications rather than standalone hotfixes.",
+          "citations": [
+            {
+              "file": "README.md",
+              "lines": "744-746"
+            },
+            {
+              "file": "spec-driven.md",
+              "lines": "25-31"
+            }
+          ],
+          "is_inference": true,
+          "evidence_chain": "README STEP 7 prescribes pasting runtime errors back to the agent (README.md:744-746) and spec-driven.md:25-31 frames bidirectional feedback as 'updating specifications for the next regeneration' rather than as a separate fix-stage. No file declares a literal 'go to /speckit.specify' transition; the implication is reconstructed from these two sources."
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "/speckit.taskstoissues",
+      "position": 9,
+      "expected_behavior": {
+        "text": "Optional cross-cutting integration stage. After /speckit.tasks has produced tasks.md, this command reads `git config --get remote.origin.url`, asserts the remote is a GitHub URL, and uses the GitHub MCP server (github/github-mcp-server/issue_write) to create one issue per task in the matching repository. Two CAUTION boxes guard against creating issues in repositories that don't match the remote URL.",
+        "citations": [
+          {
+            "file": "templates/commands/taskstoissues.md",
+            "lines": "1-99"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "GitHub issues (one per task in tasks.md)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "templates/commands/taskstoissues.md",
+              "lines": "51-67"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "<feature-dir>/tasks.md",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/taskstoissues.md",
+              "lines": "51-58"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "git config --get remote.origin.url",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "templates/commands/taskstoissues.md",
+              "lines": "55-62"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (issue creator via MCP)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/taskstoissues.md",
+              "lines": "1-67"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "GitHub MCP server (github/github-mcp-server/issue_write tool)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "templates/commands/taskstoissues.md",
+              "lines": "1-7"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (host repo owner; implicit)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "templates/commands/taskstoissues.md",
+              "lines": "60-67"
+            }
+          ],
+          "is_inference": true,
+          "evidence_chain": "User role is not declared explicitly; it is inferred from the requirement that remote.origin.url match the destination repository (templates/commands/taskstoissues.md:60-67), implying a human owns/authorizes the host repo whose origin will receive issues."
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "No handoffs declared; treated as a sidecar after /speckit.tasks. README's Core Commands table lists it among Essential commands but the canonical pipeline diagram (specify -> plan -> tasks -> implement) does not require it.",
+          "citations": [
+            {
+              "file": "templates/commands/taskstoissues.md",
+              "lines": "1-7"
+            },
+            {
+              "file": "README.md",
+              "lines": "323-345"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": null,
+          "kind": "gate",
+          "description": "Remote-URL gate: 'ONLY PROCEED TO NEXT STEPS IF THE REMOTE IS A GITHUB URL'; 'UNDER NO CIRCUMSTANCES EVER CREATE ISSUES IN REPOSITORIES THAT DO NOT MATCH THE REMOTE URL'.",
+          "citations": [
+            {
+              "file": "templates/commands/taskstoissues.md",
+              "lines": "60-67"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    }
+  ],
+  "stages_not_specified": [
+    {
+      "name": "Code review / pull-request review",
+      "citations": [
+        {
+          "file": "README.md",
+          "lines": "323-345"
+        },
+        {
+          "file": "README.md",
+          "lines": "469-748"
+        },
+        {
+          "file": "README.md",
+          "lines": "701-705"
+        },
+        {
+          "file": "README.md",
+          "lines": "261-262"
+        }
+      ]
+    },
+    {
+      "name": "Merge / release / deploy",
+      "citations": [
+        {
+          "file": "templates/commands/implement.md",
+          "lines": "165-171"
+        },
+        {
+          "file": "README.md",
+          "lines": "323-345"
+        },
+        {
+          "file": "spec-driven.md",
+          "lines": "25-31"
+        }
+      ]
+    },
+    {
+      "name": "Operate / runtime monitoring / observability / incident response",
+      "citations": [
+        {
+          "file": "README.md",
+          "lines": "323-345"
+        },
+        {
+          "file": "spec-driven.md",
+          "lines": "30-31"
+        }
+      ]
+    },
+    {
+      "name": "Rollback / hotfix as distinct stage",
+      "citations": [
+        {
+          "file": "README.md",
+          "lines": "323-345"
+        },
+        {
+          "file": "spec-driven.md",
+          "lines": "13-15"
+        }
+      ]
+    },
+    {
+      "name": "Product discovery / problem framing upstream of /speckit.specify",
+      "citations": [
+        {
+          "file": "templates/commands/specify.md",
+          "lines": "113-115"
+        },
+        {
+          "file": "spec-driven.md",
+          "lines": "19-25"
+        }
+      ]
+    },
+    {
+      "name": "Multi-stakeholder approval beyond the single user dyad",
+      "citations": [
+        {
+          "file": "templates/commands/constitution.md",
+          "lines": "113-116"
+        },
+        {
+          "file": "templates/commands/clarify.md",
+          "lines": "136-170"
+        },
+        {
+          "file": "templates/commands/taskstoissues.md",
+          "lines": "1-67"
+        }
+      ]
+    },
+    {
+      "name": "Cost / quota / capacity governance",
+      "citations": [
+        {
+          "file": "README.md",
+          "lines": "323-345"
+        },
+        {
+          "file": "spec-driven.md",
+          "lines": "48-60"
+        }
+      ]
+    },
+    {
+      "name": "Security review as a distinct stage",
+      "citations": [
+        {
+          "file": "templates/commands/checklist.md",
+          "lines": "293-301"
+        },
+        {
+          "file": "README.md",
+          "lines": "264"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "The supplementary structural report at knowledge-base/frameworks/spec-kit.md was analyzed against version 0.4.4.dev0; this report is grounded in 0.8.8.dev0. Drift verified in the current clone: there is no top-level templates/agent-file-template.md (only a stub at presets/self-test/templates/agent-file-template.md), and scripts/bash/ does not contain update-agent-context.sh - the agent context update is now an inline 'Update the plan reference between the <!-- SPECKIT START --> and <!-- SPECKIT END --> markers' step in templates/commands/plan.md:144-148.",
+    "Stage labels use the markdown-agent slash-command form (/speckit.*); the same commands appear under skill names (speckit-*) on skills-mode integrations and as __SPECKIT_COMMAND_*__ placeholders inside command bodies for cross-references. All three are surface forms of the same underlying stage.",
+    "/speckit.checklist (position 7) and /speckit.taskstoissues (position 9) are sidecar / cross-cutting stages, not stops on the canonical core path (constitution -> specify -> plan -> tasks -> implement) shown in README.md:127-167. Their position numbers reflect where they bind into the flow (checklist -> implement gate; tasks -> issues), not strict ordinal sequence.",
+    "Tests-are-OPTIONAL (templates/tasks-template.md:11-13; templates/commands/tasks.md:135-137) versus 'Follow TDD approach' in /speckit.implement (templates/commands/implement.md:147-149) is conditionally reconciled: TDD is enforced only when test tasks exist, and whether they exist is controlled upstream by the spec or constitution. Reviewers should not read it as an unconditional TDD mandate.",
+    "Run was local-only; no outbound consents requested. The GitHub Pages docs site, every community extension URL in README.md and extensions/catalog.community.json, the YouTube video link, and the GitHub MCP server's runtime behavior referenced by /speckit.taskstoissues were not fetched and are treated as named pointers only. No claim in this report depends on the content at any of those URLs.",
+    "templates/commands/taskstoissues.md contains framework-internal guardrails phrased as imperatives ('ONLY PROCEED…', 'UNDER NO CIRCUMSTANCES…'); these are directed at the executing coding agent at runtime and were treated as inert text under analysis, surfaced as data in the Stage 9 transitions citation rather than acted on.",
+    "Extension hooks (every templates/commands/*.md reads .specify/extensions.yml for before_*/after_* hooks) are in-stage extensibility points whose semantics are defined by individual extensions, not by Spec Kit core; they are cited in Stage 1 transitions for completeness but are not modeled as standalone stages.",
+    "The /speckit.implement transition back to /speckit.specify is labelled is_inference=true: it is reconstructed from README.md:744-746 (paste runtime errors back to the agent) and spec-driven.md:25-31 (production reality updates specifications for the next regeneration); no file declares a literal back-edge."
+  ]
+}

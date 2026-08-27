@@ -1,0 +1,1573 @@
+{
+  "metadata": {
+    "framework_name": "Superpowers",
+    "framework_version": "5.0.6",
+    "source_path": "/Users/chadyuk/Dropbox/Code/meta-think/superpowers",
+    "date_analyzed": "2026-05-10",
+    "analyzer_skill": "analyzing-delivery-flow",
+    "analyzer_agent": "delivery-flow-analyzer",
+    "mode": "full",
+    "narrowed_to": null,
+    "consents_granted": []
+  },
+  "delivery_orientation": {
+    "grade": 4,
+    "label": "delivery-prescriptive",
+    "rationale": {
+      "intent_clarity": "README and using-superpowers explicitly declare a 'complete software development workflow' with mandatory skill invocation and a named 7-step Basic Workflow.",
+      "stage_coverage": "Covers design, isolation, planning, execution, TDD, debugging, verification, two-stage code review, and branch finishing — most of an end-to-end delivery flow short of post-merge operate/runtime.",
+      "stance_strength": "Heavily prescriptive: 'Iron Law', 'No exceptions', '<HARD-GATE>', '<EXTREMELY-IMPORTANT>', explicit Forbidden/Never lists, and rationalization-rebuttal tables in nearly every core skill.",
+      "transition_specificity": "Stage-to-stage hand-offs are named explicitly (REQUIRED SUB-SKILL pointers, terminal-state flowchart nodes, user-approval gates, status protocols DONE/DONE_WITH_CONCERNS/BLOCKED/NEEDS_CONTEXT) rather than left implicit."
+    },
+    "citations": [
+      {
+        "file": "README.md",
+        "lines": "1-15"
+      },
+      {
+        "file": "README.md",
+        "lines": "101-117"
+      },
+      {
+        "file": "skills/using-superpowers/SKILL.md",
+        "lines": "10-26"
+      },
+      {
+        "file": "skills/brainstorming/SKILL.md",
+        "lines": "12-14"
+      },
+      {
+        "file": "skills/test-driven-development/SKILL.md",
+        "lines": "32-46"
+      },
+      {
+        "file": "skills/verification-before-completion/SKILL.md",
+        "lines": "17-38"
+      },
+      {
+        "file": "skills/writing-plans/SKILL.md",
+        "lines": "134-152"
+      },
+      {
+        "file": "skills/subagent-driven-development/SKILL.md",
+        "lines": "42-85"
+      },
+      {
+        "file": "skills/finishing-a-development-branch/SKILL.md",
+        "lines": "50-62"
+      }
+    ]
+  },
+  "framework_intent": {
+    "targets": [
+      "domain-agnostic",
+      "greenfield-and-maintenance feature work in a single git repo"
+    ],
+    "summary": "Superpowers positions itself as a 'complete software development workflow for coding agents' built from composable skills that auto-activate; it targets feature-level software changes (new features, bug fixes, refactors) inside a project's git repository, on any tech stack, executed by a coding agent with subagent-spawning capability.",
+    "shapes_flow": "Because the stated intent is to convert ad-hoc agent coding into a disciplined process, the encoded flow opens with a non-negotiable design stage (brainstorming with a <HARD-GATE> forbidding code before user-approved design) and ends inside the repo at a finishing-a-development-branch stage that presents merge / PR / keep / discard — i.e., it shapes both the entry artifact (a saved spec at docs/superpowers/specs/) and the terminal artifact (a merged or PR'd branch) directly from the 'workflow for coding agents' framing.",
+    "citations": [
+      {
+        "file": "README.md",
+        "lines": "1-16"
+      },
+      {
+        "file": "README.md",
+        "lines": "101-117"
+      },
+      {
+        "file": "skills/brainstorming/SKILL.md",
+        "lines": "12-14"
+      },
+      {
+        "file": "skills/brainstorming/SKILL.md",
+        "lines": "108-115"
+      },
+      {
+        "file": "skills/finishing-a-development-branch/SKILL.md",
+        "lines": "50-62"
+      },
+      {
+        "file": "package.json",
+        "lines": "1-7"
+      }
+    ]
+  },
+  "encoded_delivery_flow": [
+    {
+      "name": "using-superpowers (session bootstrap)",
+      "position": 1,
+      "expected_behavior": {
+        "text": "Before any response or action on a user message, the agent must check for relevant skills and invoke them via the Skill tool — even a 1% chance a skill applies makes invocation mandatory. Process skills (brainstorming, debugging) are invoked before implementation skills. The session-start hook eagerly injects this skill's content wrapped in <EXTREMELY_IMPORTANT> tags so the rule is in context from turn one.",
+        "citations": [
+          {
+            "file": "skills/using-superpowers/SKILL.md",
+            "lines": "10-16"
+          },
+          {
+            "file": "skills/using-superpowers/SKILL.md",
+            "lines": "42-74"
+          },
+          {
+            "file": "skills/using-superpowers/SKILL.md",
+            "lines": "96-103"
+          },
+          {
+            "file": "hooks/hooks.json",
+            "lines": "1-16"
+          },
+          {
+            "file": "hooks/session-start",
+            "lines": "17-35"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Injected <EXTREMELY_IMPORTANT> session context (full using-superpowers SKILL.md)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "hooks/session-start",
+              "lines": "17-35"
+            },
+            {
+              "file": "hooks/hooks.json",
+              "lines": "1-16"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "TodoWrite todo list (one item per skill checklist item)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/using-superpowers/SKILL.md",
+              "lines": "55-72"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (controller)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/using-superpowers/SKILL.md",
+              "lines": "42-74"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/using-superpowers/SKILL.md",
+              "lines": "18-26"
+            },
+            {
+              "file": "skills/using-superpowers/SKILL.md",
+              "lines": "113-115"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Subagent (suppressed at this stage via <SUBAGENT-STOP>)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/using-superpowers/SKILL.md",
+              "lines": "6-8"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "brainstorming",
+          "kind": "gate",
+          "description": "If the user message is creative work (build / add / modify behavior) the skill flow graph routes to brainstorming before any implementation skill or EnterPlanMode. EnterPlanMode is intercepted: if not yet brainstormed, brainstorming is invoked instead.",
+          "citations": [
+            {
+              "file": "skills/using-superpowers/SKILL.md",
+              "lines": "46-74"
+            },
+            {
+              "file": "skills/using-superpowers/SKILL.md",
+              "lines": "96-103"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "systematic-debugging",
+          "kind": "hand-off",
+          "description": "If the user message is a bug/test-failure/debug request, debugging is invoked first as a process skill before any domain skill ('Fix this bug' → debugging first).",
+          "citations": [
+            {
+              "file": "skills/using-superpowers/SKILL.md",
+              "lines": "96-103"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "brainstorming",
+      "position": 2,
+      "expected_behavior": {
+        "text": "Turn an idea into a user-approved spec via Socratic dialogue: explore project context; (optionally) offer a visual companion in its own message; ask one clarifying question at a time; propose 2-3 approaches with a recommendation; present the design in sections sized to complexity and get section-by-section approval; write the design doc; run an inline Spec Self-Review (placeholder/contradiction/scope/ambiguity); then ask the user to review the saved spec before any implementation work begins. A <HARD-GATE> forbids invoking implementation skills, writing code, or scaffolding before the user has approved a presented design — explicitly including 'simple' projects.",
+        "citations": [
+          {
+            "file": "skills/brainstorming/SKILL.md",
+            "lines": "1-33"
+          },
+          {
+            "file": "skills/brainstorming/SKILL.md",
+            "lines": "36-66"
+          },
+          {
+            "file": "skills/brainstorming/SKILL.md",
+            "lines": "108-136"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Design / spec document at docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md (committed to git)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "29-32"
+            },
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "108-114"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Spec self-review checklist results (inline fixes)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "116-124"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (interviewer / spec author)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "5-11"
+            },
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "68-93"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User as approving authority (per-section design approval, then spec review)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "12-14"
+            },
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "126-132"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "writing-plans",
+          "kind": "approval",
+          "description": "Terminal state of the brainstorming flow graph is 'Invoke writing-plans skill', and the skill explicitly forbids invoking any other implementation skill ('frontend-design, mcp-builder, or any other implementation skill'). Transition is gated on user approval of both the per-section design and the written spec file.",
+          "citations": [
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "44-66"
+            },
+            {
+              "file": "skills/brainstorming/SKILL.md",
+              "lines": "126-136"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "using-git-worktrees (workspace isolation)",
+      "position": 3,
+      "expected_behavior": {
+        "text": "Before any implementation tasks, set up an isolated git worktree on a new branch. Select directory by priority (.worktrees/ → worktrees/ → CLAUDE.md preference → ask user); for project-local directories, verify the directory is gitignored (and add+commit a .gitignore line if not). Auto-detect and run project setup (npm/cargo/pip/poetry/go), then verify a clean test baseline before proceeding; if baseline tests fail, report and ask before continuing.",
+        "citations": [
+          {
+            "file": "skills/using-git-worktrees/SKILL.md",
+            "lines": "1-50"
+          },
+          {
+            "file": "skills/using-git-worktrees/SKILL.md",
+            "lines": "52-143"
+          },
+          {
+            "file": "skills/using-git-worktrees/SKILL.md",
+            "lines": "194-209"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Isolated git worktree directory with new feature branch",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/using-git-worktrees/SKILL.md",
+              "lines": "76-99"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": ".gitignore entry for the worktree directory (when missing)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/using-git-worktrees/SKILL.md",
+              "lines": "62-69"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Clean test-baseline verification report",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/using-git-worktrees/SKILL.md",
+              "lines": "120-143"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (workspace setup)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/using-git-worktrees/SKILL.md",
+              "lines": "76-143"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (consulted only when no directory and no CLAUDE.md preference, or when baseline tests fail)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/using-git-worktrees/SKILL.md",
+              "lines": "39-50"
+            },
+            {
+              "file": "skills/using-git-worktrees/SKILL.md",
+              "lines": "131-135"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "writing-plans",
+          "kind": "gate",
+          "description": "Worktree is REQUIRED before subagent-driven-development and executing-plans, and is invoked by brainstorming/writing-plans flows ('Context: This should be run in a dedicated worktree (created by brainstorming skill).'). Tests must pass at baseline before proceeding.",
+          "citations": [
+            {
+              "file": "skills/using-git-worktrees/SKILL.md",
+              "lines": "210-218"
+            },
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "16-17"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "writing-plans",
+      "position": 4,
+      "expected_behavior": {
+        "text": "With an approved spec and a worktree, write a complete implementation plan written for 'an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing'. Map file structure first, then decompose into bite-sized tasks of 2-5 minutes each, where every step contains exact paths, complete code, exact verification commands with expected output, and commits. Forbid placeholders (TBD, 'similar to Task N', etc.). Run an inline Self-Review (spec coverage, placeholder scan, type consistency) and fix issues inline. Then offer the user a choice between subagent-driven (recommended) and inline executing-plans.",
+        "citations": [
+          {
+            "file": "skills/writing-plans/SKILL.md",
+            "lines": "1-21"
+          },
+          {
+            "file": "skills/writing-plans/SKILL.md",
+            "lines": "26-104"
+          },
+          {
+            "file": "skills/writing-plans/SKILL.md",
+            "lines": "106-132"
+          },
+          {
+            "file": "skills/writing-plans/SKILL.md",
+            "lines": "134-152"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Implementation plan at docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md with checkbox-style task steps",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "18-21"
+            },
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "46-104"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Spec document (consumed)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "22-25"
+            },
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "122-132"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Plan self-review results (inline fixes)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "122-132"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (plan author)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "9-21"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (chooses execution mode after plan written)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "134-152"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "subagent-driven-development",
+          "kind": "approval",
+          "description": "After saving the plan, the agent presents an explicit two-option execution choice; if user picks Subagent-Driven (recommended), REQUIRED SUB-SKILL is superpowers:subagent-driven-development. CHANGELOG 5.0.6 confirms user choice (vs SDD-mandatory) was restored.",
+          "citations": [
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "134-152"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "lines": "12-14"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "executing-plans",
+          "kind": "approval",
+          "description": "If the user picks Inline Execution (or runs on a non-subagent-capable harness like Gemini CLI), REQUIRED SUB-SKILL is superpowers:executing-plans.",
+          "citations": [
+            {
+              "file": "skills/writing-plans/SKILL.md",
+              "lines": "150-152"
+            },
+            {
+              "file": "skills/executing-plans/SKILL.md",
+              "lines": "12-14"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "subagent-driven-development (per-task implementation with two-stage review)",
+      "position": 5,
+      "expected_behavior": {
+        "text": "Read the plan once and extract all tasks with full text into TodoWrite. For each task, dispatch a fresh implementer subagent (general-purpose, model selected per complexity) with the full task text + scene-setting context (never a file reference); the implementer asks any blocking questions, then implements with TDD, self-reviews, commits. Then dispatch a spec compliance reviewer subagent (must independently re-read the code, distrust the implementer's report, flag missing AND extra work) — loop until ✅. Then dispatch a code quality reviewer subagent (superpowers:code-reviewer) — loop until ✅. Mark task complete; never run two implementer subagents in parallel; never skip either review or their re-review loops. After all tasks: dispatch a final code reviewer for the whole implementation, then hand off to finishing-a-development-branch.",
+        "citations": [
+          {
+            "file": "skills/subagent-driven-development/SKILL.md",
+            "lines": "5-11"
+          },
+          {
+            "file": "skills/subagent-driven-development/SKILL.md",
+            "lines": "42-85"
+          },
+          {
+            "file": "skills/subagent-driven-development/SKILL.md",
+            "lines": "87-118"
+          },
+          {
+            "file": "skills/subagent-driven-development/SKILL.md",
+            "lines": "234-265"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "TodoWrite task list (extracted from plan)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "61-62"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Implementation plan (consumed once at start; full task text passed to subagents instead of file reference)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "61-62"
+            },
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "240-243"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Per-task git commits + tests (produced by implementer subagent following TDD)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "70-71"
+            },
+            {
+              "file": "skills/subagent-driven-development/implementer-prompt.md",
+              "lines": "30-50"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Implementer status report (DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "103-118"
+            },
+            {
+              "file": "skills/subagent-driven-development/implementer-prompt.md",
+              "lines": "100-113"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Spec compliance review report (✅ / ❌ with file:line refs)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/spec-reviewer-prompt.md",
+              "lines": "21-61"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Code quality review report (Strengths / Critical / Important / Minor / Assessment)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/code-quality-reviewer-prompt.md",
+              "lines": "1-26"
+            },
+            {
+              "file": "skills/requesting-code-review/code-reviewer.md",
+              "lines": "1-110"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Controller (coordinating coding agent)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "5-13"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Implementer subagent (general-purpose, fresh per task, TDD)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "44-71"
+            },
+            {
+              "file": "skills/subagent-driven-development/implementer-prompt.md",
+              "lines": "1-50"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Spec compliance reviewer subagent (skeptical, distrusts implementer's report)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/spec-reviewer-prompt.md",
+              "lines": "21-37"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Code quality reviewer subagent (superpowers:code-reviewer agent type)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/code-quality-reviewer-prompt.md",
+              "lines": "9-26"
+            },
+            {
+              "file": "agents/code-reviewer.md",
+              "lines": "1-48"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User (escalation target when controller can't unblock)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "112-118"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "test-driven-development",
+          "kind": "gate",
+          "description": "TDD is a REQUIRED sub-skill for subagents within each task: 'NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST', RED → verify-RED → GREEN → verify-GREEN → REFACTOR; code written before a test must be deleted.",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "272-275"
+            },
+            {
+              "file": "skills/test-driven-development/SKILL.md",
+              "lines": "32-46"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "verification-before-completion",
+          "kind": "gate",
+          "description": "Before any completion claim by implementer or before moving to the next task, the verification gate applies: 'NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE'.",
+          "citations": [
+            {
+              "file": "skills/verification-before-completion/SKILL.md",
+              "lines": "17-38"
+            },
+            {
+              "file": "skills/verification-before-completion/SKILL.md",
+              "lines": "118-132"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "requesting-code-review (two-stage review loop)",
+          "kind": "gate",
+          "description": "After each task: dispatch spec compliance reviewer first; only after ✅ dispatch code quality reviewer; loop on either until both ✅. Never start code quality before spec compliance is ✅; never move to next task with open issues.",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "234-265"
+            },
+            {
+              "file": "skills/requesting-code-review/SKILL.md",
+              "lines": "10-50"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "systematic-debugging",
+          "kind": "hand-off",
+          "description": "When tests fail or unexpected behavior surfaces during implementation, the framework requires the 4-phase systematic-debugging skill (Iron Law: 'NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST') before any fix attempt.",
+          "citations": [
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "17-46"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "finishing-a-development-branch",
+          "kind": "hand-off",
+          "description": "Terminal node of the SDD process flow is 'Use superpowers:finishing-a-development-branch' after a final whole-implementation code review. Marked as a green/terminal node in the DOT diagram.",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "63-84"
+            },
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "267-272"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "executing-plans (alternative inline execution)",
+      "position": 5,
+      "expected_behavior": {
+        "text": "Alternative path used on harnesses without subagent support (or by user choice). Read the plan, review it critically, raise concerns with the human partner before starting; otherwise create TodoWrite and execute tasks one at a time, marking in-progress, following each step exactly, running specified verifications, and stopping immediately on blockers/unclear instructions/repeated verification failures rather than guessing. After all tasks complete and verified, hand off to finishing-a-development-branch. The skill explicitly tells the user that Superpowers works much better with subagent-capable platforms.",
+        "citations": [
+          {
+            "file": "skills/executing-plans/SKILL.md",
+            "lines": "1-72"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Implementation plan (consumed)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "skills/executing-plans/SKILL.md",
+              "lines": "18-22"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "TodoWrite task tracker",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/executing-plans/SKILL.md",
+              "lines": "21-22"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Per-step verification output and commits (produced by following plan)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/executing-plans/SKILL.md",
+              "lines": "24-31"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (single-thread executor, no subagents)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/executing-plans/SKILL.md",
+              "lines": "12-14"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User / human partner (raises plan concerns, unblocks blockers)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/executing-plans/SKILL.md",
+              "lines": "20-22"
+            },
+            {
+              "file": "skills/executing-plans/SKILL.md",
+              "lines": "40-49"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "finishing-a-development-branch",
+          "kind": "hand-off",
+          "description": "Step 3 of the skill explicitly announces and invokes superpowers:finishing-a-development-branch as REQUIRED SUB-SKILL once all tasks are complete and verified.",
+          "citations": [
+            {
+              "file": "skills/executing-plans/SKILL.md",
+              "lines": "32-37"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "test-driven-development (cross-cutting discipline within implementation)",
+      "position": 6,
+      "expected_behavior": {
+        "text": "RED-GREEN-REFACTOR is mandatory for all production code (features, bug fixes, refactors, behavior changes; only throwaway prototypes / generated code / config files are permitted exceptions, and only after asking the human partner). Iron Law: 'NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST'. Watching the test fail is mandatory; code written before its test must be deleted ('Delete means delete'). Tests must use real code (mocks only if unavoidable), test behavior not mocks, and the framework provides an 11-row rationalization-rebuttal table to harden the rule against being skipped.",
+        "citations": [
+          {
+            "file": "skills/test-driven-development/SKILL.md",
+            "lines": "5-46"
+          },
+          {
+            "file": "skills/test-driven-development/SKILL.md",
+            "lines": "108-196"
+          },
+          {
+            "file": "skills/test-driven-development/SKILL.md",
+            "lines": "256-289"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Failing test (RED) before implementation",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/test-driven-development/SKILL.md",
+              "lines": "71-119"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Test-suite output (RED then GREEN evidence)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/test-driven-development/SKILL.md",
+              "lines": "113-180"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Implementer subagent / coding agent",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/test-driven-development/SKILL.md",
+              "lines": "5-46"
+            },
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "272-275"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Human partner (exception-grant authority for prototypes/generated code/config)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/test-driven-development/SKILL.md",
+              "lines": "23-30"
+            },
+            {
+              "file": "skills/test-driven-development/SKILL.md",
+              "lines": "366-371"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "verification-before-completion",
+          "kind": "gate",
+          "description": "Verification checklist requires watching each test fail for the expected reason and re-running before claiming any code complete; this feeds directly into the verification-before-completion gate.",
+          "citations": [
+            {
+              "file": "skills/test-driven-development/SKILL.md",
+              "lines": "327-340"
+            },
+            {
+              "file": "skills/verification-before-completion/SKILL.md",
+              "lines": "17-38"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "systematic-debugging (cross-cutting, invoked on any technical issue)",
+      "position": 7,
+      "expected_behavior": {
+        "text": "Iron Law: 'NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST'. Four mandatory sequential phases: (1) Root Cause Investigation — read errors carefully, reproduce consistently, check recent changes, gather evidence at each component boundary in multi-component systems, trace data flow backward to source; (2) Pattern Analysis — find working examples, compare references completely, identify all differences; (3) Hypothesis & Testing — single hypothesis, smallest possible test, one variable at a time; (4) Implementation — create a failing test that reproduces the bug, fix root cause not symptom, verify; if 3+ fixes have failed, STOP and question the architecture with the human partner.",
+        "citations": [
+          {
+            "file": "skills/systematic-debugging/SKILL.md",
+            "lines": "5-46"
+          },
+          {
+            "file": "skills/systematic-debugging/SKILL.md",
+            "lines": "47-213"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Diagnostic instrumentation / boundary logs across components",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "73-108"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Failing test reproducing the bug",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "172-180"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Single-fix commit addressing the root cause",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "181-198"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (debugger)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "47-198"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Human partner (escalation when 3+ fixes fail / architectural rethink)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "199-213"
+            },
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "234-244"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "test-driven-development",
+          "kind": "gate",
+          "description": "Phase 4 requires creating a failing test reproducing the bug using superpowers:test-driven-development — bug fixes go back through TDD before being committed.",
+          "citations": [
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "172-180"
+            },
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "286-289"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "verification-before-completion",
+          "kind": "gate",
+          "description": "After fixing, the framework explicitly requires the verification-before-completion skill before any 'success' claim.",
+          "citations": [
+            {
+              "file": "skills/systematic-debugging/SKILL.md",
+              "lines": "288-289"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "verification-before-completion (cross-cutting completion gate)",
+      "position": 8,
+      "expected_behavior": {
+        "text": "Iron Law: 'NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE'. Before any phrase implying success/satisfaction (including 'looks good', 'should pass', 'done', 'great') the agent must (1) identify the proving command, (2) run the full command fresh, (3) read full output / exit code / failure count, (4) verify the output confirms the claim, and only then state the claim with evidence. Specifically forbids trusting agent success reports — VCS diffs must be checked. Regression tests require a red-green-revert-red-restore-green cycle, not a single passing run.",
+        "citations": [
+          {
+            "file": "skills/verification-before-completion/SKILL.md",
+            "lines": "5-50"
+          },
+          {
+            "file": "skills/verification-before-completion/SKILL.md",
+            "lines": "76-132"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Fresh verification command output (test runner / build / exit code)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/verification-before-completion/SKILL.md",
+              "lines": "26-50"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Requirements checklist verified line-by-line against plan",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/verification-before-completion/SKILL.md",
+              "lines": "44-50"
+            },
+            {
+              "file": "skills/verification-before-completion/SKILL.md",
+              "lines": "96-101"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (and any subagent before reporting DONE)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/verification-before-completion/SKILL.md",
+              "lines": "118-132"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "requesting-code-review",
+          "kind": "gate",
+          "description": "Verification must precede any completion / commit / PR / task-completion / agent-delegation event — directly preceding the requesting-code-review and finishing-a-development-branch stages.",
+          "citations": [
+            {
+              "file": "skills/verification-before-completion/SKILL.md",
+              "lines": "118-132"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "requesting-code-review",
+      "position": 9,
+      "expected_behavior": {
+        "text": "Get BASE_SHA / HEAD_SHA, then dispatch a superpowers:code-reviewer subagent using the code-reviewer.md template, passing precisely-crafted context (no session history). Reviewer evaluates strengths, then categorized issues (Critical / Important / Minor) and a Ready-to-merge verdict. Mandatory after each task in subagent-driven development, after major features, and before merge to main; reviews are early and often. Act on feedback by severity: fix Critical immediately, Important before proceeding, note Minor for later — and push back with technical reasoning if the reviewer is wrong.",
+        "citations": [
+          {
+            "file": "skills/requesting-code-review/SKILL.md",
+            "lines": "1-50"
+          },
+          {
+            "file": "skills/requesting-code-review/SKILL.md",
+            "lines": "78-105"
+          },
+          {
+            "file": "skills/requesting-code-review/code-reviewer.md",
+            "lines": "1-110"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Code review report (Strengths / Critical / Important / Minor / Recommendations / Assessment)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/requesting-code-review/code-reviewer.md",
+              "lines": "62-110"
+            },
+            {
+              "file": "agents/code-reviewer.md",
+              "lines": "8-48"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Git diff between BASE_SHA and HEAD_SHA (consumed by reviewer)",
+          "role": "consumed",
+          "citations": [
+            {
+              "file": "skills/requesting-code-review/code-reviewer.md",
+              "lines": "20-30"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Controller (dispatches reviewer)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/requesting-code-review/SKILL.md",
+              "lines": "9-49"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "superpowers:code-reviewer subagent",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "agents/code-reviewer.md",
+              "lines": "1-48"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": "receiving-code-review",
+          "kind": "hand-off",
+          "description": "Once review feedback returns, the receiving-code-review skill governs response: read fully, restate / verify / evaluate / respond / implement one item at a time. Forbids 'You're absolutely right!' and other performative agreement; supports principled push-back with technical reasoning. Required before any implementation of suggestions.",
+          "citations": [
+            {
+              "file": "skills/receiving-code-review/SKILL.md",
+              "lines": "5-50"
+            },
+            {
+              "file": "skills/receiving-code-review/SKILL.md",
+              "lines": "60-130"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "to": "finishing-a-development-branch",
+          "kind": "gate",
+          "description": "After all tasks pass both review stages and a final whole-implementation review, the workflow proceeds to finishing-a-development-branch.",
+          "citations": [
+            {
+              "file": "skills/subagent-driven-development/SKILL.md",
+              "lines": "63-84"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "position": 10,
+      "expected_behavior": {
+        "text": "Verify the project's full test suite passes (cannot proceed if any test fails); determine the base branch (main/master); present exactly four structured options with no extra explanation: (1) Merge back to base locally, (2) Push and create a Pull Request, (3) Keep the branch as-is, (4) Discard. Execute the chosen option — verifying tests on merged result for option 1, creating a gh PR with a Summary + Test Plan body for option 2, requiring a typed 'discard' confirmation for option 4 — then clean up the worktree only for options 1 and 4.",
+        "citations": [
+          {
+            "file": "skills/finishing-a-development-branch/SKILL.md",
+            "lines": "5-150"
+          },
+          {
+            "file": "skills/finishing-a-development-branch/SKILL.md",
+            "lines": "152-200"
+          }
+        ],
+        "is_inference": false,
+        "evidence_chain": null
+      },
+      "artifacts": [
+        {
+          "name": "Local merge to base branch (option 1) or open Pull Request on remote (option 2)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/finishing-a-development-branch/SKILL.md",
+              "lines": "67-105"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "PR body with Summary + Test Plan checklist",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/finishing-a-development-branch/SKILL.md",
+              "lines": "92-104"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "Worktree removal (options 1 and 4 only)",
+          "role": "produced",
+          "citations": [
+            {
+              "file": "skills/finishing-a-development-branch/SKILL.md",
+              "lines": "136-160"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "roles": [
+        {
+          "name": "Coding agent (closes out the branch)",
+          "kind": "agent",
+          "citations": [
+            {
+              "file": "skills/finishing-a-development-branch/SKILL.md",
+              "lines": "5-50"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        },
+        {
+          "name": "User as approving authority (chooses among the 4 options; types 'discard' to confirm option 4)",
+          "kind": "human",
+          "citations": [
+            {
+              "file": "skills/finishing-a-development-branch/SKILL.md",
+              "lines": "50-62"
+            },
+            {
+              "file": "skills/finishing-a-development-branch/SKILL.md",
+              "lines": "115-128"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "transitions": [
+        {
+          "to": null,
+          "kind": "other",
+          "description": "Terminal stage of the framework's encoded flow. Output is either a local merge, an open PR, a kept branch, or a discarded branch + cleaned worktree. The framework hands off any post-merge concerns (deploy, runtime monitoring) outside its scope.",
+          "citations": [
+            {
+              "file": "skills/finishing-a-development-branch/SKILL.md",
+              "lines": "50-160"
+            }
+          ],
+          "is_inference": false,
+          "evidence_chain": null
+        }
+      ],
+      "framework_silent_on": []
+    }
+  ],
+  "stages_not_specified": [
+    {
+      "name": "Production deployment / release",
+      "citations": [
+        {
+          "file": "skills/finishing-a-development-branch/SKILL.md",
+          "lines": "50-62"
+        },
+        {
+          "file": "README.md",
+          "lines": "101-117"
+        }
+      ]
+    },
+    {
+      "name": "Runtime monitoring / observability / on-call",
+      "citations": [
+        {
+          "file": "README.md",
+          "lines": "119-145"
+        }
+      ]
+    },
+    {
+      "name": "Incident response / rollback",
+      "citations": [
+        {
+          "file": "skills/finishing-a-development-branch/SKILL.md",
+          "lines": "152-200"
+        }
+      ]
+    },
+    {
+      "name": "Security review / threat modeling (as a distinct stage)",
+      "citations": [
+        {
+          "file": "skills/requesting-code-review/code-reviewer.md",
+          "lines": "32-62"
+        },
+        {
+          "file": "agents/code-reviewer.md",
+          "lines": "18-48"
+        }
+      ]
+    },
+    {
+      "name": "Product discovery / user research (upstream of brainstorming)",
+      "citations": [
+        {
+          "file": "skills/brainstorming/SKILL.md",
+          "lines": "5-93"
+        }
+      ]
+    },
+    {
+      "name": "Stakeholder / multi-team coordination beyond the user-as-approving-authority dyad",
+      "citations": [
+        {
+          "file": "skills/using-superpowers/SKILL.md",
+          "lines": "18-26"
+        },
+        {
+          "file": "skills/finishing-a-development-branch/SKILL.md",
+          "lines": "50-62"
+        }
+      ]
+    },
+    {
+      "name": "PR review / merge approval (post-PR-creation triage on the remote)",
+      "citations": [
+        {
+          "file": "skills/finishing-a-development-branch/SKILL.md",
+          "lines": "89-105"
+        },
+        {
+          "file": "skills/receiving-code-review/SKILL.md",
+          "lines": "204-209"
+        }
+      ]
+    },
+    {
+      "name": "Cost / quota / infrastructure provisioning",
+      "citations": [
+        {
+          "file": "README.md",
+          "lines": "119-145"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Run was local-only; no outbound consents requested. Any GitHub-hosted resources (issue threads referenced by CHANGELOG, the Claude / Cursor / Codex / OpenCode marketplaces, agentskills.io spec, blog post linked from README, the obra/superpowers-skills repository historically referenced in v2.0 RELEASE-NOTES) were not fetched and are treated only as named references.",
+    "Stage positions are presented as ordinal slots; positions 5 (subagent-driven-development) and 5 (executing-plans) are alternative branches of the same execution slot rather than sequential stages — the user picks one after writing-plans (CHANGELOG 5.0.6 confirms restoration of user choice).",
+    "The framework treats test-driven-development, systematic-debugging, and verification-before-completion as cross-cutting disciplines that are invoked from inside other stages rather than as separately scheduled stages; they are listed as numbered stages here because the framework prescribes substantive expected_behavior, artifacts, roles, and transitions for each, but readers should treat positions 6-8 as in-stage gates rather than free-standing pipeline steps.",
+    "The supplementary structural report at /Users/chadyuk/Dropbox/Code/meta-think/knowledge-base/frameworks/superpowers.md (analyzed 2026-03-31) was used as orientation; all citations in this report are independently re-grounded in superpowers/ source files.",
+    "Visual brainstorming companion (skills/brainstorming/visual-companion.md, scripts/) and the skills/writing-skills meta-skill — which governs how the framework develops itself — are not modeled as delivery stages in this report; they are tooling for the brainstorming stage and a self-hosting meta-process respectively. They appear in the structural report and are out of scope for the encoded delivery flow.",
+    "On non-Claude-Code platforms (Gemini CLI, OpenCode, Codex), some stages degrade — e.g., Gemini lacks subagent support and falls back to executing-plans rather than subagent-driven-development. This is documented in RELEASE-NOTES.md but not modeled as a separate stage in this report.",
+    "The framework's <SUBAGENT-STOP> mechanism means dispatched subagents do NOT recursively re-enter using-superpowers; therefore, within-task subagent behavior (TDD, self-review) is governed by the dispatching prompt rather than by re-running the whole pipeline."
+  ]
+}
