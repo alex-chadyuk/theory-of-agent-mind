@@ -1,22 +1,22 @@
-# Theory of Agent Mind
+# Folk Theories of Agent Mind
+
+When designers of a coding-agent framework set out on their design, they have some more or less formed theory of how the code-writing LLM-based harness thinks. Where it repeatedly fails its goals, where it regularly goes of rails. With that theory in mind, they set out to build their design and implement it. 
+
+These theories of how LLM thinks are generally not learned in books: the LLM harnesses are an emerging technology, so not many well-regarded textbooks exist. But we are an intelligent species after all and we can still deal with a novel phenomenon by forming our own ideas about this new thing. We are social, so we share our ideas with others and argue with each other, and form some consensus of what that thing in front of us is. 
+
+Scientists call this consensus a 'folk theory'. Schoolchildren in Minnesota share a folk theory that dancing in front of an open freezer will bring a snow day. If and when we subject these folk theories to empirical tests, they gradually mold into scientific theories.
+
+But a folk theory is better than no theory. Enjoy!
+
+Alex Chadyuk
+
+## What this is
 
 A comparative knowledge base of **how coding-agent frameworks model the mind of the agent they are trying to control.**
 
 Nine agentic software-development frameworks were read at source level and decomposed into four evidence-backed pillars — the **assumptions** they make about LLM agents, the **patterns** they encode, the **interceptions** they fire to stop specific failures, and the **theories** that explain why they are shaped the way they are. Every entry is a standalone Markdown file with primary-source citations (file + line + quote).
 
-The corpus is **959 Markdown files / ~956,000 words** (excluding this README), of which **930 are atomic pillar entries** across 9 frameworks.
-
-> Internally the project is referred to as the *Meta-Think Knowledge Base*; [INDEX.md](INDEX.md) still carries that title, and framework reports cite source checkouts under `meta-think/`.
-
----
-
-## What this is (and isn't)
-
-**It is:** a research corpus. Prose and JSON only — no code, no build step, no dependencies. The unit of work is the entry, not the file tree.
-
-**It isn't:** documentation *for* any of these frameworks, a tutorial, a ranking, or a recommendation engine. Entries describe what each framework believes and why, including where those beliefs contradict each other. Cross-framework contradictions are catalogued as findings, **not resolved**.
-
-**Why it exists:** each framework is a falsifiable bet about how LLM agents fail. Superpowers bets on rationalization; Get-Shit-Done bets on context rot; Spec Kit bets on cognitive generation bias; Ponytail bets the agent is its own antagonist and proves it with benchmarks. Laid side by side with citations, those bets become a map of the agentic-failure design space rather than nine competing opinions.
+Each framework is a falsifiable bet about how LLM agents fail. Superpowers bets on rationalization; Get-Shit-Done bets on context rot; Spec Kit bets on cognitive generation bias; Ponytail bets the agent is its own antagonist and proves it with benchmarks. Laid side by side with citations, those bets become a map of the agentic-failure design space rather than nine competing opinions.
 
 ---
 
